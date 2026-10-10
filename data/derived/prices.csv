@@ -1,0 +1,5 @@
+provider,model,input_per_m,cached_input_per_m,cache_write_per_m,output_per_m,list_date,source,verified
+anthropic,claude-haiku-5-5,0.10,0.01,0.125,0.50,2026-10-09,anthropic pricing page via claude-api skill cache 2026-10-06,yes
+anthropic,claude-sonnet-5-5,2.00,0.20,2.50,10.00,2026-10-09,anthropic pricing page via claude-api skill cache 2026-10-06,yes
+anthropic,claude-opus-5-5,4.00,0.20,5.00,20.00,2026-10-09,anthropic pricing page via claude-api skill cache 2026-10-06,yes
+anthropic,claude-fable-5-1,10.00,0.25,12.50,50.00,2026-10-09,anthropic pricing page via claude-api skill cache 2026-10-06,yes
