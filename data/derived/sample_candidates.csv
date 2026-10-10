@@ -1,0 +1,178 @@
+task_id,sector,occupation,deliverable_ext,n_references,ref_chars,n_rubric_items,checkable_share,excluded
+83d10b06-26d1-4636-a32c-23f92c57f30b,"Professional, Scientific, and Technical Services",Accountants and Auditors,.xlsx,1,60036,38,0.237,
+7b08cd4d-df60-41ae-9102-8aaa49306ba2,"Professional, Scientific, and Technical Services",Accountants and Auditors,.xlsx,1,2626,59,0.712,
+7d7fc9a7-21a7-4b83-906f-416dea5ad04f,"Professional, Scientific, and Technical Services",Accountants and Auditors,.xlsx,6,19595,56,0.429,
+43dc9778-450b-4b46-b77e-b6d82b202035,"Professional, Scientific, and Technical Services",Accountants and Auditors,.pdf,15,19750,67,0.09,E2
+ee09d943-5a11-430a-b7a2-971b4e9b01b5,"Professional, Scientific, and Technical Services",Accountants and Auditors,.xlsx,17,118620,44,0.273,
+f84ea6ac-8f9f-428c-b96c-d0884e30f7c7,Government,Administrative Services Managers,.docx,0,0,30,0.1,
+a328feea-47db-4856-b4be-2bdc63dd88fb,Government,Administrative Services Managers,.docx,0,0,16,0.125,
+27e8912c-8bd5-44ba-ad87-64066ea05264,Government,Administrative Services Managers,.docx|.pdf,0,0,37,0.297,E2
+17111c03-aac7-45c2-857d-c06d8223d6ad,Government,Administrative Services Managers,.pdf|.xlsx,1,2200,44,0.0,E2
+c44e9b62-7cd8-4f72-8ad9-f8fbddb94083,Government,Administrative Services Managers,.docx|.pdf|.xlsx,3,3386,44,0.114,E2
+99ac6944-4ec6-4848-959c-a460ac705c6f,Information,Audio and Video Technicians,.pdf,0,0,52,0.115,
+f9a1c16c-53fd-4c8f-88cc-5c325ec2f0bb,Information,Audio and Video Technicians,.pdf,0,0,51,0.0,
+1b1ade2d-f9f6-4a04-baa5-aa15012b53be,Manufacturing,Buyers and Purchasing Agents,.docx,0,0,51,0.02,
+93b336f3-61f3-4287-86d2-87445e1e0f90,Manufacturing,Buyers and Purchasing Agents,.docx,0,0,53,0.075,
+15ddd28d-8445-4baa-ac7f-f41372e1344e,Manufacturing,Buyers and Purchasing Agents,.docx,0,0,46,0.022,
+24d1e93f-9018-45d4-b522-ad89dfd78079,Manufacturing,Buyers and Purchasing Agents,.xlsx,1,1144,52,0.192,
+05389f78-589a-473c-a4ae-67c61050bfca,Manufacturing,Buyers and Purchasing Agents,.docx,1,742,66,0.167,E2
+575f8679-b4c1-47a2-8e96-d570d4ed9269,Government,"Child, Family, and School Social Workers",,0,0,50,0.02,
+bbe0a93b-ebf0-40b0-98dc-8d9243099034,Government,"Child, Family, and School Social Workers",.pdf,0,0,61,0.082,E2
+85d95ce5-b20c-41e2-834e-e788ce9622b6,Government,"Child, Family, and School Social Workers",,3,23648,62,0.032,
+76d10872-9ffa-4ede-83ee-e0f1ec5e2b8d,Government,"Child, Family, and School Social Workers",.pdf,4,11032,74,0.041,
+36d567ba-e205-4313-9756-931c6e4691fe,Government,Compliance Officers,.docx,0,0,27,0.074,
+7bbfcfe9-132d-4194-82bb-d6f29d001b01,Government,Compliance Officers,.xlsx,0,0,40,0.375,
+2696757c-1f8a-4959-8f0d-f5597b9e70fc,Government,Compliance Officers,.pdf,0,0,25,0.24,
+dfb4e0cd-a0b7-454e-b943-0dd586c2764c,Government,Compliance Officers,.xlsx,1,60036,26,0.654,
+4c18ebae-dfaa-4b76-b10c-61fcdf26734c,Government,Compliance Officers,.docx|.xlsx,1,60036,50,0.18,"E1,E2"
+cebf301e-5ea7-41ae-b117-ad8f43e7ac22,"Professional, Scientific, and Technical Services",Computer and Information Systems Managers,.docx,0,0,35,0.029,
+c2e8f271-7858-412f-b460-472463ad81d9,"Professional, Scientific, and Technical Services",Computer and Information Systems Managers,.docx,0,0,67,0.075,
+c357f0e2-963d-4eb7-a6fa-3078fe55b3ba,"Professional, Scientific, and Technical Services",Computer and Information Systems Managers,.xlsx,1,176,70,0.071,
+a45bc83b-22f9-4def-8d89-9c5661b2b86f,"Professional, Scientific, and Technical Services",Computer and Information Systems Managers,.docx|.pdf,2,642,72,0.0,E2
+a10ec48c-168e-476c-8fe3-23b2a5f616ac,Real Estate and Rental and Leasing,Concierges,.docx,0,0,22,0.318,E1
+fccaa4a1-1c39-49ac-b701-55361a19966b,Real Estate and Rental and Leasing,Concierges,.pdf,0,0,40,0.025,
+f5d428fd-b38e-41f0-8783-35423dab80f6,Real Estate and Rental and Leasing,Concierges,.pdf,0,0,39,0.077,
+2fa8e956-7b35-4c13-95dc-027f02be318b,Real Estate and Rental and Leasing,Concierges,.docx,0,0,28,0.107,
+0e4fe8cd-16d0-4f41-8247-6385b4762582,Real Estate and Rental and Leasing,Concierges,,0,0,50,0.02,
+a0ef404e-82a6-4507-bff1-633d7c8e0004,Real Estate and Rental and Leasing,Counter and Rental Clerks,.docx,0,0,41,0.024,
+b7a5912e-0e63-41f5-8c22-9cdb8f46ab01,Real Estate and Rental and Leasing,Counter and Rental Clerks,.xlsx,1,4563,59,0.441,E1
+aa071045-bcb0-4164-bb85-97245d56287e,Real Estate and Rental and Leasing,Counter and Rental Clerks,.docx|.xlsx,1,2698,63,0.27,E2
+476db143-163a-4537-9e21-fe46adad703b,Real Estate and Rental and Leasing,Counter and Rental Clerks,.pdf,2,691,28,0.0,E2
+61f546a8-c374-467f-95cc-d0d9b5656eb6,Real Estate and Rental and Leasing,Counter and Rental Clerks,,3,1492,79,0.063,
+f3351922-dbdd-45da-85c5-e7110696bbe5,Finance and Insurance,Customer Service Representatives,,0,0,74,0.041,
+61717508-4df7-41be-bf97-318dfb2475c0,Finance and Insurance,Customer Service Representatives,.pdf,1,754,42,0.071,E2
+0ed38524-a4ad-405f-9dee-7b2252659aad,Finance and Insurance,Customer Service Representatives,.pdf,1,3283,28,0.036,E2
+d025a41c-c439-4ee1-bc79-dd5c94b27a2d,Finance and Insurance,Customer Service Representatives,.docx,3,4062,60,0.067,
+401a07f1-d57e-4bb0-889b-22de8c900f0e,Information,Editors,,0,0,21,0.048,
+afe56d05-dac8-47d7-a233-ad1d035ca5bd,Information,Editors,,0,0,83,0.024,
+9a8c8e28-ce76-408b-83c3-488422892e58,Information,Editors,.pdf,0,0,67,0.119,"E1,E2"
+3a4c347c-4aec-43c7-9a54-eb1f816ab1f9,Information,Editors,.docx,1,2456,54,0.13,
+ec2fccc9-b7f6-4c73-bf51-896fdb433cec,Information,Editors,,1,789,31,0.097,
+8c8fc328-69fc-4559-a13f-82087baef0a1,Information,Film and Video Editors,.docx,1,3278,30,0.133,
+8079e27d-b6f3-4f75-a9b5-db27903c798d,Finance and Insurance,Financial and Investment Analysts,,0,0,40,0.175,
+e21cd746-404d-4602-b9d2-01d2812c5b87,Finance and Insurance,Financial and Investment Analysts,.pdf,0,0,28,0.214,
+9e8607e7-a38a-491f-ace1-e5ea7dc477cb,Finance and Insurance,Financial and Investment Analysts,,0,0,14,0.071,E4
+46b34f78-6c06-4416-87e2-77b6d8b20ce9,Finance and Insurance,Financial and Investment Analysts,.docx,1,0,53,0.132,E3:XMLSyntaxError
+a1963a68-1bea-4bb1-b7e0-145c92a57449,Finance and Insurance,Financial Managers,,0,0,48,0.021,
+5f6c57dd-feb6-4e70-b152-4969d92d1608,Finance and Insurance,Financial Managers,,1,31347,137,0.168,
+b39a5aa7-cd1b-47ad-b249-90afd22f8f21,Finance and Insurance,Financial Managers,.xlsx,1,3678,32,0.531,
+b78fd844-db76-448e-a783-5e9877cb74c2,Finance and Insurance,Financial Managers,.pdf,1,1994,51,0.118,
+4520f882-715a-482d-8e87-1cb3cbdfe975,Finance and Insurance,Financial Managers,.xlsx,2,6348,88,0.193,
+62f04c2f-e0f7-4710-876c-54ee9c2e8256,Wholesale Trade,First-Line Supervisors of Non-Retail Sales Workers,.docx|.xlsx,0,0,53,0.547,E2
+3f821c2d-ab97-46ec-a0fb-b8f73c2682bc,Wholesale Trade,First-Line Supervisors of Non-Retail Sales Workers,.xlsx,1,2762,46,0.63,
+e996036e-8287-4e7f-8d0a-90a57cb53c45,Wholesale Trade,First-Line Supervisors of Non-Retail Sales Workers,.xlsx,1,157,50,0.32,
+327fbc21-7d26-4964-bf7c-f4f41e55c54d,Wholesale Trade,First-Line Supervisors of Non-Retail Sales Workers,.xlsx,2,23672,66,0.621,
+6dcae3f5-bf1c-48e0-8b4b-23e6486a934c,Health Care and Social Assistance,First-Line Supervisors of Office and Administrative Support Workers,.docx|.xlsx,1,6521,43,0.302,E2
+1aecc095-4d76-4b89-b752-1a0f870502cd,Health Care and Social Assistance,First-Line Supervisors of Office and Administrative Support Workers,.docx,1,1359,52,0.038,E2
+0353ee0c-18b5-4ad3-88e8-e001d223e1d7,Health Care and Social Assistance,First-Line Supervisors of Office and Administrative Support Workers,.pdf,2,3773,69,0.058,E1
+40a8c4b1-b169-4f92-a38b-7f79685037ec,Health Care and Social Assistance,First-Line Supervisors of Office and Administrative Support Workers,.xlsx,3,9808,72,0.097,
+8c823e32-537c-42b2-84ba-635d63c2853a,Government,First-Line Supervisors of Police and Detectives,,0,0,32,0.25,
+eb54f575-93f9-408b-b9e0-f1208a0b6759,Government,First-Line Supervisors of Police and Detectives,.pdf,0,0,53,0.151,
+11e1b169-5fb6-4d79-8a83-82ddf4987a85,Government,First-Line Supervisors of Police and Detectives,.pdf,0,0,60,0.017,
+a95a5829-34bb-40f3-993b-558aed6dcdef,Government,First-Line Supervisors of Police and Detectives,.pdf,0,0,29,0.034,
+22c0809b-f8db-489e-93b3-b4da225e3e0e,Government,First-Line Supervisors of Police and Detectives,.pdf,0,0,58,0.034,
+bf68f2ad-eac5-490a-adec-d847eb45bd6f,Manufacturing,First-Line Supervisors of Production and Operating Workers,.xlsx,1,6967,40,0.15,
+efca245f-c24f-4f75-a9d5-59201330ab7a,Manufacturing,First-Line Supervisors of Production and Operating Workers,.xlsx,1,807,59,0.119,
+9e39df84-ac57-4c9b-a2e3-12b8abf2c797,Manufacturing,First-Line Supervisors of Production and Operating Workers,.xlsx,1,655,57,0.684,
+68d8d901-dd0b-4a7e-bf9a-1074fddf1a96,Manufacturing,First-Line Supervisors of Production and Operating Workers,.xlsx,2,2843,61,0.131,
+1752cb53-5983-46b6-92ee-58ac85a11283,Manufacturing,First-Line Supervisors of Production and Operating Workers,.xlsx,5,5244,46,0.326,
+bd72994f-5659-4084-9fab-fc547d1efe3b,Retail Trade,First-Line Supervisors of Retail Sales Workers,,0,0,19,0.0,E1
+211d0093-2c64-4bd0-828c-0201f18924e7,Retail Trade,First-Line Supervisors of Retail Sales Workers,.pdf,1,2053,40,0.05,
+d4525420-a427-4ef2-b4e9-2dcc2d31b3b6,Retail Trade,First-Line Supervisors of Retail Sales Workers,,1,4634,18,0.111,
+45c6237b-f9c9-4526-9a8d-6a5c404624ec,Retail Trade,First-Line Supervisors of Retail Sales Workers,,2,810,33,0.485,
+cecac8f9-8203-4ebd-ad49-54436a8c4171,Retail Trade,First-Line Supervisors of Retail Sales Workers,.pdf,2,233,55,0.091,E2
+8f9e8bcd-6102-40da-ab76-23f51d8b21fa,Retail Trade,General and Operations Managers,.docx,0,0,33,0.061,
+0fad6023-767b-42c1-a1b3-027cd4f583cb,Retail Trade,General and Operations Managers,.xlsx,0,0,44,0.295,
+02314fc6-a24e-42f4-a8cd-362cae0f0ec1,Retail Trade,General and Operations Managers,.pdf,0,0,28,0.071,
+6436ff9e-c5f2-47ba-9aaa-49d89b0594ab,Retail Trade,General and Operations Managers,.docx,1,1585,51,0.059,
+8a7b6fca-60cc-4ae3-b649-971753cbf8b9,Manufacturing,Industrial Engineers,.pdf,0,0,31,0.065,
+40a99a31-42d6-4f23-b3ec-8f591afe25b6,Manufacturing,Industrial Engineers,.pdf|.xlsx,0,0,64,0.219,E2
+cd9efc18-d14a-4f69-8531-5d178a08084d,"Professional, Scientific, and Technical Services",Lawyers,,0,0,67,0.09,
+a97369c7-e5cf-40ca-99e8-d06f81c57d53,"Professional, Scientific, and Technical Services",Lawyers,.docx,0,0,44,0.023,
+3f625cb2-f40e-4ead-8a97-6924356d5989,"Professional, Scientific, and Technical Services",Lawyers,.pdf,0,0,64,0.031,
+aad21e4c-1d43-45fc-899a-97754a1b1b63,"Professional, Scientific, and Technical Services",Lawyers,.docx,0,0,84,0.095,
+8314d1b1-5b0f-42a4-b5d5-91c0867b0913,"Professional, Scientific, and Technical Services",Lawyers,.docx,0,0,43,0.047,
+8077e700-2b31-402d-bd09-df4d33c39653,Manufacturing,Mechanical Engineers,.pdf,2,4882,44,0.068,
+74d6e8b0-f334-4e7e-af55-c095d5d4d1a6,Health Care and Social Assistance,Medical and Health Services Managers,.docx,0,0,54,0.037,
+81db15ff-ceea-4f63-a1cd-06dc88114709,Health Care and Social Assistance,Medical and Health Services Managers,.xlsx,0,0,58,0.0,
+61b0946a-5c1c-4bf6-8607-84d7c7e0dfe0,Health Care and Social Assistance,Medical and Health Services Managers,.docx,1,572,50,0.22,
+61e7b9c6-0051-429f-a341-fda9b6578a84,Health Care and Social Assistance,Medical and Health Services Managers,.xlsx,1,445,19,0.053,E1
+c9bf9801-9640-45fa-8166-1ab01f2d98e4,Health Care and Social Assistance,Medical and Health Services Managers,.docx|.pdf,1,1867,47,0.149,E2
+f1be6436-ffff-4fee-9e66-d550291a1735,Health Care and Social Assistance,Medical Secretaries and Administrative Assistants,.docx,0,0,47,0.511,E1
+41f6ef59-88c9-4b2c-bcc7-9ceb88422f48,Health Care and Social Assistance,Medical Secretaries and Administrative Assistants,.docx|.xlsx,0,0,39,0.282,E2
+a0552909-bc66-4a3a-8970-ee0d17b49718,Health Care and Social Assistance,Medical Secretaries and Administrative Assistants,.docx|.xlsx,2,2886,50,0.06,E2
+6d2c8e55-fe20-45c6-bdaf-93e676868503,Health Care and Social Assistance,Medical Secretaries and Administrative Assistants,,2,40838,50,0.14,E1
+4b98ccce-9e42-44e9-9115-6fc3e79de288,Health Care and Social Assistance,Medical Secretaries and Administrative Assistants,.pdf|.xlsx,4,53319,31,0.258,E2
+60221cd0-686e-4a08-985e-d9bb2fa18501,Information,"News Analysts, Reporters, and Journalists",.pdf,0,0,20,0.1,E1
+ef8719da-18e5-4bfe-b986-399652d77376,Information,"News Analysts, Reporters, and Journalists",,0,0,40,0.025,
+5d0feb24-e8b6-4ace-b64f-d5cd1a8b563d,Information,"News Analysts, Reporters, and Journalists",.docx,1,4446,46,0.043,
+6974adea-8326-43fa-8187-2724b15d9546,Information,"News Analysts, Reporters, and Journalists",,7,53074,69,0.116,
+1a78e076-445e-4c5d-b8ce-387d2fe5e715,Health Care and Social Assistance,Nurse Practitioners,.docx,0,0,63,0.032,
+0112fc9b-c3b2-4084-8993-5a4abb1f54f1,Health Care and Social Assistance,Nurse Practitioners,.pdf,0,0,55,0.018,
+772e7524-174e-4c88-957e-6e510b61ea69,Health Care and Social Assistance,Nurse Practitioners,,0,0,65,0.0,
+b5d2e6f1-62a2-433a-bcdd-95b260cdd860,Wholesale Trade,Order Clerks,.xlsx,1,60036,32,0.594,
+f841ddcf-2a28-4f6d-bac3-61b607219d3e,Wholesale Trade,Order Clerks,.xlsx,1,8543,59,0.322,
+47ef842d-8eac-4b90-bda8-dd934c228c96,Wholesale Trade,Order Clerks,.xlsx,1,60036,58,0.379,
+1137e2bb-bdf9-4876-b572-f29b7de5e595,Wholesale Trade,Order Clerks,.docx|.xlsx,1,2593,62,0.468,E2
+c3525d4d-2012-45df-853e-2d2a0e902991,Wholesale Trade,Order Clerks,.docx|.xlsx,3,19357,52,0.462,E2
+feb5eefc-39f1-4451-9ef9-bffe011b71dd,Finance and Insurance,Personal Financial Advisors,,0,0,83,0.036,
+ae0c1093-5ea8-4b84-a81e-53ebf7a4321d,Retail Trade,Private Detectives and Investigators,.pdf,0,0,14,0.214,"E2,E4"
+f9f82549-fdde-4462-aff8-e70fba5b8c66,Retail Trade,Private Detectives and Investigators,.pdf,0,0,26,0.077,E2
+84322284-5c2c-4873-b507-b147449d209d,Retail Trade,Private Detectives and Investigators,.pdf,3,12352,51,0.039,
+6241e678-4ba3-4831-b3c7-78412697febc,Information,Producers and Directors,.pdf,0,0,60,0.65,
+e14e32ba-d310-4d45-9b8a-6d73d0ece1ae,Information,Producers and Directors,,1,2050,15,0.133,E1
+b1a79ce1-86b0-41fb-97dc-9206dfd7b044,Information,Producers and Directors,,1,2470,35,0.029,
+a079d38f-c529-436a-beca-3e291f9e62a3,Information,Producers and Directors,.xlsx,2,1947,34,0.176,
+02aa1805-c658-4069-8a6a-02dec146063a,"Professional, Scientific, and Technical Services",Project Management Specialists,.xlsx,0,0,71,0.366,E1
+fd6129bd-f095-429b-873c-dcc3137be2c3,"Professional, Scientific, and Technical Services",Project Management Specialists,.docx|.pdf,1,4351,64,0.0,E2
+ce864f41-8584-49ba-b24f-9c9104b47bf0,"Professional, Scientific, and Technical Services",Project Management Specialists,.xlsx,3,5307,39,0.128,
+58ac1cc5-5754-4580-8c9c-8c67e1a9d619,"Professional, Scientific, and Technical Services",Project Management Specialists,.docx|.pdf,3,4800,41,0.073,E2
+a99d85fc-eff8-48d2-a7d4-42a75d62f18d,Real Estate and Rental and Leasing,"Property, Real Estate, and Community Association Managers",.xlsx,0,0,52,0.577,
+55ddb773-23a4-454c-8704-d432fe1b99d9,Real Estate and Rental and Leasing,"Property, Real Estate, and Community Association Managers",,1,1,41,0.049,
+1e5a1d7f-12c1-48c6-afd9-82257b3f2409,Real Estate and Rental and Leasing,"Property, Real Estate, and Community Association Managers",.docx,1,2134,18,0.722,
+0419f1c3-d669-45d0-81cd-f4d5923b06a5,Real Estate and Rental and Leasing,"Property, Real Estate, and Community Association Managers",.docx,2,2485,52,0.135,
+ed2bc14c-99ac-4a2a-8467-482a1a5d67f3,Real Estate and Rental and Leasing,"Property, Real Estate, and Community Association Managers",.docx,2,2800,36,0.056,
+46bc7238-3501-4839-b989-e2bd47853676,Real Estate and Rental and Leasing,Real Estate Brokers,.pdf,0,0,46,0.087,
+2d06bc0a-89c6-4e89-9417-5ffe725c1bc6,Real Estate and Rental and Leasing,Real Estate Brokers,.docx,0,0,34,0.059,
+fd3ad420-6f7d-43b1-a990-c0c5c047d071,Real Estate and Rental and Leasing,Real Estate Brokers,.pdf,1,503,21,0.286,
+0818571f-5ff7-4d39-9d2c-ced5ae44299e,Real Estate and Rental and Leasing,Real Estate Brokers,,1,383,32,0.0,
+6074bba3-7e3a-4b1c-b8c6-a15bb6695c3b,Real Estate and Rental and Leasing,Real Estate Brokers,.pdf,1,2866,48,0.042,
+5ad0c554-a7a2-48cd-b41a-ebc1bff4a9de,Real Estate and Rental and Leasing,Real Estate Sales Agents,.docx,0,0,60,0.033,
+90f37ff3-e4ed-4a0b-94bb-bed0f7def1ef,Real Estate and Rental and Leasing,Real Estate Sales Agents,.pdf,1,980,30,0.2,
+d3d255b2-f5f2-4841-9f62-2083ec9ef3da,Real Estate and Rental and Leasing,Real Estate Sales Agents,,1,2540,29,0.069,
+1bff4551-1d54-4e37-b2e0-d5c3f2ea4a45,Government,Recreation Workers,.pdf,0,0,29,0.103,E1
+650adcb1-ed19-4f88-8117-77640f7b94b6,Government,Recreation Workers,.xlsx,0,0,48,0.083,
+01d7e53e-0513-4109-a242-8ccaf442cd21,Government,Recreation Workers,.docx,3,0,65,0.046,E3:XMLSyntaxError
+a73fbc98-90d4-4134-a54f-2b1d0c838791,Government,Recreation Workers,.pdf|.xlsx,3,4997,63,0.079,E2
+0ec25916-1b5c-4bfe-93d3-4e103d860f3a,Health Care and Social Assistance,Registered Nurses,.pdf,0,0,42,0.095,
+116e791e-890c-42b1-ba90-1db02e8bfd45,Health Care and Social Assistance,Registered Nurses,.pdf,0,0,46,0.13,
+dd724c67-8118-4b99-ab50-4761af705c3b,Health Care and Social Assistance,Registered Nurses,.xlsx,0,0,31,0.032,
+7151c60a-d4cb-4fc4-8169-3d4cb446e6b9,Health Care and Social Assistance,Registered Nurses,.docx,3,1866,33,0.333,E2
+90edba97-74f0-425a-8ff6-8b93182eb7cb,Health Care and Social Assistance,Registered Nurses,.xlsx,5,26194,71,0.197,
+91060ff0-3eb5-4ddf-9edb-f6758b95499e,Retail Trade,Pharmacists,,0,0,37,0.081,
+8384083a-c31b-4194-80ba-4d335a444918,Retail Trade,Pharmacists,.pdf,0,0,47,0.404,
+045aba2e-4093-42aa-ab7f-159cc538278c,Retail Trade,Pharmacists,.pdf,0,0,34,0.118,E2
+ffed32d8-d192-4e3f-8cd4-eda5a730aec3,Retail Trade,Pharmacists,.pdf,2,937,46,0.391,
+b3573f20-5d3e-4954-948f-9461fda693d2,Wholesale Trade,Sales Managers,.pdf,0,0,17,0.059,
+a69be28f-9a84-47c9-992e-b90446cdca9d,Wholesale Trade,Sales Managers,.pdf,1,26940,54,0.444,
+788d2bc6-82df-4dc7-8467-a0f31405dc14,Wholesale Trade,Sales Managers,.pdf,1,4451,48,0.042,
+74ed1dc7-1468-48a8-9071-58775c0d667a,Wholesale Trade,Sales Managers,.docx,1,4690,35,0.029,
+69a8ef86-4e69-4fe2-9168-080f1e978e67,Wholesale Trade,Sales Managers,.docx,1,2433,47,0.0,E2
+ab81b076-e5d8-473a-9bdb-7ea7c38f6ebc,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",.pdf,0,0,39,0.051,
+d7cfae6f-4a82-4289-955e-c799dfe1e0f4,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",.xlsx,1,3122,63,0.73,
+19403010-3e5c-494e-a6d3-13594e99f6af,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",.xlsx,1,60036,63,0.825,
+7ed932dd-244f-4d61-bf02-1bc3bab1af14,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",.xlsx,1,787,55,0.473,
+105f8ad0-8dd2-422f-9e88-2be5fbd2b215,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",.xlsx,1,989,46,0.13,
+b57efde3-26d6-4742-bbff-2b63c43b4baa,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",.xlsx,0,0,62,0.032,
+15d37511-75c5-4c7f-81f1-16e00c0d95f3,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",.xlsx,1,934,56,0.089,
+bb863dd9-31c2-4f64-911a-ce11f457143b,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",.xlsx,2,1943,53,0.547,
+6a900a40-8d2b-4064-a5b1-13a60bc173d8,Wholesale Trade,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",.xlsx,5,1791,32,0.312,
+9efbcd35-186d-49b6-ac24-28ee2bc9a263,Finance and Insurance,"Securities, Commodities, and Financial Services Sales Agents",,0,0,46,0.043,E1
+1d4672c8-b0a7-488f-905f-9ab4e25a19f7,Finance and Insurance,"Securities, Commodities, and Financial Services Sales Agents",.pdf|.xlsx,0,0,43,0.186,"E1,E2"
+4de6a529-4f61-41a1-b2dc-64951ba03457,Finance and Insurance,"Securities, Commodities, and Financial Services Sales Agents",,1,554,44,0.886,
+4c4dc603-c21c-4284-8fb1-1b827c1fddf4,Finance and Insurance,"Securities, Commodities, and Financial Services Sales Agents",.pdf,1,7098,37,0.054,E1
+bb499d9c-0263-4684-9238-75e8e86077b1,Finance and Insurance,"Securities, Commodities, and Financial Services Sales Agents",.docx,1,15177,61,0.033,
+5349dd7b-bf0a-4544-9a17-75b7013767e6,Manufacturing,"Shipping, Receiving, and Inventory Clerks",.xlsx,0,0,94,0.287,
+a4a9195c-5ebe-4b8d-a0c2-4a6b7a49da8b,Manufacturing,"Shipping, Receiving, and Inventory Clerks",.docx,0,0,55,0.018,
+11dcc268-cb07-4d3a-a184-c6d7a19349bc,Manufacturing,"Shipping, Receiving, and Inventory Clerks",.xlsx,3,8123,27,0.037,
+76418a2c-a3c0-4894-b89d-2493369135d9,Manufacturing,"Shipping, Receiving, and Inventory Clerks",.xlsx,3,1165,56,0.393,
