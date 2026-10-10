@@ -42,6 +42,8 @@ def main(argv=None):
     v.add_argument("--tau", type=float, default=0.8)
     e = sub.add_parser("econ", help="print core tables")
     e.add_argument("--tau", type=float, default=0.8)
+    d = sub.add_parser("deploy", help="rebuild runs/site and push it to Vercel (reliability-tax.vercel.app)")
+    d.add_argument("--tau", type=float, default=0.8)
 
     args = p.parse_args(argv)
     if args.cmd == "run":
@@ -54,6 +56,12 @@ def main(argv=None):
     elif args.cmd == "site":
         from .viewer import build_site
         build_site(args.tau)
+    elif args.cmd == "deploy":
+        import subprocess
+        from .viewer import build_site, SITE
+        build_site(args.tau)
+        subprocess.run(["vercel", "deploy", "--prod", "--yes"], cwd=SITE, check=True)
+        print("live at https://reliability-tax.vercel.app")
     elif args.cmd == "econ":
         from .econ import build
         import pandas as pd
