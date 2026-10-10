@@ -25,7 +25,7 @@ def now() -> str:
 
 
 def run_attempt(con, task_row, model: str, k: int, phase: str, arm: str = "base",
-                effort: str | None = None, max_tokens: int = 16000) -> dict:
+                effort: str | None = None, max_tokens: int = 32000) -> dict:
     attempt_id = f"{task_row.task_id}:{model}:{arm}:{k}"
     if attempt_exists(con, attempt_id):
         return {"attempt_id": attempt_id, "skipped": True}
@@ -58,10 +58,10 @@ def run_attempt(con, task_row, model: str, k: int, phase: str, arm: str = "base"
 
     if c.stop_reason == "refusal":
         row["failure_mode"] = "refusal"
+    elif c.stop_reason in ("max_tokens", "incomplete", "length"):
+        row["failure_mode"] = "truncated"   # includes thinking that consumed the whole budget
     elif not c.text.strip():
         row["failure_mode"] = "empty"
-    elif c.stop_reason in ("max_tokens", "incomplete", "length"):
-        row["failure_mode"] = "truncated"
     else:
         try:
             paths = render_all(c.text, OUT, attempt_id.replace(":", "__"))
@@ -76,7 +76,7 @@ def run_attempt(con, task_row, model: str, k: int, phase: str, arm: str = "base"
 
 
 def run_batch(task_ids: list[str], models: list[str], attempts: int, phase: str,
-              arm: str = "base", effort: str | None = None, max_tokens: int = 16000):
+              arm: str = "base", effort: str | None = None, max_tokens: int = 32000):
     df = load_gdpval().set_index("task_id", drop=False)
     con = connect()
     total = len(task_ids) * len(models) * attempts

@@ -25,7 +25,7 @@ def main(argv=None):
     r.add_argument("--phase", default="pilot")
     r.add_argument("--arm", default="base")
     r.add_argument("--effort", default=None)
-    r.add_argument("--max-tokens", type=int, default=16000)
+    r.add_argument("--max-tokens", type=int, default=32000)
     r.add_argument("--tasks", nargs="*", help="explicit task ids")
     r.add_argument("--sample", default="sample_core.csv", help="csv in data/derived with task_id column")
 
