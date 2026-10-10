@@ -1,0 +1,3 @@
+#!/bin/sh
+# usage: ./rtax run --models claude-haiku-5-5 --attempts 1 --tasks <id> ...
+cd "$(dirname "$0")" && PYTHONPATH=src exec .venv/bin/python -m rtax.cli "$@"
