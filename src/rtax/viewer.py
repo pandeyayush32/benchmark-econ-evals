@@ -99,7 +99,7 @@ def build_site(tau: float = 0.8):
         gg = g[g.attempt_id == r.attempt_id].sort_values("rep")
         b = [f"<h1>{html.escape(t.occupation)} · {r.model} · attempt {r.k}</h1>",
              f"<p class=mut>outcome <b>{r.failure_mode}</b> · cost {fmt_money(r.cost_usd)} · in {r.input_tokens or 0} + cached {r.cached_input_tokens or 0} · out {r.output_tokens or 0} · {r.latency_s or 0:.0f}s"
-             + (f" · <span class=bad>{html.escape(str(r.error))}</span>" if r.error else "") + "</p>"]
+             + (f" · <span class=bad>{html.escape(str(r.error))}</span>" if isinstance(r.error, str) else "") + "</p>"]
         if len(gg):
             reps = [json.loads(x) for x in gg["items"] if x != "[]"]
             b.append(f"<h2>Grades</h2><p class=mut>share per rep: {', '.join(f'{s:.2f}' for s in gg.share)} · penalties hit: {', '.join(str(int(p)) for p in gg.penalties_hit)}</p>")
@@ -111,12 +111,12 @@ def build_site(tau: float = 0.8):
                     ev = reps[0][idx]["evidence"] if idx < len(reps[0]) else ""
                     b.append(f"<tr><td class=num>{rub[rid]['score']:+d}</td><td>{html.escape(rub[rid]['criterion'])}</td>{cells}<td class=mut>{html.escape(ev)}</td></tr>")
                 b.append("</table>")
-        if r.deliverable_path:
+        if isinstance(r.deliverable_path, str) and r.deliverable_path:
             b.append("<h2>Deliverable</h2>")
             for rel in json.loads(r.deliverable_path):
                 d = describe_file(ROOT / rel); text = d.pop("text")
                 b.append(f"<div class=card><b>{html.escape(d['name'])}</b> <span class=mut>{html.escape(json.dumps({k:v for k,v in d.items() if k!='name'}))}</span></div><pre>{html.escape(text)}</pre>")
-        if r.raw_text_path:
+        if isinstance(r.raw_text_path, str) and r.raw_text_path:
             b.append(f"<h2>Raw model output</h2><pre>{html.escape((ROOT / r.raw_text_path).read_text())}</pre>")
         (SITE / "attempt" / f"{r.attempt_id.replace(':','__')}.html").write_text(page(f"{t.occupation} attempt", "\n".join(b), 1))
     print(f"site written to {SITE}: {len(a)} attempts, {a.task_id.nunique()} tasks")
