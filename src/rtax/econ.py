@@ -84,7 +84,9 @@ def regimes(tm: pd.DataFrame) -> pd.DataFrame:
                 retry_verified=(nR * (r.c_gen + (r.c_grade or 0))) if feasible else math.nan,
                 expected_per_accepted=((r.c_gen + (r.c_grade or 0)) / r.p) if r.p > 0 else math.nan,
             ))
-    df = pd.DataFrame(rows)
+    cols = ["task_id", "model", "grader_model", "R", "p", "p_lo", "p_hi", "n_obs", "naive",
+            "single_shot", "attempts_for_R", "retry_verified", "expected_per_accepted"]
+    df = pd.DataFrame(rows, columns=cols)
     df["tax"] = df.retry_verified / df.naive
     return df
 
@@ -104,6 +106,8 @@ def summary(df: pd.DataFrame) -> pd.DataFrame:
 def rank_reversal(summ: pd.DataFrame) -> pd.DataFrame:
     """Model rank by median cost at each R. A changing order across R is the reversal result."""
     s = summ.dropna(subset=["median_cost_R"]).copy()
+    if s.empty:
+        return pd.DataFrame()
     s["rank"] = s.groupby("R").median_cost_R.rank(method="min")
     return s.pivot(index="model", columns="R", values="rank")
 
