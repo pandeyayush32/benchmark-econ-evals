@@ -38,6 +38,10 @@ def main(argv=None):
     g.add_argument("--sample", default="sample_core.csv")
 
     s = sub.add_parser("status", help="spend and counts")
+    v = sub.add_parser("site", help="build static viewer into runs/site")
+    v.add_argument("--tau", type=float, default=0.8)
+    e = sub.add_parser("econ", help="print core tables")
+    e.add_argument("--tau", type=float, default=0.8)
 
     args = p.parse_args(argv)
     if args.cmd == "run":
@@ -47,6 +51,15 @@ def main(argv=None):
     elif args.cmd == "grade":
         from .grade import grade_batch
         grade_batch(_tasks_from(args), args.grader, args.reps, args.phase, args.models)
+    elif args.cmd == "site":
+        from .viewer import build_site
+        build_site(args.tau)
+    elif args.cmd == "econ":
+        from .econ import build
+        import pandas as pd
+        pd.set_option("display.width", 200)
+        tm, reg, summ, ranks = build(args.tau)
+        print(summ.to_string(index=False)); print(); print("rank by R:"); print(ranks)
     elif args.cmd == "status":
         from .db import connect
         con = connect()
