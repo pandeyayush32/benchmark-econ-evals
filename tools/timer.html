@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session Timer</title>
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--mute:#78716c;--line:#e7e5e4;--card:#fff;--on:#1d4ed8;--onfg:#fff;--warn:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1917;--fg:#f5f5f4;--mute:#a8a29e;--line:#44403c;--card:#292524;--on:#3b82f6;--onfg:#fff;--warn:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{color:var(--mute);margin:0 0 20px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 16px;background:var(--card)}
+legend{font-weight:600;padding:0 6px}
+label{display:block;margin:6px 0}
+select,input[type=text],input[type=number],textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+button{font:inherit;padding:12px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-align:left}
+button .t{display:block;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+button.on{background:var(--on);color:var(--onfg);border-color:var(--on)}
+button.on .t{color:var(--onfg)}
+.big{font-size:40px;font-variant-numeric:tabular-nums;font-weight:600;margin:6px 0}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.act button{text-align:center}
+.warn{color:var(--warn)}
+.hint{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>Session timer</h1>
+<p class="sub">Click the stage you are in. Switching stages stops the old clock and starts the new one. "Break" time is not counted.</p>
+
+<fieldset><legend>Session</legend>
+<div class="row">
+<label>Person <input id="who" type="text" placeholder="e.g. ayush"></label>
+<label>Task <select id="task"><option value="A_orchestra_labor_cost">A: Orchestra labor cost</option><option value="B_capital_budgeting">B: Capital budgeting</option></select></label>
+<label>Condition <select id="cond"><option value="alone">Human alone (no AI)</option><option value="with_ai">Human + AI</option></select></label>
+</div>
+<label>AI model used (Human + AI only) <input id="model" type="text" placeholder="e.g. claude-sonnet-5-5"></label>
+</fieldset>
+
+<fieldset><legend>Clock</legend>
+<div class="big" id="total">0:00:00</div>
+<div class="hint">Counted time (all stages except Break)</div>
+<div class="stages" id="stages"></div>
+<div class="act">
+<button id="pause">Pause (Break)</button>
+<button id="aiplus">+1 AI generation</button>
+<button id="failplus">+1 AI attempt thrown away</button>
+</div>
+<p class="hint">AI generations: <b id="nai">0</b>. Attempts thrown away: <b id="nfail">0</b>.</p>
+</fieldset>
+
+<fieldset><legend>When you finish</legend>
+<label>Would you hand this in to your boss as is? <select id="usable"><option value="">choose</option><option>yes</option><option>yes, with small fixes</option><option>no</option></select></label>
+<label>Errors you know are still in it, or other notes <textarea id="notes" rows="3"></textarea></label>
+<div class="act">
+<button id="export">Download log (.json)</button>
+<button id="reset" class="warn">Reset</button>
+</div>
+<p class="hint">Save the downloaded file into <code>benchmark-econ-evals/data/human/</code>.</p>
+</fieldset>
+
+<fieldset><legend>Log</legend><table><thead><tr><th>Stage</th><th>Start</th><th>Minutes</th></tr></thead><tbody id="log"></tbody></table></fieldset>
+</main>
+<script>
+const STAGES={
+ alone:[["read","Reading the task + files"],["work","Doing the work"],["check","Checking my own work"],["fix","Fixing my own errors"]],
+ with_ai:[["read","Reading the task + files"],["prompt","Writing / editing prompts"],["wait","Waiting for AI"],["check","Checking AI output"],["fix","Correcting AI output by hand"],["failed","Time on an attempt I threw away"]]
+};
+let S={segs:[],cur:null,nai:0,nfail:0};
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("rtax_timer",JSON.stringify({S,f:form()}))}catch(e){}}
+function form(){return{who:$("who").value,task:$("task").value,cond:$("cond").value,model:$("model").value,usable:$("usable").value,notes:$("notes").value}}
+function load(){try{const j=JSON.parse(localStorage.getItem("rtax_timer")||"null");if(j){S=j.S;for(const k in j.f)$(k).value=j.f[k]}}catch(e){}}
+function close(){if(S.cur){S.cur.end=Date.now();S.segs.push(S.cur);S.cur=null}}
+function start(k){close();if(k)S.cur={stage:k,start:Date.now()};save();draw()}
+function secs(k){let t=0;for(const s of S.segs)if(!k||s.stage===k)t+=s.end-s.start;if(S.cur&&(!k||S.cur.stage===k))t+=Date.now()-S.cur.start;return t/1000}
+const fmt=t=>{t=Math.floor(t);return`${Math.floor(t/3600)}:${String(Math.floor(t/60)%60).padStart(2,"0")}:${String(t%60).padStart(2,"0")}`};
+function draw(){
+ const st=STAGES[$("cond").value];
+ $("stages").innerHTML="";
+ for(const[k,l]of st){const b=document.createElement("button");b.className=S.cur&&S.cur.stage===k?"on":"";b.innerHTML=`${l}<span class="t">${fmt(secs(k))}</span>`;b.onclick=()=>start(k);$("stages").appendChild(b)}
+ $("total").textContent=fmt(secs());$("nai").textContent=S.nai;$("nfail").textContent=S.nfail;
+ $("pause").className=S.cur?"":"on";
+ $("log").innerHTML=S.segs.slice(-12).reverse().map(s=>`<tr><td>${s.stage}</td><td>${new Date(s.start).toLocaleTimeString()}</td><td>${((s.end-s.start)/60000).toFixed(1)}</td></tr>`).join("");
+}
+$("pause").onclick=()=>start(null);
+$("aiplus").onclick=()=>{S.nai++;save();draw()};
+$("failplus").onclick=()=>{S.nfail++;save();draw()};
+$("cond").onchange=()=>{save();draw()};
+for(const id of["who","task","model","usable","notes"])$(id).oninput=save;
+$("export").onclick=()=>{close();save();const f=form();const by={};for(const s of S.segs)by[s.stage]=(by[s.stage]||0)+(s.end-s.start)/60000;
+ const out={...f,minutes_by_stage:by,minutes_total:Object.values(by).reduce((a,b)=>a+b,0),ai_generations:S.nai,ai_attempts_discarded:S.nfail,segments:S.segs,exported_at:new Date().toISOString()};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));a.download=`session_${f.who||"anon"}_${f.task}_${f.cond}.json`;a.click();draw()};
+$("reset").onclick=()=>{if(confirm("Clear this session?")){S={segs:[],cur:null,nai:0,nfail:0};save();draw()}};
+load();draw();setInterval(draw,1000);
+</script>
+</body>
+</html>

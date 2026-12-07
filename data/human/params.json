@@ -1,0 +1,28 @@
+{
+  "global": {
+    "T_H_hours": 6.733,
+    "t_review_hours": 1.817,
+    "t_reject_failed_hours": 0.033,
+    "t_prompt_hours": 0.25,
+    "t_edit_hours": 0.25,
+    "e_H": 0.05,
+    "k_max": 3,
+    "base_wage": 53.6,
+    "wage_grid": [10, 15, 20, 25, 35, 53.6, 75, 100, 150, 200, 300],
+    "loss_grid": [0, 100, 300, 1000, 3000, 10000, 30000, 100000, 300000, 1000000]
+  },
+  "tasks": {
+    "A_orchestra_labor_cost": {"note": "payroll budget for 103 musicians; expert current-year total $16.22M"},
+    "B_capital_budgeting": {"note": "board memo allocating $100M across two projects at 9% WACC"}
+  },
+  "_sources": {
+    "T_H_hours": "GDPval (Patwardhan et al. 2025, App. A.2.4): mean expert completion time HT = 404 min over the 220-task gold set.",
+    "t_review_hours": "GDPval: mean expert review time of one model deliverable RT = 109 min.",
+    "base_wage": "GDPval: mean HC = $361 for HT = 404 min, i.e. $53.6/hour at BLS May 2024 median occupational wages.",
+    "t_prompt_hours": "Assumption: 15 minutes to write the prompt and attach the reference files.",
+    "t_edit_hours": "Assumption: 15 minutes to bring a core-usable deliverable to as-is quality (e.g. remove invented NPV point estimates).",
+    "t_reject_failed_hours": "Assumption: 2 minutes to see that a run produced no deliverable.",
+    "e_H": "Assumption: 5% chance a professional's own finished work still has a material error; sensitivity 1-15%.",
+    "k_max": "Assumption: three AI tries before the professional does the task alone (cf. GDPval 'try n times, then fix')."
+  }
+}
