@@ -296,7 +296,7 @@ P("Four Anthropic models, from cheapest to most expensive, attempted each task e
   "and attempts that hit the cap are still billed. Models returned the deliverable as "
   "structured text that a fixed renderer converted to .xlsx, .docx or .pdf, so every model faced the same "
   "file-production constraint. Tokens, latency, cost and failure mode were logged for every attempt. Total "
-  "API spend for the study was $62, of which $53 was generation and $9 grading.")
+  "API spend for the study was $62, of which $53 was generation and $9 grading; the robustness re-run in Section 6.1 cost a further $5.")
 H2("5.2 Usability")
 P("Each of the 64 attempts was judged usable or not against the task's hard requirements and the expert's "
   "reference deliverable, using deterministic checks rather than an AI model:")
