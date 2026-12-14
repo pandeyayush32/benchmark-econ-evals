@@ -4,21 +4,104 @@ from pathlib import Path
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt, RGBColor
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parents[1]
+import json as _json
+_HV = ROOT / "data" / "human" / "human_vs_reference.json"
+HV = _json.loads(_HV.read_text()) if _HV.exists() else None       # blind human review, if done
+
+
+def _robust():
+    """Task A re-run at the 128K output maximum (phase 'robust'): counts, cost, implied reviewed-AI hours."""
+    import sqlite3, sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from rtax.labor import expected_ai_human, jeffreys
+    ref = [c for c in _json.loads((ROOT / "data/derived/reference_checks.json").read_text())["checks"] if c.get("phase") == "robust"]
+    if not ref:
+        return None
+    con = sqlite3.connect(f"file:{ROOT/'runs/runs.db'}?mode=ro", uri=True)
+    G = _json.loads((ROOT / "data/human/params.json").read_text())["global"]
+    out = {}
+    for m in ("claude-haiku-5-5", "claude-sonnet-5-5"):
+        rs = [c for c in ref if c["model"] == m]
+        if not rs:
+            continue
+        rows = con.execute("SELECT cost_usd, latency_s, failure_mode, output_tokens FROM attempts WHERE phase='robust' AND model=?", (m,)).fetchall()
+        n = len(rs); ok = sum(c["failure_mode"] == "ok" for c in rs); use = sum(c["usable"] for c in rs)
+        cost = sum(r[0] for r in rows) / len(rows); wait = sum(r[1] for r in rows) / len(rows) / 3600
+        q = jeffreys(use, n); ok_rate = ok / n
+        t_check = ok_rate * G["t_review_hours"] + (1 - ok_rate) * G["t_reject_failed_hours"]
+        _, hrs = expected_ai_human(q, cost, G["t_prompt_hours"], t_check, wait, G["T_H_hours"], G["k_max"], 0.0)
+        out[m] = dict(n=n, ok=ok, usable=use, cost=cost, hours=hrs,
+                      broken=sum("do not exist" in c["reason"] for c in rs), unverified=sum(c["verdict"] == "unverified" for c in rs))
+    return out
+
+
+ROB = _robust()
+if ROB:
+    _h, _s = ROB.get("claude-haiku-5-5"), ROB.get("claude-sonnet-5-5")
+    ROB_N = sum(v["n"] for v in ROB.values()); ROB_OK = sum(v["ok"] for v in ROB.values()); ROB_USE = sum(v["usable"] for v in ROB.values())
+    ROB_BEST_H = min(v["hours"] for v in ROB.values())
+    ROB_HELPS = ROB_BEST_H < 0.8 * 6.733          # reviewed AI saves at least 20% of the professional's time
+    ROB_TEXT = (
+        "Robustness. To test whether the output cap drove this result, I re-ran Haiku and Sonnet on Task A eight "
+        "more times each at 128,000 output tokens, the largest output either model allows. "
+        f"Haiku delivered {_h['ok']} of {_h['n']} workbooks and Sonnet {_s['ok']} of {_s['n']}; "
+        f"{ROB_USE} of the {ROB_N} attempts passed the reference checks"
+        + (f" ({sum(v['unverified'] for v in ROB.values())} of them only provisionally, because the formula engine could not fully evaluate them)" if sum(v['unverified'] for v in ROB.values()) else "")
+        + (f", and {sum(v['broken'] for v in ROB.values())} of the delivered workbooks again referenced sheets that did not exist" if sum(v['broken'] for v in ROB.values()) else "")
+        + f". Mean API cost per attempt was ${_h['cost']:.2f} for Haiku and ${_s['cost']:.2f} for Sonnet. "
+        + (f"With these success rates, reviewed AI on Task A would take about {ROB_BEST_H:.1f} expected hours against "
+           "6.7 for the professional alone, so a large part of the Task A failure is the output cap: given room to "
+           "finish, the spreadsheet task moves toward the memo result." if ROB_HELPS else
+           f"With these success rates, reviewed AI on Task A would still take about {ROB_BEST_H:.1f} expected hours "
+           "against 6.7 for the professional alone. Doubling the cap lets more attempts finish but does not make "
+           "the finished workbooks reliably correct, so the Task A result is not an artifact of the 64,000-token limit."))
+else:
+    ROB_TEXT = None; ROB_HELPS = None
 REP = ROOT / "runs" / "report"
 OUTF = REP / "Pandey_When_Is_AI_Cheaper.docx"
 
 d = Document()
-st = d.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(11.5)
-for s in ("Heading 1", "Heading 2", "Title"):
-    d.styles[s].font.name = "Times New Roman"; d.styles[s].font.color.rgb = RGBColor(0, 0, 0)
+for sec in d.sections:
+    sec.top_margin = sec.bottom_margin = sec.left_margin = sec.right_margin = Inches(1)
+st = d.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(12)
+st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+st.paragraph_format.line_spacing = 1.15
+for s_, sz in (("Heading 1", 13), ("Heading 2", 12), ("Title", 17)):
+    h = d.styles[s_]; h.font.name = "Times New Roman"; h.font.size = Pt(sz); h.font.bold = True
+    h.font.color.rgb = RGBColor(0, 0, 0); h.element.rPr.rFonts.set(qn("w:asciiTheme"), "") if False else None
+    rf = h.element.rPr.find(qn("w:rFonts"))
+    if rf is not None:
+        for k in list(rf.attrib):
+            if "Theme" in k: del rf.attrib[k]
+        rf.set(qn("w:ascii"), "Times New Roman"); rf.set(qn("w:hAnsi"), "Times New Roman")
+    h.paragraph_format.space_before = Pt(14 if s_ == "Heading 1" else 10); h.paragraph_format.space_after = Pt(4)
+H2STYLE = d.styles["Heading 2"]; H2STYLE.font.italic = True
+
+# page numbers, centered footer
+fp = d.sections[0].footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+for kind, txt in (("begin", None), (None, "PAGE"), ("end", None)):
+    r_ = fp.add_run()
+    if kind:
+        el = OxmlElement("w:fldChar"); el.set(qn("w:fldCharType"), kind)
+    else:
+        el = OxmlElement("w:instrText"); el.set(qn("xml:space"), "preserve"); el.text = txt
+    r_._r.append(el); r_.font.size = Pt(10)
+
+cp = d.core_properties
+cp.author = "Ayush Pandey"; cp.last_modified_by = "Ayush Pandey"
+cp.title = "When Is AI Cheaper Than a Professional? Full-Cost Evidence from Two Finance Tasks"
+cp.subject = "Independent Study in Economics"; cp.comments = ""; cp.keywords = ""; cp.category = ""
 
 
 def P(text, italic=False, bold=False, align=None, size=None):
     p = d.add_paragraph(); r = p.add_run(text); r.italic = italic; r.bold = bold
     if size: r.font.size = Pt(size)
-    if align: p.alignment = align
+    p.alignment = align if align is not None else WD_ALIGN_PARAGRAPH.JUSTIFY
     p.paragraph_format.space_after = Pt(6)
     return p
 
@@ -32,26 +115,48 @@ def EQ(t):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
-def TABLE(rows, header=True, widths=None, size=9.5):
-    t = d.add_table(rows=len(rows), cols=len(rows[0])); t.style = "Light Grid Accent 1" if "Light Grid Accent 1" in [s.name for s in d.styles] else "Table Grid"
+def _shade(cell, hex_):
+    tcPr = cell._tc.get_or_add_tcPr(); sh = OxmlElement("w:shd")
+    sh.set(qn("w:val"), "clear"); sh.set(qn("w:color"), "auto"); sh.set(qn("w:fill"), hex_); tcPr.append(sh)
+
+
+_TN = [0]
+
+
+def TABLE(rows, caption=None, size=10):
+    if caption:
+        _TN[0] += 1
+        cp_ = d.add_paragraph(); cp_.paragraph_format.space_before = Pt(6); cp_.paragraph_format.space_after = Pt(3)
+        cp_.paragraph_format.keep_with_next = True
+        r1 = cp_.add_run(f"Table {_TN[0]}. "); r1.bold = True; r1.font.size = Pt(10.5)
+        r2 = cp_.add_run(caption); r2.font.size = Pt(10.5)
+    t = d.add_table(rows=len(rows), cols=len(rows[0])); t.style = "Table Grid"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, row in enumerate(rows):
         for j, v in enumerate(row):
             c = t.cell(i, j); c.text = ""
-            r = c.paragraphs[0].add_run(str(v)); r.font.size = Pt(size); r.bold = header and i == 0
-    d.add_paragraph()
+            para = c.paragraphs[0]; para.paragraph_format.space_after = Pt(0)
+            r = para.add_run(str(v)); r.font.size = Pt(size); r.bold = i == 0
+            if i == 0:
+                _shade(c, "E7E6E6")
+    d.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
 def FIG(path, caption):
     d.add_picture(str(path), width=Inches(6.5))
     d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-    P(caption, italic=True, size=9.5)
+    d.paragraphs[-1].paragraph_format.keep_with_next = True
+    num, rest = caption.split(". ", 1)
+    cp_ = d.add_paragraph(); cp_.paragraph_format.space_after = Pt(10)
+    r1 = cp_.add_run(num + ". "); r1.bold = True; r1.font.size = Pt(10.5)
+    r2 = cp_.add_run(rest); r2.font.size = Pt(10.5)
 
 
 # ------------------------------------------------------------------ front matter
 t = d.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = t.add_run("When Is AI Cheaper Than a Professional?\nFull-Cost Evidence from Two Finance Tasks"); r.bold = True; r.font.size = Pt(17)
-P("Ayush Pandey", align=WD_ALIGN_PARAGRAPH.CENTER)
-P("Independent Study in Economics, supervised by Professor Rizzo · December 2026", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=10)
+P("Ayush Pandey", align=WD_ALIGN_PARAGRAPH.CENTER, size=12.5)
+P("Independent Study in Economics · Supervisor: Professor Rizzo · December 2026", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=11)
 
 H1("Abstract")
 P("Benchmarks report how often AI models produce acceptable work, but a firm deciding whether to replace "
@@ -68,8 +173,13 @@ P("Benchmarks report how often AI models produce acceptable work, but a firm dec
   "cheapest only while an error costs less than about $140 (memo) to $380 (spreadsheet); above that, the "
   "required reliability rises to the professional's own and the optimum is professional review. Third, "
   "whether review saves time depends on the task. On the memo, review cuts expected time from 6.7 to 2.5 "
-  "hours (−63%). On the spreadsheet, 31 of 32 attempts were unusable and AI assistance saves essentially "
-  "nothing. An AI grader agreed with the reference checks on 80% of attempts and passed 8 unusable "
+  "hours (−63%). On the spreadsheet, 31 of 32 attempts were unusable under a 64,000-token output cap and AI "
+  "assistance saves essentially nothing"
+  + ("" if ROB_TEXT is None else
+     (f"; at the models' 128,000-token maximum, {ROB_USE} of {ROB_N} re-run attempts were usable, so much of that failure is the cap"
+      if ROB_HELPS else
+      "; doubling the cap to the models' 128,000-token maximum does not change that conclusion"))
+  + ". An AI grader agreed with the reference checks on 80% of attempts and passed 8 unusable "
   "deliverables, so agreement among AI graders does not establish correctness.")
 
 # ------------------------------------------------------------------ 1
@@ -120,7 +230,7 @@ P("Both tasks come from GDPval's public gold set (220 tasks across 44 occupation
   "occupation 'Financial Managers'. Each was written by an industry expert, comes with reference files, an "
   "expert-authored rubric, and the expert's own completed deliverable. GDPval reports that experts needed "
   "404 minutes per task on average.")
-TABLE([
+TABLE(caption='The two tasks.', rows=[
     ["", "Task A: Orchestra labor cost", "Task B: Capital-budgeting memo"],
     ["Assignment", "Cost a new collective bargaining agreement for 103 musicians: compensation by type and quarter for the current year, input cells for renegotiated terms, and two-year projections with year-over-year growth.",
      "Evaluate two projects ($50M emerging-market expansion; $40M R&D with a 30% chance of failure) at a 9% WACC, give directional NPV/IRR, recommend one, set out risks and mitigations, and allocate $100M across both. Board report, at most 15 pages."],
@@ -138,7 +248,7 @@ P("Every option j has an expected cost per task that is linear in the profession
 EQ("C_j(w, L) = a_j + b_j · w + e_j · L")
 P("where a_j is the expected API spend, b_j the expected professional hours, and e_j the probability that "
   "an unusable deliverable is shipped.")
-TABLE([
+TABLE(caption='Expected cost components of each workflow.', rows=[
     ["Option", "API spend a", "Professional hours b", "Error probability e"],
     ["H: professional alone", "0", "T_H", "e_H"],
     ["AI shipped unchecked", "c", "t_p", "1 − q_s"],
@@ -169,7 +279,12 @@ H2("5.1 AI attempts")
 P("Four Anthropic models, from cheapest to most expensive, attempted each task eight times: Claude Haiku 5.5, "
   "Sonnet 5.5, Opus 5.5 and Fable 5.1 (list prices $0.10/$0.50, $2/$10, $4/$20 and $10/$50 per million "
   "input/output tokens). Each attempt received the expert's prompt and the full text of the reference files, "
-  "with medium reasoning effort and a 64,000-token output limit. Models returned the deliverable as "
+  "with medium reasoning effort and a 64,000-token output limit. The limit was set after a pilot in which "
+  "6 of 23 attempts were cut off at 32,000 tokens (in three of them the model's internal reasoning, which "
+  "counts against the same limit, used up the entire budget), and it was held at 64,000 to keep the cost of "
+  "a single attempt bounded: a Fable attempt that uses the whole limit costs about $3.20. A cap of this kind "
+  "is also what a firm deploying AI sets in practice. It limits what the firm will pay for any one attempt, "
+  "and attempts that hit the cap are still billed. Models returned the deliverable as "
   "structured text that a fixed renderer converted to .xlsx, .docx or .pdf, so every model faced the same "
   "file-production constraint. Tokens, latency, cost and failure mode were logged for every attempt. Total "
   "API spend for the study was $62, of which $53 was generation and $9 grading.")
@@ -184,6 +299,11 @@ P("Task B. The core standard requires at most 15 pages, use of the 9% WACC and o
   "named project recommendation. The strict standard adds the prompt's explicit instruction to give "
   "'directional estimates, not exact calculations': the memo must not present point estimates of NPV or IRR. "
   "A memo that meets the core but not the strict standard is treated as usable after a 15-minute edit.")
+if HV:
+    P(f"As a check on these rules, a reviewer judged {HV['n']} of the deliverables blind, without knowing which "
+      "model produced them or how the AI grader had scored them, against the same question: could this be "
+      "handed to a manager as is or after minor edits? The sample contains every Task A workbook that was "
+      "delivered and three Task B memos per model.")
 H2("5.3 AI grader")
 P("Separately, Claude Sonnet 5.5 graded every attempt against the full expert rubric three times. An attempt "
   "passes if the majority of the three gradings award at least 80% of rubric points with no penalty item "
@@ -196,7 +316,7 @@ P("Professional time is priced with GDPval's validated expert measurements (Patw
   "occupational wages. Prompting takes 15 minutes, a light edit 15 minutes, and the professional's own "
   "residual error rate is e_H = 5%; the professional allows k = 3 AI attempts before doing the task alone. "
   "Section 6.4 varies each of these.")
-TABLE([
+TABLE(caption='Parameters and sources.', rows=[
     ["Parameter", "Value", "Source"],
     ["Professional completion time T_H", "404 min (6.73 h)", "GDPval mean expert completion time"],
     ["Review of one AI deliverable t_r", "109 min", "GDPval mean expert review time"],
@@ -210,7 +330,7 @@ TABLE([
 # ------------------------------------------------------------------ 6
 H1("6. Results")
 H2("6.1 What the AI produced")
-TABLE([
+TABLE(caption='AI attempts and usability by model (8 attempts per model and task).', rows=[
     ["Model", "API $ / attempt (A)", "Delivered (A)", "Usable (A)", "API $ / attempt (B)", "Usable core (B)", "Usable strict (B)"],
     ["Haiku 5.5", "$0.03", "0/8", "0/8", "$0.01", "8/8", "0/8"],
     ["Sonnet 5.5", "$0.57", "4/8", "1/8", "$0.14", "8/8", "0/8"],
@@ -221,6 +341,12 @@ P("Task A defeated every model. Twenty-eight of 32 attempts exhausted the 64,000
   "finishing, because writing out a three-year, quarterly, 103-musician model cell by cell is long. Of the "
   "four Sonnet workbooks that were delivered, three contained formulas pointing to sheets that were never "
   "created, so they would display reference errors when opened. A failed Fable attempt still cost $3.23.")
+P("This is a result about the task under this setup, in which the model has no spreadsheet software or code "
+  "execution and may write at most 64,000 tokens, not a finding that AI cannot build payroll models. It is "
+  "nonetheless the economically relevant result for a firm that caps what it spends per attempt: the firm "
+  "faces exactly these failures and pays for every one of them.")
+if ROB_TEXT:
+    P(ROB_TEXT)
 P("Task B was the opposite. Haiku and Sonnet met the core standard on all eight attempts and Fable on seven. "
   "Opus, despite being the second most expensive model, met it on none: every Opus memo ran 18 to 23 pages "
   "against a 15-page limit. Price is therefore a poor guide to usability. And no memo from any model met "
@@ -231,7 +357,7 @@ FIG(REP / "fig3_grader_vs_reference.png",
     "No attempt on either task was usable as delivered under the strict standard.")
 
 H2("6.2 Does the AI grader establish correctness?")
-TABLE([
+TABLE(caption='AI grader verdict against the reference checks, all 64 attempts.', rows=[
     ["", "Usable (core)", "Not usable", "Total"],
     ["AI grader: pass", "19", "8", "27"],
     ["AI grader: fail", "5", "32", "37"],
@@ -246,12 +372,20 @@ P("The AI grader's three gradings agreed with one another on 83% of attempts, ye
   "ship work would have shipped an unusable deliverable 30% of the time on the core standard and every "
   "time on the strict one. Agreement among AI graders, or of a grader with itself, is not evidence of "
   "correctness.")
+if HV:
+    dis = HV["n"] - HV["agree"]
+    P(f"The blind human review agreed with the reference checks on {HV['agree']} of {HV['n']} deliverables"
+      + ("." if dis == 0 else f"; the {dis} disagreement{'s' if dis > 1 else ''} are listed in the replication files.")
+      + (" The rule-based checks therefore track a person's judgment of usability closely, while the AI grader "
+         "does not." if HV["agree"] / HV["n"] >= 0.8 else
+         " The rule-based checks capture the hard requirements but not everything a person weighs, so the "
+         "usability rates in Table 4 should be read with that caveat."))
 
 H2("6.3 Break-even wage and the cost of errors")
-P("Table 4 gives the expected professional hours and cost at the benchmark wage when errors are free "
+P("Table 6 gives the expected professional hours and cost at the benchmark wage when errors are free "
   "(L = 0). Figure 2 shows how the break-even wage of each workflow changes with the error cost, and "
   "Figure 3 the expected cost of each workflow.")
-TABLE([
+TABLE(caption='Expected professional hours and cost per task at the benchmark wage, errors costless (L = 0).', rows=[
     ["Workflow (best model)", "Hours (A)", "Cost at $53.60/h, L=0 (A)", "Hours (B)", "Cost at $53.60/h, L=0 (B)"],
     ["Professional alone", "6.73", "$361", "6.73", "$361"],
     ["AI shipped unchecked", "0.25", "$13", "0.25", "$13"],
@@ -294,7 +428,7 @@ P("Two further patterns matter for practice. First, failures that are visible ar
   "constraint, reviewed Opus on Task B takes 11.25 hours, more than the professional alone.")
 
 H2("6.4 Sensitivity")
-TABLE([
+TABLE(caption='Sensitivity of the main results (error cost L = $10,000 where stated).', rows=[
     ["Variant", "Task A: cheapest at $53.60/h, L = $10,000", "Task B: cheapest at $53.60/h, L = $10,000", "Task B break-even wage (reviewed)"],
     ["Base case", "Reviewed AI (≈0.5 h saved)", "Reviewed AI (Haiku)", "$0.003/h"],
     ["Professional time × 0.5 (202 min)", "Professional alone", "Reviewed AI", "$0.015/h"],
@@ -318,8 +452,14 @@ P("Two tasks from one occupation cannot support claims about professions or the 
   "reference checks are deterministic and transparent but encode only the hard requirements; they do not "
   "judge the quality of the memo's reasoning, so 'usable' is a necessary rather than a sufficient condition. "
   "The models wrote deliverables as structured text rendered by a fixed converter, not with spreadsheet "
-  "software or code execution; with tools, Task A's output-length failures might disappear, which would "
-  "move it toward Task B. Prices are list prices on the run date, eight attempts per cell leave wide "
+  "software or code execution"
+  + (", and the Task A results hold for a 64,000-token output cap. " if ROB_TEXT is None else
+     (". Raising the cap to the 128,000-token maximum moved Task A toward Task B (Section 6.1), and code "
+      "execution could move it further. " if ROB_HELPS else
+      ". The Task A failure survived raising the cap to the 128,000-token maximum (Section 6.1); code execution, "
+      "which would let a model build the workbook with a short program instead of writing every cell, is the "
+      "remaining untested setting. "))
+  + "Prices are list prices on the run date, eight attempts per cell leave wide "
   "intervals, and the error cost L is a free parameter that the firm, not the model, must supply.")
 
 # ------------------------------------------------------------------ 8
@@ -329,7 +469,11 @@ P("Is AI labor cheaper than human labor? On these tasks, the answer depends almo
   "finance deliverable, AI output must be reviewed by a professional, and AI is worthwhile exactly when "
   "reviewing it is faster than doing the work. That was true for the capital-budgeting memo, where reviewed "
   "AI cut expected cost by 63% at every error cost, and false for the labor-cost spreadsheet, where nearly "
-  "every attempt failed and the professional ended up doing the work. Cheaper models were as usable as, or "
+  "every attempt failed under the study's output cap and the professional ended up doing the work"
+  + ("" if ROB_TEXT is None else
+     (" (with the cap raised to the models' maximum, the gap narrows considerably)" if ROB_HELPS else
+      " (raising the cap to the models' maximum did not change this)"))
+  + ". Cheaper models were as usable as, or "
   "more usable than, expensive ones, and an AI grader was not a substitute for checking the work: it passed "
   "deliverables that were broken or violated the brief. For firms, the practical rule is to measure the "
   "review-to-completion time ratio and the visible-failure rate on their own tasks before counting on "

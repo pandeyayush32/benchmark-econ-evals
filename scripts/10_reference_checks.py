@@ -18,8 +18,9 @@ from rtax.render import describe_file  # noqa
 
 EXPERT_A_TOTAL = 16_220_885
 con = sqlite3.connect(f"file:{ROOT/'runs/runs.db'}?mode=ro", uri=True)
-rows = con.execute("SELECT attempt_id, task_id, model, k, failure_mode, deliverable_path FROM attempts "
-                   "WHERE phase='main' ORDER BY task_id, model, k").fetchall()
+# main = the study; robust = Task A re-run at the models' 128K output maximum (Section 6.1)
+rows = con.execute("SELECT attempt_id, task_id, model, k, failure_mode, deliverable_path, phase, arm FROM attempts "
+                   "WHERE phase IN ('main','robust') ORDER BY phase, task_id, model, k").fetchall()
 
 
 def check_a(p: Path) -> dict:
@@ -86,7 +87,7 @@ def check_b(paths: list[Path]) -> dict:
 
 
 out = []
-for aid, tid, model, k, fm, dp in rows:
+for aid, tid, model, k, fm, dp, phase, arm in rows:
     paths = [ROOT / x for x in json.loads(dp or "[]")]
     if fm != "ok" or not paths:
         r = dict(usable=0, usable_strict=0, verdict="not_usable", reason=f"no deliverable ({fm})")
@@ -94,6 +95,6 @@ for aid, tid, model, k, fm, dp in rows:
         r = check_a([x for x in paths if x.suffix == ".xlsx"][0])
     else:
         r = check_b(paths)
-    out.append(dict(attempt_id=aid, model=model, k=k, failure_mode=fm, **r))
-    print(f"{tid[:4]} {model:18} k={k} core={r['usable']} strict={r['usable_strict']} {r['reason'][:100]}".replace("\n", " "))
+    out.append(dict(attempt_id=aid, model=model, k=k, phase=phase, arm=arm, failure_mode=fm, **r))
+    print(f"{phase:6} {tid[:4]} {model:18} k={k} core={r['usable']} strict={r['usable_strict']} {r['reason'][:100]}".replace("\n", " "))
 (ROOT / "data/derived/reference_checks.json").write_text(json.dumps({"checks": out}, indent=1))

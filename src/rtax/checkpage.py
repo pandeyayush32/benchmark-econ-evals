@@ -47,7 +47,9 @@ def pick(df: pd.DataFrame, per_cell: int) -> pd.DataFrame:
     """Per (task, model): up to per_cell ok attempts, mixing AI-grader pass and fail when possible."""
     rng = random.Random(SEED)
     out = []
-    for _, g in df.groupby(["task", "model"]):
+    for (task, _m), g in df.groupby(["task", "model"]):
+        if task.startswith("A"):              # Task A: so few deliverables that every one is checked
+            out += g.attempt_id.tolist(); continue
         p = g[g.grader_pass == True].attempt_id.tolist()
         f = g[g.grader_pass != True].attempt_id.tolist()
         rng.shuffle(p); rng.shuffle(f)
@@ -59,7 +61,7 @@ def pick(df: pd.DataFrame, per_cell: int) -> pd.DataFrame:
     return df[df.attempt_id.isin(out)]
 
 
-def build_check_page(labels: dict[str, str], tau: float = 0.8, per_cell: int = 2) -> int:
+def build_check_page(labels: dict[str, str], tau: float = 0.8, per_cell: int = 3) -> int:
     from .labor import ai_table
     ai = ai_table(tau, labels)
     ok = ai[ai.failure_mode == "ok"]
@@ -82,8 +84,13 @@ def build_check_page(labels: dict[str, str], tau: float = 0.8, per_cell: int = 2
             texts.append(f"[file {blind}  {json.dumps(facts)}]\n{d['text']}")
         items.append(dict(attempt_id=r.attempt_id, task=r.task, files=files, text="\n\n".join(texts)))
     random.Random(SEED).shuffle(items)
+    key = {}
     for n, it in enumerate(items):
         it["n"] = n + 1
+        code = f"item{n + 1:02d}"
+        key[code] = it["attempt_id"]
+        it["attempt_id"] = code                    # blind: the page never sees which model made it
+    (ROOT / "data" / "human" / "check_key.json").write_text(json.dumps(key, indent=1))
     (SITE / "check.html").write_text(_html(items))
     return len(items)
 
@@ -143,3 +150,10 @@ document.getElementById("export").onclick=()=>{{
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({{checks,exported_at:new Date().toISOString()}},null,2)],{{type:"application/json"}}));a.download="ai_checks.json";a.click()}};
 draw();
 </script></body></html>"""
+
+
+if __name__ == "__main__":
+    import pandas as pd
+    lab = pd.read_csv(ROOT / "data" / "derived" / "sample_econ2.csv")
+    n = build_check_page(dict(zip(lab.task_id, lab.label)))
+    print(f"wrote {SITE / 'check.html'} with {n} items")
