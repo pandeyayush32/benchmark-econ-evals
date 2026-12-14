@@ -45,7 +45,9 @@ if ROB:
     _h, _s = ROB.get("claude-haiku-5-5"), ROB.get("claude-sonnet-5-5")
     ROB_N = sum(v["n"] for v in ROB.values()); ROB_OK = sum(v["ok"] for v in ROB.values()); ROB_USE = sum(v["usable"] for v in ROB.values())
     ROB_BEST_H = min(v["hours"] for v in ROB.values())
-    ROB_HELPS = ROB_BEST_H < 0.8 * 6.733          # reviewed AI saves at least 20% of the professional's time
+    ROB_SAVE = 1 - ROB_BEST_H / 6.733
+    ROB_LEVEL = "large" if ROB_SAVE >= 0.5 else ("partial" if ROB_SAVE >= 0.1 else "none")
+    ROB_HELPS = ROB_LEVEL != "none"
     ROB_TEXT = (
         "Robustness. To test whether the output cap drove this result, I re-ran Haiku and Sonnet on Task A eight "
         "more times each at 128,000 output tokens, the largest output either model allows. "
@@ -56,7 +58,12 @@ if ROB:
         + f". Mean API cost per attempt was ${_h['cost']:.2f} for Haiku and ${_s['cost']:.2f} for Sonnet. "
         + (f"With these success rates, reviewed AI on Task A would take about {ROB_BEST_H:.1f} expected hours against "
            "6.7 for the professional alone, so a large part of the Task A failure is the output cap: given room to "
-           "finish, the spreadsheet task moves toward the memo result." if ROB_HELPS else
+           "finish, the spreadsheet task moves toward the memo result." if ROB_LEVEL == "large" else
+           f"With these success rates, reviewed AI on Task A would take about {ROB_BEST_H:.1f} expected hours against "
+           f"6.7 for the professional alone, a saving of about {ROB_SAVE:.0%}, well short of the 63% on the memo. The "
+           "output cap explains part of the Task A failure, but most workbooks that finished were still wrong: some "
+           "referenced sheets that were never written, and others produced totals far from the expert's (one "
+           "included only 8 of the 103 musicians)." if ROB_LEVEL == "partial" else
            f"With these success rates, reviewed AI on Task A would still take about {ROB_BEST_H:.1f} expected hours "
            "against 6.7 for the professional alone. Doubling the cap lets more attempts finish but does not make "
            "the finished workbooks reliably correct, so the Task A result is not an artifact of the 64,000-token limit."))
@@ -173,13 +180,15 @@ P("Benchmarks report how often AI models produce acceptable work, but a firm dec
   "cheapest only while an error costs less than about $140 (memo) to $380 (spreadsheet); above that, the "
   "required reliability rises to the professional's own and the optimum is professional review. Third, "
   "whether review saves time depends on the task. On the memo, review cuts expected time from 6.7 to 2.5 "
-  "hours (−63%). On the spreadsheet, 31 of 32 attempts were unusable under a 64,000-token output cap and AI "
+  "hours (−63%). On the spreadsheet, all 32 attempts were unusable under a 64,000-token output cap and AI "
   "assistance saves essentially nothing"
   + ("" if ROB_TEXT is None else
      (f"; at the models' 128,000-token maximum, {ROB_USE} of {ROB_N} re-run attempts were usable, so much of that failure is the cap"
-      if ROB_HELPS else
+      if ROB_LEVEL == "large" else
+      f"; at the models' 128,000-token maximum, {ROB_USE} of {ROB_N} re-run attempts were usable, which narrows the gap but does not close it"
+      if ROB_LEVEL == "partial" else
       "; doubling the cap to the models' 128,000-token maximum does not change that conclusion"))
-  + ". An AI grader agreed with the reference checks on 80% of attempts and passed 8 unusable "
+  + ". An AI grader agreed with the reference checks on 78% of attempts and passed 9 unusable "
   "deliverables, so agreement among AI graders does not establish correctness.")
 
 # ------------------------------------------------------------------ 1
@@ -291,10 +300,9 @@ P("Four Anthropic models, from cheapest to most expensive, attempted each task e
 H2("5.2 Usability")
 P("Each of the 64 attempts was judged usable or not against the task's hard requirements and the expert's "
   "reference deliverable, using deterministic checks rather than an AI model:")
-P("Task A. The workbook must recalculate without formulas that reference non-existent sheets, and its "
-  "current-year total must lie within 3% of the expert's $16,220,885. One workbook had no structural errors "
-  "but used functions the open-source formula engine could not fully evaluate; it is counted as usable, the "
-  "reading most favorable to the AI.")
+P("Task A. The workbook must contain no formulas that reference non-existent sheets and, recalculated with "
+  "an open-source Excel formula engine, must produce a current-year total within 3% of the expert's "
+  "$16,220,885.")
 P("Task B. The core standard requires at most 15 pages, use of the 9% WACC and of the $100M budget, and a "
   "named project recommendation. The strict standard adds the prompt's explicit instruction to give "
   "'directional estimates, not exact calculations': the memo must not present point estimates of NPV or IRR. "
@@ -333,14 +341,15 @@ H2("6.1 What the AI produced")
 TABLE(caption='AI attempts and usability by model (8 attempts per model and task).', rows=[
     ["Model", "API $ / attempt (A)", "Delivered (A)", "Usable (A)", "API $ / attempt (B)", "Usable core (B)", "Usable strict (B)"],
     ["Haiku 5.5", "$0.03", "0/8", "0/8", "$0.01", "8/8", "0/8"],
-    ["Sonnet 5.5", "$0.57", "4/8", "1/8", "$0.14", "8/8", "0/8"],
+    ["Sonnet 5.5", "$0.57", "4/8", "0/8", "$0.14", "8/8", "0/8"],
     ["Opus 5.5", "$1.29", "0/8", "0/8", "$0.47", "0/8", "0/8"],
     ["Fable 5.1", "$3.23", "0/8", "0/8", "$0.83", "7/8", "0/8"],
 ])
 P("Task A defeated every model. Twenty-eight of 32 attempts exhausted the 64,000-token output limit before "
   "finishing, because writing out a three-year, quarterly, 103-musician model cell by cell is long. Of the "
   "four Sonnet workbooks that were delivered, three contained formulas pointing to sheets that were never "
-  "created, so they would display reference errors when opened. A failed Fable attempt still cost $3.23.")
+  "created, so they would display reference errors when opened, and the fourth included only 3 of the 103 "
+  "musicians, giving a current-year total of about $0.5 million instead of $16.2 million. A failed Fable attempt still cost $3.23.")
 P("This is a result about the task under this setup, in which the model has no spreadsheet software or code "
   "execution and may write at most 64,000 tokens, not a finding that AI cannot build payroll models. It is "
   "nonetheless the economically relevant result for a firm that caps what it spends per attempt: the firm "
@@ -359,17 +368,17 @@ FIG(REP / "fig3_grader_vs_reference.png",
 H2("6.2 Does the AI grader establish correctness?")
 TABLE(caption='AI grader verdict against the reference checks, all 64 attempts.', rows=[
     ["", "Usable (core)", "Not usable", "Total"],
-    ["AI grader: pass", "19", "8", "27"],
+    ["AI grader: pass", "18", "9", "27"],
     ["AI grader: fail", "5", "32", "37"],
-    ["Total", "24", "40", "64"],
+    ["Total", "23", "41", "64"],
 ])
 P("The AI grader's three gradings agreed with one another on 83% of attempts, yet the grader agreed with "
-  "the reference checks on only 80% (95% CI 68–88%). It passed eight unusable deliverables: the three "
-  "Sonnet workbooks with broken references, four of the over-length Opus memos and one over-length Fable "
+  "the reference checks on only 78% (95% CI 67–86%). It passed nine unusable deliverables: all four "
+  "delivered Sonnet workbooks (three with broken references and one covering 3 of 103 musicians), four of the over-length Opus memos and one over-length Fable "
   "memo. A 51-item rubric can be 80% satisfied by a document that fails the one requirement that matters. "
   "It also failed five usable memos. Under the strict standard, all 27 deliverables it passed were unusable "
   "as delivered, because each contained invented NPV or IRR figures. A firm that relied on the grader to "
-  "ship work would have shipped an unusable deliverable 30% of the time on the core standard and every "
+  "ship work would have shipped an unusable deliverable 33% of the time on the core standard and every "
   "time on the strict one. Agreement among AI graders, or of a grader with itself, is not evidence of "
   "correctness.")
 if HV:
@@ -417,13 +426,14 @@ FIG(REP / "fig2_expected_cost.png",
 P("Result 3: the gain is task-specific, the 'jagged frontier'. On Task B, review by the professional "
   "replaces 6.7 hours of work with 2.5 hours (prompting, a 109-minute review, a short edit, and rare "
   "retries), a 63% saving worth about $229 per memo at the benchmark wage, at every error cost. On Task A, "
-  "almost every attempt fails, so the professional pays for prompting and attempts and then does the work "
-  "anyway. The expected saving is about half an hour, and it exists only because the prior assigns a small "
-  "chance of success to models that never succeeded; under the conservative estimates it disappears.")
+  "all 32 attempts failed, so the professional pays for prompting and attempts and then does the work "
+  "anyway. The model still shows an expected saving of about half an hour, but only because the prior assigns "
+  "a small chance of success to models that never succeeded; under the conservative estimates it disappears.")
 P("Two further patterns matter for practice. First, failures that are visible are cheap and failures that "
   "look plausible are expensive. Haiku's Task A runs produced nothing, which takes two minutes to reject. "
-  "Sonnet's produced workbooks that look complete and require a full review to discover broken references, "
-  "so reviewing Sonnet on Task A (6.81 hours) is slower than doing the task alone. Second, an expensive "
+  "Sonnet's produced workbooks that look complete and require a full review to discover broken references "
+  "or a missing roster, "
+  "so reviewing Sonnet on Task A (8.80 hours) is slower than doing the task alone. Second, an expensive "
   "model can be the most costly to supervise: because every Opus memo needs review and then fails a hard "
   "constraint, reviewed Opus on Task B takes 11.25 hours, more than the professional alone.")
 
@@ -455,7 +465,10 @@ P("Two tasks from one occupation cannot support claims about professions or the 
   "software or code execution"
   + (", and the Task A results hold for a 64,000-token output cap. " if ROB_TEXT is None else
      (". Raising the cap to the 128,000-token maximum moved Task A toward Task B (Section 6.1), and code "
-      "execution could move it further. " if ROB_HELPS else
+      "execution could move it further. " if ROB_LEVEL == "large" else
+      f". Raising the cap to the 128,000-token maximum made {ROB_USE} of {ROB_N} Task A attempts usable (Section 6.1); "
+      "code execution, which would let a model build the workbook with a short program instead of writing every "
+      "cell, is the remaining untested setting and could move Task A further toward Task B. " if ROB_LEVEL == "partial" else
       ". The Task A failure survived raising the cap to the 128,000-token maximum (Section 6.1); code execution, "
       "which would let a model build the workbook with a short program instead of writing every cell, is the "
       "remaining untested setting. "))
@@ -468,10 +481,11 @@ P("Is AI labor cheaper than human labor? On these tasks, the answer depends almo
   "wages or token prices. Once error costs exceed a few hundred dollars, which they do for any consequential "
   "finance deliverable, AI output must be reviewed by a professional, and AI is worthwhile exactly when "
   "reviewing it is faster than doing the work. That was true for the capital-budgeting memo, where reviewed "
-  "AI cut expected cost by 63% at every error cost, and false for the labor-cost spreadsheet, where nearly "
-  "every attempt failed under the study's output cap and the professional ended up doing the work"
+  "AI cut expected cost by 63% at every error cost, and false for the labor-cost spreadsheet, where every "
+  "attempt failed under the study's output cap and the professional ended up doing the work"
   + ("" if ROB_TEXT is None else
-     (" (with the cap raised to the models' maximum, the gap narrows considerably)" if ROB_HELPS else
+     (" (with the cap raised to the models' maximum, the gap narrows considerably)" if ROB_LEVEL == "large" else
+      " (raising the cap to the models' maximum narrows this only partly)" if ROB_LEVEL == "partial" else
       " (raising the cap to the models' maximum did not change this)"))
   + ". Cheaper models were as usable as, or "
   "more usable than, expensive ones, and an AI grader was not a substitute for checking the work: it passed "

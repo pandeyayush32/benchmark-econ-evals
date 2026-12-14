@@ -1,13 +1,11 @@
 """Reference checks: is each AI deliverable usable, judged against the task's hard requirements
 and the expert's reference deliverable, without any AI grader. Writes data/derived/reference_checks.json.
 
-Task A (orchestra): workbook must recalculate without references to missing sheets and its
-  current-year total must be within 3% of the expert's $16,220,885. Workbooks whose formulas the
-  open-source engine cannot evaluate, but which have no structural errors, are recorded as
-  'unverified' and counted usable (the generous reading for the AI).
+Task A (orchestra): workbook must have no formulas that reference missing sheets and, recalculated
+  with the `formulas` engine, must produce a current-year total within 3% of the expert's $16,220,885.
 Task B (capital budgeting): core standard = <= 15 pages, uses the 9% WACC, uses the $100M, recommends
   a named project. Strict standard adds: no point estimates of NPV or IRR (the prompt asks for
-  directional estimates, not exact calculations). Task A's 'unverified' workbook passes core only.
+  directional estimates, not exact calculations). 
 """
 import json, logging, re, sqlite3, sys
 from pathlib import Path
@@ -23,33 +21,47 @@ rows = con.execute("SELECT attempt_id, task_id, model, k, failure_mode, delivera
                    "WHERE phase IN ('main','robust') ORDER BY phase, task_id, model, k").fetchall()
 
 
+def _calc_values(p: Path) -> list[float]:
+    """Recalculate every formula in the workbook with the `formulas` engine; return all numeric results."""
+    import warnings
+    import formulas
+    import numpy as np
+    warnings.filterwarnings("ignore")
+    sol = formulas.ExcelModel().loads(str(p)).finish().calculate()
+    out = []
+    for v in sol.values():
+        try:
+            arr = np.asarray(getattr(v, "value", v), dtype=object).ravel()
+        except Exception:
+            continue
+        out += [float(x) for x in arr if isinstance(x, (int, float, np.integer, np.floating)) and not isinstance(x, bool)]
+    return out
+
+
 def check_a(p: Path) -> dict:
     import openpyxl
-    from pycel import ExcelCompiler
-    wb = openpyxl.load_workbook(p); names = set(wb.sheetnames); missing = set(); formulas = []
+    wb = openpyxl.load_workbook(p); names = set(wb.sheetnames); missing = set()
     for ws in wb.worksheets:
         for row in ws.iter_rows():
             for c in row:
                 if isinstance(c.value, str) and c.value.startswith("="):
-                    formulas.append((ws.title, c.coordinate))
                     for s in re.findall(r"'?([A-Za-z_][\w ]*)'?!", c.value):
                         if s not in names:
                             missing.add(s)
     if missing:
-        return dict(usable=0, usable_strict=0, verdict="not_usable", reason=f"formulas reference sheets that do not exist: {sorted(missing)}")
-    xc = ExcelCompiler(filename=str(p)); vals = []
-    for s, a in formulas:
-        try:
-            v = xc.evaluate(f"'{s}'!{a}")
-            if isinstance(v, (int, float)):
-                vals.append(v)
-        except Exception:
-            pass
-    if any(abs(v - EXPERT_A_TOTAL) / EXPERT_A_TOTAL < 0.03 for v in vals):
-        return dict(usable=1, usable_strict=1, verdict="usable", reason="current-year total within 3% of expert")
-    if len(vals) < 0.5 * len(formulas):
-        return dict(usable=1, usable_strict=0, verdict="unverified", reason="no structural errors; formula engine could not evaluate most cells")
-    return dict(usable=0, usable_strict=0, verdict="not_usable", reason="no current-year total within 3% of expert")
+        return dict(usable=0, usable_strict=0, verdict="not_usable",
+                    reason=f"formulas reference sheets that do not exist: {sorted(missing)}")
+    try:
+        vals = _calc_values(p)
+    except Exception as e:  # engine failure: cannot verify, so not counted as usable
+        return dict(usable=0, usable_strict=0, verdict="unverified", reason=f"could not recalculate ({type(e).__name__})")
+    hit = [v for v in vals if abs(v - EXPERT_A_TOTAL) / EXPERT_A_TOTAL < 0.03]
+    if hit:
+        return dict(usable=1, usable_strict=1, verdict="usable",
+                    reason=f"current-year total {hit[0]:,.0f} within 3% of expert {EXPERT_A_TOTAL:,}")
+    big = max((v for v in vals if v < 1e9), default=0)
+    return dict(usable=0, usable_strict=0, verdict="not_usable",
+                reason=f"no current-year total within 3% of expert (largest value {big:,.0f})")
 
 
 POINT = re.compile(r"(\$\s?\d[\d,.]*\s?(?:m|mn|million|bn|billion)?\b|\b\d{1,3}(?:\.\d+)?\s?%)", re.I)
