@@ -68,6 +68,46 @@ POINT = re.compile(r"(\$\s?\d[\d,.]*\s?(?:m|mn|million|bn|billion)?\b|\b\d{1,3}(
 RANGE = re.compile(r"\d\s?%?\s?(?:–|-|to)\s?\$?\d", re.I)
 
 
+MONEY = r"[+\-\u2212\u2013]?\s?\$\s?[+\-\u2212\u2013]?\d[\d,]*(?:\.\d+)?\s?(?:m|mm|mn|million|bn|billion)\b"
+MONEY_RANGE = re.compile(r"\d\s?(?:m|mm|mn|million|bn|billion)?\s?(?:to|\u2013|-|\u2212)\s?[+\-\u2212\u2013]?\s?\$", re.I)
+PCT = r"\d{1,2}(?:\.\d+)?\s?%"
+PROMPT_FIG = re.compile(r"^\$\s?(40|50|100)(\.0)?\s?(m|mm|mn|million)\b|^9(\.0)?\s?%$|^30\s?%$", re.I)
+RATE_WORD = re.compile(r"(rate|discount|wacc|hurdle|cost of capital|risk[- ]adjusted|probability|chance|growth|margin|tax|below|above)", re.I)
+
+
+def snippet(text: str, m) -> str:
+    """The sentence if short, else a window around the matched figure."""
+    if len(text) <= 170:
+        return text
+    a, b = max(0, m.start() - 60), min(len(text), m.end() + 50)
+    return ("…" if a else "") + text[a:b].strip() + ("…" if b < len(text) else "")
+
+
+def point_estimates(text: str) -> list[str]:
+    """Sentences giving a single NPV dollar figure or a single IRR percentage: not a range,
+    not a discount rate, not one of the prompt's own figures. Dollar NPVs come first because
+    they are the clearest examples of what the prompt asked the memo not to invent."""
+    npv, irr = [], []
+    for sent in re.split(r"(?<=[.;\n])\s+(?=[A-Z(•\-])", text):
+        clean = " ".join(sent.split()).replace("\u00bb", "\u2248")   # PDF text extraction renders "≈" as "»"
+        if RANGE.search(clean):
+            continue
+        for m in re.finditer(r"\bNPV\b[^.;$]{0,60}?(" + MONEY + ")|(" + MONEY + r")[^.;]{0,25}\bNPV\b", clean, re.I):
+            fig = (m.group(1) or m.group(2)).strip().lstrip("+-\u2212\u2013 ")
+            around = clean[max(0, m.start() - 3):m.end() + 14]
+            if MONEY_RANGE.search(around) and m.group(1):
+                continue           # "NPV $10M to $15M" is a range, which the prompt allows
+            if not PROMPT_FIG.search(fig):
+                npv.append(snippet(clean, m)); break
+        for m in re.finditer(r"\bIRR\b[^.;%]{0,40}?(" + PCT + ")", clean, re.I):
+            fig = m.group(1); pre = clean[max(0, m.start(1) - 25):m.start(1)]
+            if PROMPT_FIG.search(fig) or RATE_WORD.search(pre) or pre.rstrip().endswith(("at", "@")):
+                continue
+            irr.append(snippet(clean, m)); break
+    key = lambda x: (bool(MONEY_RANGE.search(x)), len(x))   # quote the cleanest example first
+    return sorted(npv, key=key) + sorted(irr, key=key)
+
+
 def check_b(paths: list[Path]) -> dict:
     d = describe_file(paths[0]) if paths else None
     pdfs = [x for x in paths if x.suffix.lower() == ".pdf"]
@@ -80,17 +120,7 @@ def check_b(paths: list[Path]) -> dict:
     if not re.search(r"\$\s?100\s?(m\b|mm|million)|\$\s?100,000,000", t, re.I): fails.append("never states the $100M")
     if not re.search(r"recommend[^.]{0,80}project\s+[AB]\b|recommendation[^.]{0,20}project\s+[AB]\b", t, re.I | re.S):
         fails.append("no clear project recommendation")
-    pts = []
-    for sent in re.split(r"(?<=[.;\n])\s+", t):
-        if re.search(r"\b(NPV|IRR)\b", sent) and not RANGE.search(sent):
-            for m in POINT.finditer(sent):
-                x = m.group(0)
-                pre, post = sent[max(0, m.start() - 4):m.start()].lower(), sent[m.end():m.end() + 25].lower()
-                if pre.endswith("at ") or pre.endswith("@ ") or re.match(r"\s*(risk|discount|rate|hurdle|wacc|cost of)", post):
-                    continue           # a discount rate, not an estimate
-                if re.match(r"9(\.0)?\s?%", x) or re.search(r"\$\s?(40|50|100)\s?(m|million)?\b", x, re.I) or "30%" in x.replace(" ", ""):
-                    continue           # the prompt's own figures
-                pts.append(sent.strip()[:140]); break
+    pts = point_estimates(t)
     core_ok = not fails
     if pts: fails.append(f"point estimate of NPV/IRR: '{pts[0]}'")
     return dict(usable=int(core_ok), usable_strict=int(not fails),

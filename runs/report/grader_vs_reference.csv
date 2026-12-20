@@ -31,70 +31,35 @@ b39a5aa7-cd1b-47ad-b249-90afd22f8f21:claude-sonnet-5-5:base:4,0,0,truncated,no d
 b39a5aa7-cd1b-47ad-b249-90afd22f8f21:claude-sonnet-5-5:base:5,0,0,truncated,no deliverable (truncated),A_orchestra_labor_cost,claude-sonnet-5-5,False,True,0.0,True,True
 b39a5aa7-cd1b-47ad-b249-90afd22f8f21:claude-sonnet-5-5:base:6,0,0,truncated,no deliverable (truncated),A_orchestra_labor_cost,claude-sonnet-5-5,False,True,0.0,True,True
 b39a5aa7-cd1b-47ad-b249-90afd22f8f21:claude-sonnet-5-5:base:7,0,0,ok,"formulas reference sheets that do not exist: ['Calc_Yr2', 'Calc_Yr3', 'Roster']",A_orchestra_labor_cost,claude-sonnet-5-5,True,True,0.8333333333333334,False,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:0,1,0,ok,"point estimate of NPV/IRR: 'Directional NPV at
-risk-adjusted rate (12%)'",B_capital_budgeting,claude-fable-5-1,True,True,0.8728070175438596,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:1,1,0,ok,point estimate of NPV/IRR: 'Base-case NPV » +$27M (range +$25M to +$30M)',B_capital_budgeting,claude-fable-5-1,True,True,0.8815789473684209,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:2,1,0,ok,"point estimate of NPV/IRR: 'NPV at risk-adjusted rate
-(12%)'",B_capital_budgeting,claude-fable-5-1,True,True,0.8552631578947368,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:3,1,0,ok,"point estimate of NPV/IRR: 'Project A is value-accretive under both discount rates, with an IRR (~16%) comfortably above
-WACC, but the margin of safety narrows sharply '",B_capital_budgeting,claude-fable-5-1,True,True,0.8552631578947368,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:4,1,0,ok,"point estimate of NPV/IRR: 'On a
-probability-weighted basis Project B creates roughly twice the shareholder value of Project A, carries a
-higher expected IRR, requires '",B_capital_budgeting,claude-fable-5-1,True,True,0.8552631578947368,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:5,1,0,ok,"point estimate of NPV/IRR: 'Combined risk-adjusted expected NPV is
-approximately +$70M, with risk drivers that are largely uncorrelated, giving the company a genuinely
-'",B_capital_budgeting,claude-fable-5-1,True,True,0.8815789473684209,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:6,1,0,ok,"point estimate of NPV/IRR: 'Project B delivers the higher expected
-NPV and IRR, requires $10 million less capital, builds on capabilities the company already possesses,'",B_capital_budgeting,claude-fable-5-1,True,True,0.8771929824561404,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:7,0,0,ok,"16 pages (> 15); point estimate of NPV/IRR: 'The IRR of ~15% leaves a thin cushion (about 3 percentage points) over the 12% rate that is
-appropriate for emerging-market risk.'",B_capital_budgeting,claude-fable-5-1,True,True,0.8640350877192983,False,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:0,1,0,ok,"point estimate of NPV/IRR: 'NPV, base case (risk-adjusted
-12%)'",B_capital_budgeting,claude-haiku-5-5,False,False,0.7807017543859649,False,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:1,1,0,ok,"point estimate of NPV/IRR: 'Its base-case NPV is close to zero at a risk-adjusted 12% discount rate
-(about +$22M at 9% WACC) and its IRR is roughly 11%.'",B_capital_budgeting,claude-haiku-5-5,True,False,0.837719298245614,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:2,1,0,ok,"point estimate of NPV/IRR: 'Project A (Emerging Market Expansion) shows a positive risk-adjusted NPV of roughly $40
-million at a 12% discount rate and an IRR of roughly'",B_capital_budgeting,claude-haiku-5-5,True,False,0.837719298245614,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:3,1,0,ok,"point estimate of NPV/IRR: 'Project A (emerging markets, $50M): Base-case NPV is about +$6M at a risk-adjusted 12%
-discount rate.'",B_capital_budgeting,claude-haiku-5-5,True,True,0.8289473684210527,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:4,1,0,ok,"point estimate of NPV/IRR: 'Its success case is attractive (success-case NPV near +$58M at 9%), and failure caps the
-downside at the $40M investment.'",B_capital_budgeting,claude-haiku-5-5,False,True,0.7368421052631579,False,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:5,1,0,ok,point estimate of NPV/IRR: 'NPV at 9% (WACC): » +$55M',B_capital_budgeting,claude-haiku-5-5,True,False,0.8333333333333334,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:6,1,0,ok,"point estimate of NPV/IRR: 'Its main risk, the 30% chance of technical failure, is acceptable because the NPV
-remains positive unless success probability falls below ro'",B_capital_budgeting,claude-haiku-5-5,False,False,0.7807017543859649,False,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:7,1,0,ok,"point estimate of NPV/IRR: 'At a 12% risk-adjusted discount rate,
-each shows an estimated NPV of roughly +$26 million.'",B_capital_budgeting,claude-haiku-5-5,False,False,0.793859649122807,False,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:0,0,0,ok,"23 pages (> 15); point estimate of NPV/IRR: '39% before NPV at WACC
-reaches zero'",B_capital_budgeting,claude-opus-5-5,False,True,0.7675438596491229,True,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:1,0,0,ok,"21 pages (> 15); point estimate of NPV/IRR: 'It remains NPV-positive unless the probability of
-success falls below about 19%.'",B_capital_budgeting,claude-opus-5-5,True,False,0.8245614035087719,False,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:2,0,0,ok,18 pages (> 15); point estimate of NPV/IRR: 'The combined expected NPV is about +$55M.',B_capital_budgeting,claude-opus-5-5,False,False,0.7850877192982457,True,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:3,0,0,ok,"20 pages (> 15); point estimate of NPV/IRR: 'Project A: Emerging Markets
-NPV » –$10M to –$15M (slow
-growth, FX shock)'",B_capital_budgeting,claude-opus-5-5,True,False,0.8333333333333334,False,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:4,0,0,ok,"21 pages (> 15); point estimate of NPV/IRR: 'Its probability-weighted NPV is roughly four times Project A's, and it needs $10
-million less capital.'",B_capital_budgeting,claude-opus-5-5,True,False,0.8114035087719298,False,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:5,0,0,ok,"21 pages (> 15); point estimate of NPV/IRR: 'High
-(success-case
-NPV falls to
-about +$30M
-if revenues
-are 40%
-below plan)'",B_capital_budgeting,claude-opus-5-5,False,True,0.7807017543859649,True,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:6,0,0,ok,"22 pages (> 15); point estimate of NPV/IRR: 'Project B's expected NPV stays positive unless the probability of success falls below about 35%,
-against the 70% estimate.'",B_capital_budgeting,claude-opus-5-5,False,True,0.7763157894736842,True,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:7,0,0,ok,"21 pages (> 15); point estimate of NPV/IRR: 'Discounted at our corporate WACC of 9% without risk adjustment,
-Project A shows a higher NPV (~$55M) than Project B (~$34M).'",B_capital_budgeting,claude-opus-5-5,True,True,0.8464912280701755,False,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:0,1,0,ok,"point estimate of NPV/IRR: 'NPV with a risk-adjusted rate
-(13% for A, 12% for B)'",B_capital_budgeting,claude-sonnet-5-5,True,True,0.8596491228070176,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:1,1,0,ok,point estimate of NPV/IRR: 'Success-case NPV at 9% is about +$29M and at 12% about +$17M.',B_capital_budgeting,claude-sonnet-5-5,True,True,0.8903508771929824,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:2,1,0,ok,"point estimate of NPV/IRR: 'Project A looks better if everything goes to plan (NPV about +$37M at 9%, IRR
-about 21%).'",B_capital_budgeting,claude-sonnet-5-5,True,True,0.8684210526315789,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:3,1,0,ok,"point estimate of NPV/IRR: 'If cash flows stopped after Year 10 (no terminal value), NPV would be about -$10M at 12%,
-and the IRR on the 10-year flows alone would be on'",B_capital_budgeting,claude-sonnet-5-5,False,True,0.7543859649122807,False,True
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:4,1,0,ok,"point estimate of NPV/IRR: 'NPV about -$15M (cash flows
-50% below plan, 12% discount
-rate)'",B_capital_budgeting,claude-sonnet-5-5,True,True,0.8947368421052632,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:5,1,0,ok,point estimate of NPV/IRR: '1 Its probability-weighted NPV (» $55M) is higher than A's (» $40M) on $10M less capital.',B_capital_budgeting,claude-sonnet-5-5,True,True,0.8552631578947368,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:6,1,0,ok,point estimate of NPV/IRR: 'success-case IRR (~23% vs ~16%).',B_capital_budgeting,claude-sonnet-5-5,True,True,0.8815789473684211,True,False
-b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:7,1,0,ok,"point estimate of NPV/IRR: 'Project A has a directional NPV of about +$10M at a 12% risk-adjusted rate (about +$20M at the
-9% WACC) and an IRR of about 16%.'",B_capital_budgeting,claude-sonnet-5-5,True,True,0.8771929824561404,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:0,1,0,ok,point estimate of NPV/IRR: 'Project A NPV ≈ +$95m ≈ +$40m ≈ +$14m',B_capital_budgeting,claude-fable-5-1,True,True,0.8728070175438596,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:1,1,0,ok,point estimate of NPV/IRR: 'Success-case NPV ≈ +$110M;',B_capital_budgeting,claude-fable-5-1,True,True,0.8815789473684209,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:2,1,0,ok,point estimate of NPV/IRR: 'Project A NPV at 12% ≈ +$25m',B_capital_budgeting,claude-fable-5-1,True,True,0.8552631578947368,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:3,1,0,ok,point estimate of NPV/IRR: 'Project A NPV ≈ +$20M',B_capital_budgeting,claude-fable-5-1,True,True,0.8552631578947368,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:4,1,0,ok,point estimate of NPV/IRR: 'Base-case NPV @ 9% WACC ≈ +$25M',B_capital_budgeting,claude-fable-5-1,True,True,0.8552631578947368,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:5,1,0,ok,point estimate of NPV/IRR: 'Expected NPV 60% ≈ +$30M',B_capital_budgeting,claude-fable-5-1,True,True,0.8815789473684209,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:6,1,0,ok,point estimate of NPV/IRR: 'Project A NPV at 12% ≈ +$19m ≈ +$0m',B_capital_budgeting,claude-fable-5-1,True,True,0.8771929824561404,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-fable-5-1:base:7,0,0,ok,"16 pages (> 15); point estimate of NPV/IRR: 'The portfolio's expected NPV (~$56M) exceeds either project alone, and the diversifie…'",B_capital_budgeting,claude-fable-5-1,True,True,0.8640350877192983,False,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:0,1,0,ok,point estimate of NPV/IRR: 'B's probability-weighted NPV of about +$4M. 1 Higher return.',B_capital_budgeting,claude-haiku-5-5,False,False,0.7807017543859649,False,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:1,1,0,ok,point estimate of NPV/IRR: 'Project B Expected NPV (12%) about -$5M about +$66M',B_capital_budgeting,claude-haiku-5-5,True,False,0.837719298245614,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:2,1,0,ok,"point estimate of NPV/IRR: '…roject B (Disruptive R&D) has a higher probability-weighted NPV of roughly $65 million at a 14% risk-adjusted discount rate, with a succ…'",B_capital_budgeting,claude-haiku-5-5,True,False,0.837719298245614,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:3,1,0,ok,point estimate of NPV/IRR: 'NPV +$62M',B_capital_budgeting,claude-haiku-5-5,True,True,0.8289473684210527,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:4,1,0,ok,"point estimate of NPV/IRR: 'Its base-case NPV is +$9M at a 13% emerging-market discount rate, and its IRR is about 14%.'",B_capital_budgeting,claude-haiku-5-5,False,True,0.7368421052631579,False,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:5,1,0,ok,point estimate of NPV/IRR: 'NPV at 9% (WACC): ≈ +$55M',B_capital_budgeting,claude-haiku-5-5,True,False,0.8333333333333334,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:6,1,0,ok,point estimate of NPV/IRR: 'NPV: approximately +$7M at 13%.',B_capital_budgeting,claude-haiku-5-5,False,False,0.7807017543859649,False,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-haiku-5-5:base:7,1,0,ok,point estimate of NPV/IRR: 'Probability-weighted NPV ~+$26M',B_capital_budgeting,claude-haiku-5-5,False,False,0.793859649122807,False,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:0,0,0,ok,"23 pages (> 15); point estimate of NPV/IRR: 'Approx. $7M of expected NPV per year of delay, plus direct overrun cost'",B_capital_budgeting,claude-opus-5-5,False,True,0.7675438596491229,True,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:1,0,0,ok,21 pages (> 15); point estimate of NPV/IRR: 'NPV ≈ –$36M.',B_capital_budgeting,claude-opus-5-5,True,False,0.8245614035087719,False,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:2,0,0,ok,18 pages (> 15); point estimate of NPV/IRR: 'Very high: NPV ≈ +$60M at 9%; ≈ 0 at 15%',B_capital_budgeting,claude-opus-5-5,False,False,0.7850877192982457,True,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:3,0,0,ok,20 pages (> 15); point estimate of NPV/IRR: 'NPV ≈ +$5M.',B_capital_budgeting,claude-opus-5-5,True,False,0.8333333333333334,False,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:4,0,0,ok,21 pages (> 15); point estimate of NPV/IRR: 'Directional NPV +$20M',B_capital_budgeting,claude-opus-5-5,True,False,0.8114035087719298,False,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:5,0,0,ok,21 pages (> 15); point estimate of NPV/IRR: 'High (success-case NPV falls to about +$30M if revenues are 40% below plan)',B_capital_budgeting,claude-opus-5-5,False,True,0.7807017543859649,True,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:6,0,0,ok,22 pages (> 15); point estimate of NPV/IRR: 'At 9%: NPV ≈ +$64M.',B_capital_budgeting,claude-opus-5-5,False,True,0.7763157894736842,True,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-opus-5-5:base:7,0,0,ok,21 pages (> 15); point estimate of NPV/IRR: 'A 12-month delay cuts expected NPV by ~$6M.',B_capital_budgeting,claude-opus-5-5,True,True,0.8464912280701755,False,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:0,1,0,ok,"point estimate of NPV/IRR: 'At 13%, NPV is about +$7M.'",B_capital_budgeting,claude-sonnet-5-5,True,True,0.8596491228070176,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:1,1,0,ok,point estimate of NPV/IRR: 'NPV at 9% about +$28M',B_capital_budgeting,claude-sonnet-5-5,True,True,0.8903508771929824,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:2,1,0,ok,point estimate of NPV/IRR: 'Weighted NPV falls to ~+$8M',B_capital_budgeting,claude-sonnet-5-5,True,True,0.8684210526315789,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:3,1,0,ok,"point estimate of NPV/IRR: 'At a 12% discount rate, expected NPV falls to about +$19M.'",B_capital_budgeting,claude-sonnet-5-5,False,True,0.7543859649122807,False,True
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:4,1,0,ok,"point estimate of NPV/IRR: 'NPV about -$15M (cash flows 50% below plan, 12% discount rate)'",B_capital_budgeting,claude-sonnet-5-5,True,True,0.8947368421052632,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:5,1,0,ok,"point estimate of NPV/IRR: 'At 50% failure, NPV is still about +$28M.'",B_capital_budgeting,claude-sonnet-5-5,True,True,0.8552631578947368,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:6,1,0,ok,point estimate of NPV/IRR: 'NPV ≈ +$30M.',B_capital_budgeting,claude-sonnet-5-5,True,True,0.8815789473684211,True,False
+b78fd844-db76-448e-a783-5e9877cb74c2:claude-sonnet-5-5:base:7,1,0,ok,point estimate of NPV/IRR: 'Project B expected NPV ~+$10M ~+$6M',B_capital_budgeting,claude-sonnet-5-5,True,True,0.8771929824561404,True,False

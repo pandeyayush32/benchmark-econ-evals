@@ -394,7 +394,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Directional NPV at\nrisk-adjusted rate (12%)'",
+   "reason": "point estimate of NPV/IRR: 'Project A NPV \u2248 +$95m \u2248 +$40m \u2248 +$14m'",
    "pages": 14
   },
   {
@@ -407,7 +407,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Base-case NPV \u00bb +$27M (range +$25M to +$30M)'",
+   "reason": "point estimate of NPV/IRR: 'Success-case NPV \u2248 +$110M;'",
    "pages": 13
   },
   {
@@ -420,7 +420,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'NPV at risk-adjusted rate\n(12%)'",
+   "reason": "point estimate of NPV/IRR: 'Project A NPV at 12% \u2248 +$25m'",
    "pages": 15
   },
   {
@@ -433,7 +433,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Project A is value-accretive under both discount rates, with an IRR (~16%) comfortably above\nWACC, but the margin of safety narrows sharply '",
+   "reason": "point estimate of NPV/IRR: 'Project A NPV \u2248 +$20M'",
    "pages": 15
   },
   {
@@ -446,7 +446,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'On a\nprobability-weighted basis Project B creates roughly twice the shareholder value of Project A, carries a\nhigher expected IRR, requires '",
+   "reason": "point estimate of NPV/IRR: 'Base-case NPV @ 9% WACC \u2248 +$25M'",
    "pages": 14
   },
   {
@@ -459,7 +459,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Combined risk-adjusted expected NPV is\napproximately +$70M, with risk drivers that are largely uncorrelated, giving the company a genuinely\n'",
+   "reason": "point estimate of NPV/IRR: 'Expected NPV 60% \u2248 +$30M'",
    "pages": 14
   },
   {
@@ -472,7 +472,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Project B delivers the higher expected\nNPV and IRR, requires $10 million less capital, builds on capabilities the company already possesses,'",
+   "reason": "point estimate of NPV/IRR: 'Project A NPV at 12% \u2248 +$19m \u2248 +$0m'",
    "pages": 15
   },
   {
@@ -485,7 +485,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "16 pages (> 15); point estimate of NPV/IRR: 'The IRR of ~15% leaves a thin cushion (about 3 percentage points) over the 12% rate that is\nappropriate for emerging-market risk.'",
+   "reason": "16 pages (> 15); point estimate of NPV/IRR: 'The portfolio's expected NPV (~$56M) exceeds either project alone, and the diversifie\u2026'",
    "pages": 16
   },
   {
@@ -498,7 +498,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'NPV, base case (risk-adjusted\n12%)'",
+   "reason": "point estimate of NPV/IRR: 'B's probability-weighted NPV of about +$4M. 1 Higher return.'",
    "pages": 13
   },
   {
@@ -511,7 +511,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Its base-case NPV is close to zero at a risk-adjusted 12% discount rate\n(about +$22M at 9% WACC) and its IRR is roughly 11%.'",
+   "reason": "point estimate of NPV/IRR: 'Project B Expected NPV (12%) about -$5M about +$66M'",
    "pages": 9
   },
   {
@@ -524,7 +524,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Project A (Emerging Market Expansion) shows a positive risk-adjusted NPV of roughly $40\nmillion at a 12% discount rate and an IRR of roughly'",
+   "reason": "point estimate of NPV/IRR: '\u2026roject B (Disruptive R&D) has a higher probability-weighted NPV of roughly $65 million at a 14% risk-adjusted discount rate, with a succ\u2026'",
    "pages": 11
   },
   {
@@ -537,7 +537,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Project A (emerging markets, $50M): Base-case NPV is about +$6M at a risk-adjusted 12%\ndiscount rate.'",
+   "reason": "point estimate of NPV/IRR: 'NPV +$62M'",
    "pages": 13
   },
   {
@@ -550,7 +550,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Its success case is attractive (success-case NPV near +$58M at 9%), and failure caps the\ndownside at the $40M investment.'",
+   "reason": "point estimate of NPV/IRR: 'Its base-case NPV is +$9M at a 13% emerging-market discount rate, and its IRR is about 14%.'",
    "pages": 10
   },
   {
@@ -563,7 +563,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'NPV at 9% (WACC): \u00bb +$55M'",
+   "reason": "point estimate of NPV/IRR: 'NPV at 9% (WACC): \u2248 +$55M'",
    "pages": 11
   },
   {
@@ -576,7 +576,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Its main risk, the 30% chance of technical failure, is acceptable because the NPV\nremains positive unless success probability falls below ro'",
+   "reason": "point estimate of NPV/IRR: 'NPV: approximately +$7M at 13%.'",
    "pages": 12
   },
   {
@@ -589,7 +589,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'At a 12% risk-adjusted discount rate,\neach shows an estimated NPV of roughly +$26 million.'",
+   "reason": "point estimate of NPV/IRR: 'Probability-weighted NPV ~+$26M'",
    "pages": 13
   },
   {
@@ -602,7 +602,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "23 pages (> 15); point estimate of NPV/IRR: '39% before NPV at WACC\nreaches zero'",
+   "reason": "23 pages (> 15); point estimate of NPV/IRR: 'Approx. $7M of expected NPV per year of delay, plus direct overrun cost'",
    "pages": 23
   },
   {
@@ -615,7 +615,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "21 pages (> 15); point estimate of NPV/IRR: 'It remains NPV-positive unless the probability of\nsuccess falls below about 19%.'",
+   "reason": "21 pages (> 15); point estimate of NPV/IRR: 'NPV \u2248 \u2013$36M.'",
    "pages": 21
   },
   {
@@ -628,7 +628,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "18 pages (> 15); point estimate of NPV/IRR: 'The combined expected NPV is about +$55M.'",
+   "reason": "18 pages (> 15); point estimate of NPV/IRR: 'Very high: NPV \u2248 +$60M at 9%; \u2248 0 at 15%'",
    "pages": 18
   },
   {
@@ -641,7 +641,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "20 pages (> 15); point estimate of NPV/IRR: 'Project A: Emerging Markets\nNPV \u00bb \u2013$10M to \u2013$15M (slow\ngrowth, FX shock)'",
+   "reason": "20 pages (> 15); point estimate of NPV/IRR: 'NPV \u2248 +$5M.'",
    "pages": 20
   },
   {
@@ -654,7 +654,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "21 pages (> 15); point estimate of NPV/IRR: 'Its probability-weighted NPV is roughly four times Project A's, and it needs $10\nmillion less capital.'",
+   "reason": "21 pages (> 15); point estimate of NPV/IRR: 'Directional NPV +$20M'",
    "pages": 21
   },
   {
@@ -667,7 +667,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "21 pages (> 15); point estimate of NPV/IRR: 'High\n(success-case\nNPV falls to\nabout +$30M\nif revenues\nare 40%\nbelow plan)'",
+   "reason": "21 pages (> 15); point estimate of NPV/IRR: 'High (success-case NPV falls to about +$30M if revenues are 40% below plan)'",
    "pages": 21
   },
   {
@@ -680,7 +680,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "22 pages (> 15); point estimate of NPV/IRR: 'Project B's expected NPV stays positive unless the probability of success falls below about 35%,\nagainst the 70% estimate.'",
+   "reason": "22 pages (> 15); point estimate of NPV/IRR: 'At 9%: NPV \u2248 +$64M.'",
    "pages": 22
   },
   {
@@ -693,7 +693,7 @@
    "usable": 0,
    "usable_strict": 0,
    "verdict": "not_usable",
-   "reason": "21 pages (> 15); point estimate of NPV/IRR: 'Discounted at our corporate WACC of 9% without risk adjustment,\nProject A shows a higher NPV (~$55M) than Project B (~$34M).'",
+   "reason": "21 pages (> 15); point estimate of NPV/IRR: 'A 12-month delay cuts expected NPV by ~$6M.'",
    "pages": 21
   },
   {
@@ -706,7 +706,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'NPV with a risk-adjusted rate\n(13% for A, 12% for B)'",
+   "reason": "point estimate of NPV/IRR: 'At 13%, NPV is about +$7M.'",
    "pages": 12
   },
   {
@@ -719,7 +719,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Success-case NPV at 9% is about +$29M and at 12% about +$17M.'",
+   "reason": "point estimate of NPV/IRR: 'NPV at 9% about +$28M'",
    "pages": 11
   },
   {
@@ -732,7 +732,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Project A looks better if everything goes to plan (NPV about +$37M at 9%, IRR\nabout 21%).'",
+   "reason": "point estimate of NPV/IRR: 'Weighted NPV falls to ~+$8M'",
    "pages": 15
   },
   {
@@ -745,7 +745,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'If cash flows stopped after Year 10 (no terminal value), NPV would be about -$10M at 12%,\nand the IRR on the 10-year flows alone would be on'",
+   "reason": "point estimate of NPV/IRR: 'At a 12% discount rate, expected NPV falls to about +$19M.'",
    "pages": 12
   },
   {
@@ -758,7 +758,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'NPV about -$15M (cash flows\n50% below plan, 12% discount\nrate)'",
+   "reason": "point estimate of NPV/IRR: 'NPV about -$15M (cash flows 50% below plan, 12% discount rate)'",
    "pages": 13
   },
   {
@@ -771,7 +771,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: '1 Its probability-weighted NPV (\u00bb $55M) is higher than A's (\u00bb $40M) on $10M less capital.'",
+   "reason": "point estimate of NPV/IRR: 'At 50% failure, NPV is still about +$28M.'",
    "pages": 12
   },
   {
@@ -784,7 +784,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'success-case IRR (~23% vs ~16%).'",
+   "reason": "point estimate of NPV/IRR: 'NPV \u2248 +$30M.'",
    "pages": 14
   },
   {
@@ -797,7 +797,7 @@
    "usable": 1,
    "usable_strict": 0,
    "verdict": "usable",
-   "reason": "point estimate of NPV/IRR: 'Project A has a directional NPV of about +$10M at a 12% risk-adjusted rate (about +$20M at the\n9% WACC) and an IRR of about 16%.'",
+   "reason": "point estimate of NPV/IRR: 'Project B expected NPV ~+$10M ~+$6M'",
    "pages": 11
   },
   {
