@@ -1,222 +1,299 @@
-"""Static HTML viewer generated from the run database. Output: runs/site/."""
+"""Static HTML viewer generated from the run database. Output: runs/site/.
+
+Home page: the two tasks used in the study first, then the October pilot tasks.
+Task pages: what the task asks, the expert's answer, results per model, every attempt with
+its usability verdict, AI-grader verdict and downloadable files.
+Attempt pages: verdict card and downloads on top; grades, deliverable text and raw output below.
+"""
 from __future__ import annotations
 
 import html
 import json
-from pathlib import Path
+import shutil
 
 import pandas as pd
 
-from .data import ROOT, load_gdpval
+from .data import ROOT, DERIVED, load_gdpval
 from .db import connect
-from .econ import build as econ_build, TAUS
 from .render import describe_file
 
 SITE = ROOT / "runs" / "site"
+FILES = SITE / "files"
+
+STUDY = {
+    "b39a5aa7-cd1b-47ad-b249-90afd22f8f21": dict(
+        label="Task A", title="Orchestra labor-cost model",
+        asks=("Build an Excel model of what a new union contract costs for an orchestra of 103 musicians: "
+              "compensation by pay type and by quarter for the current year, input cells for renegotiated terms, "
+              "and projections for the next two years with year-over-year growth."),
+        expert="The expert's workbook puts current-year total compensation at <b>$16,220,885</b>.",
+        usable_rule=("Usable means the workbook recalculates without formulas that point to missing sheets, "
+                     "and its current-year total is within 3% of the expert's $16,220,885.")),
+    "b78fd844-db76-448e-a783-5e9877cb74c2": dict(
+        label="Task B", title="Capital-budgeting board memo",
+        asks=("Write a board report (15 pages max) evaluating two projects, a $50M emerging-market expansion and a "
+              "$40M R&D bet with a 30% chance of failure, at a 9% WACC. Give directional NPV/IRR, recommend one, "
+              "set out its risks, and propose how to split $100M across both."),
+        expert="The expert recommends <b>Project B</b> and splits <b>$40M B / $50M A / $10M reserve</b>.",
+        usable_rule=("Usable means at most 15 pages, uses the 9% WACC and the $100M, and recommends a named project. "
+                     "<i>Usable as delivered</i> additionally means no invented NPV/IRR point estimates, which the "
+                     "prompt explicitly asks for.")),
+}
+MODEL_ORDER = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-1"]
+MODEL_NAME = {"claude-haiku-5-5": "Haiku 5.5", "claude-sonnet-5-5": "Sonnet 5.5",
+              "claude-opus-5-5": "Opus 5.5", "claude-fable-5-1": "Fable 5.1"}
+PHASE_NAME = {"main": "64K run", "robust": "128K re-run", "pilot": "pilot"}
+OUTCOME = {"ok": "Delivered", "truncated": "Ran out of room", "refusal": "Refused", "empty": "Empty output",
+           "format_error": "Unreadable output", "render_error": "Could not build file",
+           "api_error": "API error", "timeout": "Timed out"}
 
 CSS = """
-:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
-@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
-body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
-a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
-.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
-pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
-.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
-details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
-details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
-details.help p{margin:8px 0}
+:root{--bg:#fafaf9;--fg:#1c1917;--mut:#6b6763;--line:#e7e5e4;--card:#fff;--soft:#f3f2f0;--ok:#15803d;--okbg:#e8f5ec;
+--bad:#b91c1c;--badbg:#fdecec;--warn:#a16207;--warnbg:#fdf6e3;--acc:#1d4ed8;--accbg:#e8effd}
+@media(prefers-color-scheme:dark){:root{--bg:#161514;--fg:#f0efec;--mut:#a29e98;--line:#2e2c2a;--card:#1f1e1c;--soft:#262422;
+--ok:#5fc47f;--okbg:#17301f;--bad:#ff7b73;--badbg:#3a1a18;--warn:#e0b44c;--warnbg:#33290f;--acc:#7aa2f7;--accbg:#1b2540}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 80px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:24px;margin:4px 0 6px;line-height:1.25}h2{font-size:18px;margin:32px 0 10px}h3{font-size:15px;margin:0 0 6px}
+.mut{color:var(--mut)}.small{font-size:13px}.crumb{font-size:13px;color:var(--mut);margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;vertical-align:middle}
+.b-study{background:var(--accbg);color:var(--acc)}.b-ok{background:var(--okbg);color:var(--ok)}
+.b-bad{background:var(--badbg);color:var(--bad)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-mut{background:var(--soft);color:var(--mut)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}th{font-weight:600;font-size:13px;color:var(--mut);background:var(--soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.why{font-size:13px;color:var(--mut);max-width:360px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);padding:12px;border-radius:8px;font-size:13px;max-height:560px;overflow:auto;margin:8px 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600}details>div{padding:0 14px 12px}
+.btn{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-size:13px;margin:4px 6px 4px 0}
+.btn:hover{text-decoration:none;border-color:var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.kv div{background:var(--soft);border-radius:8px;padding:8px 10px}.kv b{display:block;font-size:16px}.kv span{font-size:12px;color:var(--mut)}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.verdicts .card{margin:0}
 """
 
 
-GLOSSARY = {
-    "summary": {
-        "intro": ("This is the main result. For each model and each reliability target R it asks: what does one "
-                  "<i>accepted</i> output really cost, once you pay for retries and for checking the work? "
-                  "An attempt is accepted when the grader gives it a rubric share at or above the threshold shown "
-                  "at the top of the page and no penalty item is triggered. Every number is a median across tasks."),
-        "rows": [
-            ("Model", "The model that generated the attempts in this row."),
-            ("R", "The reliability a buyer demands: the probability that at least one accepted output comes back. "
-                  "0.95 means a 95% chance."),
-            ("Tasks", "How many tasks have at least one attempt from this model."),
-            ("Feasible", "Share of those tasks where the model passed at least once, so a reliability target is reachable "
-                         "at all. A task the model never passed cannot reach any R by retrying."),
-            ("Naive", "Median cost of a single attempt, generation only. This is the number token prices imply."),
-            ("Cost at R", "Median cost of getting one accepted output at reliability R: the number of attempts needed, "
-                          "times the cost of one attempt plus the cost of grading it. Only feasible tasks count."),
-            ("Tax", "Cost at R divided by Naive. The reliability tax. 10× means a dependable output costs ten times "
-                    "what one attempt costs."),
-            ("Median p", "Median per-task pass rate: accepted attempts divided by attempts. With one attempt per task "
-                         "this is 0 or 1 for every task, so the table only becomes informative with several attempts."),
-        ],
-        "outro": ("Attempts needed is ceil(log(1−R) / log(1−p)). A task with p = 0.5 needs 1 attempt for R = 0.5, "
-                  "3 for R = 0.8, 4 for R = 0.9 and 5 for R = 0.95."),
-    },
-    "tasks": {
-        "intro": "One row per task that has been run. Click the occupation to open the task.",
-        "rows": [
-            ("Task", "The GDPval occupation the task was written for. Each task is a real work deliverable "
-                     "written by a professional in that occupation."),
-            ("Sector", "The industry sector of the occupation."),
-            ("Attempts", "Total attempts on this task across all models."),
-            ("Pass rate by model", "Per model: share of attempts accepted, and n = number of attempts."),
-        ],
-    },
-    "attempts": {
-        "intro": ("One row per attempt on this task. An attempt is one model call plus rendering of whatever it "
-                  "produced into a file. Click the outcome to see the deliverable, the raw output and the grades."),
-        "rows": [
-            ("Model", "The model that produced the attempt."),
-            ("k", "Attempt index, starting at 0. Attempts are independent draws from the same prompt."),
-            ("Outcome", "What happened. <b>ok</b>: a deliverable was produced and graded. <b>truncated</b>: the model "
-                        "hit its output limit before finishing. <b>refusal</b>: the model declined. <b>empty</b>: no "
-                        "output. <b>format_error</b> / <b>render_error</b>: output could not be turned into a file. "
-                        "<b>api_error</b> / <b>timeout</b>: the call failed. Anything other than ok scores zero."),
-            ("Share", "Rubric points earned divided by the maximum points available, averaged over grader reps. "
-                      "0.78 means the grader credited 78% of the rubric."),
-            ("Pen", "Number of penalty items the grader found. Penalty items describe defects. Any penalty "
-                    "makes the attempt unacceptable regardless of share."),
-            ("Cost", "Generation cost of this attempt in dollars, from the token counts and list prices. "
-                     "Grading cost is not included here."),
-            ("Latency", "Wall-clock seconds from sending the request to receiving the full response."),
-        ],
-    },
-    "rubric": {
-        "intro": ("The task's rubric, written by the occupational expert who authored the task. The grader checks "
-                  "each item against the deliverable."),
-        "rows": [
-            ("Points", "Positive points are earned when the item is satisfied. Negative points are penalty items: "
-                       "the grader marks them when the defect is present, and one hit makes the attempt unacceptable."),
-            ("Criterion", "What the deliverable must do or contain."),
-        ],
-    },
-    "attempt": {
-        "intro": ("Everything recorded for a single attempt: the header, the grades, the deliverable as the grader "
-                  "saw it, and the raw model output."),
-        "rows": [
-            ("outcome", "Same meaning as on the task page. Only ok attempts are graded by the model grader."),
-            ("in / cached / out", "Input tokens billed at full price, input tokens served from the prompt cache at a "
-                                  "discount, and output tokens including hidden reasoning."),
-            ("Grades", "One column per grader rep. Each rep is an independent grading call. Share per rep is the "
-                       "rubric share that rep assigned. Acceptance uses a majority vote across reps."),
-            ("Evidence", "The grader's quoted justification for its pass or fail on that item, from rep 0. "
-                         "This is where to check whether the grader is right."),
-            ("Deliverable", "The file the model's output was rendered into, with its mechanical facts (type, pages, "
-                            "sheets, word count) and the extracted text. The grader sees exactly this."),
-            ("Raw model output", "The unprocessed text the model returned, including the deliverable tags."),
-        ],
-    },
-}
-
-
-def help_box(key: str, label: str = "What do these columns mean?") -> str:
-    gl = GLOSSARY[key]
-    rows = "".join(f"<tr><td>{k}</td><td class=mut>{v}</td></tr>" for k, v in gl["rows"])
-    outro = f"<p class=mut>{gl['outro']}</p>" if gl.get("outro") else ""
-    return (f"<details class=help><summary>{label}</summary><p class=mut>{gl['intro']}</p>"
-            f"<table>{rows}</table>{outro}</details>")
+def esc(x) -> str:
+    return html.escape(str(x))
 
 
 def page(title: str, body: str, depth: int = 0) -> str:
     root = "../" * depth
-    return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><style>{CSS}</style></head><body>
-<p class="mut"><a href="{root}index.html">Reliability tax runs</a></p>{body}</body></html>"""
+    return (f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+            f"<title>{esc(title)}</title><style>{CSS}</style></head><body><main>"
+            f"<div class=crumb><a href='{root}index.html'>All tasks</a></div>{body}</main></body></html>")
 
 
-def fmt_money(x):
-    return "" if pd.isna(x) else f"${x:,.3f}"
+def money(x, nd=2):
+    return "" if x is None or pd.isna(x) else f"${x:,.{nd}f}"
+
+
+def files_for(row) -> list[str]:
+    """Copy an attempt's deliverables into site/files/ and return their served names."""
+    out = []
+    if isinstance(row.deliverable_path, str) and row.deliverable_path:
+        for rel in json.loads(row.deliverable_path):
+            src = ROOT / rel
+            if src.exists():
+                shutil.copy(src, FILES / src.name); out.append(src.name)
+    return out
+
+
+def ftype(name: str) -> str:
+    return {".pdf": "PDF", ".xlsx": "Excel", ".docx": "Word", ".csv": "CSV", ".md": "Text"}.get(
+        "." + name.rsplit(".", 1)[-1].lower(), "File")
+
+
+def short_name(name: str) -> str:
+    # files are named <task>__<model>__<arm>__<k>__<i>__<original name>
+    return name.split("__")[-1] if name.count("__") >= 5 else name
 
 
 def build_site(tau: float = 0.8):
-    SITE.mkdir(parents=True, exist_ok=True)
-    (SITE / "task").mkdir(exist_ok=True); (SITE / "attempt").mkdir(exist_ok=True)
+    for d in (SITE, SITE / "task", SITE / "attempt", FILES):
+        d.mkdir(parents=True, exist_ok=True)
     con = connect()
     df = load_gdpval().set_index("task_id", drop=False)
     a = pd.read_sql("SELECT * FROM attempts", con)
     g = pd.read_sql("SELECT * FROM grades", con)
-    tm, reg, summ, ranks = econ_build(tau)
+    g["pass"] = (g.share >= tau) & (g.penalties_hit == 0)
+    gagg = g.groupby("attempt_id").agg(reps=("rep", "count"), share=("share", "mean"),
+                                       votes=("pass", "sum")).reset_index()
+    gagg["grader_pass"] = gagg.votes * 2 > gagg.reps
+    a = a.merge(gagg, on="attempt_id", how="left")
+    refp = DERIVED / "reference_checks.json"
+    ref = {c["attempt_id"]: c for c in json.loads(refp.read_text())["checks"]} if refp.exists() else {}
+    a["usable"] = a.attempt_id.map(lambda x: ref.get(x, {}).get("usable"))
+    a["usable_strict"] = a.attempt_id.map(lambda x: ref.get(x, {}).get("usable_strict"))
+    a["reason"] = a.attempt_id.map(lambda x: ref.get(x, {}).get("reason", ""))
+    a["files"] = [files_for(r) for r in a.itertuples()]
+    spend = pd.read_sql("SELECT SUM(cost_usd) c FROM spend", con).c.iloc[0] or 0
 
-    # ---- index ----
-    spend = pd.read_sql("SELECT phase, kind, SUM(cost_usd) cost, COUNT(*) n FROM spend GROUP BY 1,2", con)
-    b = [f"<h1>Reliability tax runs</h1><p class='mut'>{len(a)} attempts, {len(g)} grades, "
-         f"${spend.cost.sum():.2f} spent. Acceptance rule: rubric share ≥ {tau} and no penalty item.</p>",
-         "<details class=help><summary>How this works</summary><p class=mut>"
-         "Each task is a real piece of professional work from OpenAI's GDPval benchmark, with a rubric written by the "
-         "expert who authored it. We ask a model to do the task several times, render each answer into a file, and have "
-         "a separate grader model score it against the rubric. From the pass rate per task we compute how many attempts "
-         "a buyer would need to reach a reliability target R, and therefore what one dependable output costs. "
-         "The ratio of that cost to the cost of a single attempt is the <b>reliability tax</b>.</p>"
-         "<p class=mut>Pipeline: generate → render to docx / pdf / xlsx → grade → compute cost at R → this site.</p></details>"]
-    if len(summ):
-        b.append("<h2>Cost per accepted output, median across tasks</h2>" + help_box("summary") + "<table><tr><th>Model</th><th>R</th>"
-                 "<th class=num>Tasks</th><th class=num>Feasible</th><th class=num>Naive</th><th class=num>Cost at R</th><th class=num>Tax</th><th class=num>Median p</th></tr>")
-        for r in summ.itertuples():
-            b.append(f"<tr><td>{r.model}</td><td>{r.R}</td><td class=num>{r.tasks}</td><td class=num>{r.feasible_share:.0%}</td>"
-                     f"<td class=num>{fmt_money(r.median_naive)}</td><td class=num>{fmt_money(r.median_cost_R)}</td>"
-                     f"<td class=num>{'' if pd.isna(r.median_tax) else f'{r.median_tax:.1f}×'}</td><td class=num>{r.median_p:.2f}</td></tr>")
-        b.append("</table>")
-    b.append("<h2>Tasks</h2>" + help_box("tasks") + "<table><tr><th>Task</th><th>Sector</th><th>Attempts</th><th>Pass rate by model</th></tr>")
-    for tid, grp in a.groupby("task_id"):
+    def mrank(m):
+        return MODEL_ORDER.index(m) if m in MODEL_ORDER else 99
+
+    # ------------------------------------------------------------------ index
+    b = ["<h1>When Is AI Cheaper Than a Professional?</h1>",
+         "<p class=mut>Run viewer for an independent study in economics. Four Claude models attempted two real finance "
+         "tasks from OpenAI's GDPval benchmark, eight times each. Every attempt was checked against the expert's own "
+         f"answer, and separately scored by an AI grader. {len(a)} attempts in the database, ${spend:,.2f} in API spend.</p>",
+         "<h2>Tasks used in the study</h2><div class=cards>"]
+    for tid, s in STUDY.items():
+        sub = a[(a.task_id == tid) & (a.phase.isin(["main", "robust"]))]
+        rows = []
+        for m in sorted(sub.model.unique(), key=mrank):
+            for ph in ("main", "robust"):
+                x = sub[(sub.model == m) & (sub.phase == ph)]
+                if not len(x):
+                    continue
+                u = int(x.usable.fillna(0).sum())
+                rows.append(f"<tr><td>{MODEL_NAME.get(m, m)}{' <span class=small mut>(128K)</span>' if ph == 'robust' else ''}</td>"
+                            f"<td class=num><span class='badge {'b-ok' if u else 'b-bad'}'>{u} / {len(x)}</span></td>"
+                            + (f"<td class=num>{int(x.grader_pass.fillna(False).astype(bool).sum())} / {len(x)}</td>"
+                               if x.reps.notna().any() else "<td class='num small mut'>not graded</td>") +
+                            f"<td class=num>{money(x.cost_usd.mean())}</td></tr>")
+        b.append(f"<div class=card><span class='badge b-study'>Used in study</span> <span class='mut small'>{s['label']}</span>"
+                 f"<h3 style='margin-top:8px;font-size:18px'><a href='task/{tid}.html'>{s['title']}</a></h3>"
+                 f"<p class='small mut'>{s['asks']}</p>"
+                 f"<div class=tw><table><tr><th>Model</th><th class=num>Usable</th><th class=num>AI grader passed</th><th class=num>API $ / try</th></tr>"
+                 f"{''.join(rows)}</table></div>"
+                 f"<p class=small style='margin:10px 0 0'><a href='task/{tid}.html'>Open task, attempts and files →</a></p></div>")
+    b.append("</div>")
+    b.append("<h2>Other tasks</h2><p class='mut small'>October pilot: one Haiku attempt on each of these GDPval tasks, "
+             "run before the study design was final. Not used in the paper.</p><div class=tw><table>"
+             "<tr><th>Occupation</th><th>Sector</th><th class=num>Attempts</th><th>Outcome</th></tr>")
+    for tid, grp in a[~a.task_id.isin(STUDY)].groupby("task_id"):
         t = df.loc[tid]
-        pr = tm[tm.task_id == tid]
-        cells = " ".join(f"<span class=pill>{r.model.replace('claude-','')}: {r.p:.0%} (n={r.n})</span>" for r in pr.itertuples())
-        b.append(f"<tr><td><a href='task/{tid}.html'>{html.escape(t.occupation)}</a></td><td class=mut>{html.escape(t.sector)}</td>"
-                 f"<td class=num>{len(grp)}</td><td>{cells}</td></tr>")
-    b.append("</table>")
-    (SITE / "index.html").write_text(page("Reliability tax runs", "\n".join(b)))
+        oc = ", ".join(f"{OUTCOME.get(k, k).lower()} ×{v}" for k, v in grp.failure_mode.value_counts().items())
+        b.append(f"<tr><td><a href='task/{tid}.html'>{esc(t.occupation)}</a></td><td class='mut small'>{esc(t.sector)}</td>"
+                 f"<td class=num>{len(grp)}</td><td class='small mut'>{oc}</td></tr>")
+    b.append("</table></div>")
+    (SITE / "index.html").write_text(page("When Is AI Cheaper Than a Professional?", "\n".join(b)))
 
-    # ---- task pages ----
+    # ------------------------------------------------------------------ task pages
     for tid, grp in a.groupby("task_id"):
-        t = df.loc[tid]
-        b = [f"<h1>{html.escape(t.occupation)}</h1><p class=mut>{html.escape(t.sector)} · {len(t.rubric)} rubric items · "
-             f"deliverable: {', '.join(t.deliverable_list) or 'n/a'}</p>",
-             f"<h2>Prompt</h2><pre>{html.escape(t.prompt)}</pre>",
-             "<h2>Attempts</h2>" + help_box("attempts") + "<table><tr><th>Model</th><th>k</th><th>Outcome</th><th class=num>Share</th><th class=num>Pen</th><th class=num>Cost</th><th class=num>Latency</th></tr>"]
-        for r in grp.sort_values(["model", "k"]).itertuples():
-            gg = g[g.attempt_id == r.attempt_id]
-            share = gg.share.mean() if len(gg) else float("nan")
-            pen = gg.penalties_hit.max() if len(gg) else float("nan")
-            cls = "ok" if r.failure_mode == "ok" else "bad"
-            b.append(f"<tr><td>{r.model}</td><td>{r.k}</td><td><a class={cls} href='../attempt/{r.attempt_id.replace(':','__')}.html'>{r.failure_mode}</a></td>"
-                     f"<td class=num>{'' if pd.isna(share) else f'{share:.2f}'}</td><td class=num>{'' if pd.isna(pen) else int(pen)}</td>"
-                     f"<td class=num>{fmt_money(r.cost_usd)}</td><td class=num>{'' if pd.isna(r.latency_s) else f'{r.latency_s:.0f}s'}</td></tr>")
-        b.append("</table><h2>Rubric</h2>" + help_box("rubric") + "<table>")
-        for it in t.rubric:
-            b.append(f"<tr><td class=num>{it['score']:+d}</td><td>{html.escape(it['criterion'])}</td></tr>")
-        b.append("</table>")
-        (SITE / "task" / f"{tid}.html").write_text(page(t.occupation, "\n".join(b), 1))
+        t = df.loc[tid]; s = STUDY.get(tid)
+        title = f"{s['label']}: {s['title']}" if s else t.occupation
+        b = [(f"<span class='badge b-study'>Used in study</span>" if s else "<span class='badge b-mut'>Pilot task</span>"),
+             f"<h1>{esc(title)}</h1><p class='mut small'>GDPval · {esc(t.occupation)} · {esc(t.sector)} · "
+             f"{len(t.rubric)} rubric items · expert deliverable: {esc(', '.join(x.split('/')[-1] for x in t.deliverable_list) or 'n/a')}</p>"]
+        if s:
+            b.append(f"<div class=card><h3>What the task asks</h3><p>{s['asks']}</p>"
+                     f"<h3>Expert's answer</h3><p>{s['expert']}</p><h3>How usability is judged</h3><p class=mut>{s['usable_rule']} "
+                     "This check is plain code, not an AI. Separately, an AI grader scored each attempt against the "
+                     f"full rubric three times; it <i>passes</i> an attempt when most of its scores reach {tau:.0%} of the points.</p></div>")
+            b.append("<h2>Results by model</h2><div class=tw><table><tr><th>Model</th><th>Run</th><th class=num>Attempts</th>"
+                     "<th class=num>Delivered a file</th><th class=num>Usable</th><th class=num>Usable as delivered</th>"
+                     "<th class=num>AI grader passed</th><th class=num>API $ / try</th><th class=num>Minutes / try</th></tr>")
+            for (m, ph), x in sorted(grp.groupby(["model", "phase"]), key=lambda kv: (kv[0][1] != "main", mrank(kv[0][0]))):
+                b.append(f"<tr><td><b>{MODEL_NAME.get(m, m)}</b></td><td class='small mut'>{PHASE_NAME.get(ph, ph)}</td>"
+                         f"<td class=num>{len(x)}</td><td class=num>{int((x.failure_mode == 'ok').sum())}</td>"
+                         f"<td class=num>{int(x.usable.fillna(0).sum())}</td><td class=num>{int(x.usable_strict.fillna(0).sum())}</td>"
+                         + (f"<td class=num>{int(x.grader_pass.fillna(False).astype(bool).sum())}</td>" if x.reps.notna().any()
+                            else "<td class='num small mut'>not graded</td>") +
+                         f"<td class=num>{money(x.cost_usd.mean())}</td><td class=num>{x.latency_s.mean() / 60:.1f}</td></tr>")
+            b.append("</table></div>")
+        b.append(f"<details><summary>Full prompt given to the models</summary><div><pre>{esc(t.prompt)}</pre></div></details>")
+        b.append("<h2>Every attempt</h2><div class=tw><table><tr><th>Model</th><th>Run</th><th class=num>#</th><th>Outcome</th>"
+                 + ("<th>Usable?</th>" if s else "") + "<th>AI grader</th><th class=num>API $</th><th class=num>Min</th><th>Files</th><th></th></tr>")
+        for r in grp.sort_values(["phase", "model", "k"], key=lambda c: c.map(mrank) if c.name == "model" else c).itertuples():
+            aid = r.attempt_id.replace(":", "__")
+            oc = OUTCOME.get(r.failure_mode, r.failure_mode)
+            ocb = f"<span class='badge {'b-mut' if r.failure_mode == 'ok' else 'b-warn'}'>{oc}</span>"
+            if s:
+                if r.usable is None or pd.isna(r.usable):
+                    uv = "<span class='badge b-mut'>n/a</span>"
+                elif r.usable and r.usable_strict:
+                    uv = "<span class='badge b-ok'>Usable as delivered</span>"
+                elif r.usable:
+                    uv = "<span class='badge b-ok'>Usable</span> <span class='badge b-warn'>needs edit</span>"
+                else:
+                    uv = "<span class='badge b-bad'>Not usable</span>"
+                uv += f"<div class=why>{esc(r.reason)}</div>" if r.reason and not (r.usable and r.usable_strict) else ""
+            gv = ("<span class=mut>not graded</span>" if pd.isna(r.reps) else
+                  f"<span class='badge {'b-ok' if r.grader_pass else 'b-bad'}'>{'pass' if r.grader_pass else 'fail'}</span> "
+                  f"<span class='small mut'>{r.share:.0%}</span>")
+            fl = " ".join(f"<a class=btn href='../files/{esc(f)}' download>{ftype(f)}</a>" for f in r.files) or "<span class=mut>none</span>"
+            b.append(f"<tr><td>{MODEL_NAME.get(r.model, r.model)}</td><td class='small mut'>{PHASE_NAME.get(r.phase, r.phase)}</td>"
+                     f"<td class=num>{r.k + 1}</td><td>{ocb}</td>" + (f"<td>{uv}</td>" if s else "") +
+                     f"<td>{gv}</td><td class=num>{money(r.cost_usd)}</td><td class=num>{(r.latency_s or 0) / 60:.1f}</td>"
+                     f"<td>{fl}</td><td><a href='../attempt/{aid}.html'>Details →</a></td></tr>")
+        b.append("</table></div>")
+        rub = "".join(f"<tr><td class=num>{it['score']:+d}</td><td>{esc(it['criterion'])}</td></tr>" for it in t.rubric)
+        b.append(f"<details><summary>Expert rubric ({len(t.rubric)} items)</summary><div><p class='small mut'>Written by the "
+                 "expert who authored the task. Negative points are penalty items: the defect is present.</p>"
+                 f"<div class=tw><table><tr><th class=num>Points</th><th>Criterion</th></tr>{rub}</table></div></div></details>")
+        (SITE / "task" / f"{tid}.html").write_text(page(title, "\n".join(b), 1))
 
-    # ---- attempt pages ----
+    # ------------------------------------------------------------------ attempt pages
     for r in a.itertuples():
-        t = df.loc[r.task_id]
+        t = df.loc[r.task_id]; s = STUDY.get(r.task_id)
+        tname = f"{s['label']}: {s['title']}" if s else t.occupation
         rub = {it["rubric_item_id"]: it for it in t.rubric}
         gg = g[g.attempt_id == r.attempt_id].sort_values("rep")
-        b = [f"<h1>{html.escape(t.occupation)} · {r.model} · attempt {r.k}</h1>",
-             f"<p class=mut>outcome <b>{r.failure_mode}</b> · cost {fmt_money(r.cost_usd)} · in {r.input_tokens or 0} + cached {r.cached_input_tokens or 0} · out {r.output_tokens or 0} · {r.latency_s or 0:.0f}s"
-             + (f" · <span class=bad>{html.escape(str(r.error))}</span>" if isinstance(r.error, str) else "") + "</p>",
-             help_box("attempt", "What am I looking at?")]
+        b = [f"<div class=crumb><a href='../task/{r.task_id}.html'>← {esc(tname)}</a></div>",
+             f"<h1>{MODEL_NAME.get(r.model, r.model)} · attempt {r.k + 1}</h1>"
+             f"<p class='mut small'>{esc(tname)} · {PHASE_NAME.get(r.phase, r.phase)}</p>"]
+        cards = []
+        oc = OUTCOME.get(r.failure_mode, r.failure_mode)
+        cards.append(f"<div class=card><span class=mut>Outcome</span><h3 style='margin-top:4px'>{oc}</h3>"
+                     + ("<p class='small mut'>The model hit its output limit before finishing, so no file was produced.</p>"
+                        if r.failure_mode == "truncated" else "") + "</div>")
+        if s and r.usable is not None and not pd.isna(r.usable):
+            lab = "Usable as delivered" if (r.usable and r.usable_strict) else ("Usable after a light edit" if r.usable else "Not usable")
+            cls = "b-ok" if r.usable else "b-bad"
+            cards.append(f"<div class=card><span class=mut>Reference check (vs. expert)</span><h3 style='margin-top:4px'>"
+                         f"<span class='badge {cls}'>{lab}</span></h3><p class='small mut'>{esc(r.reason)}</p></div>")
+        if not pd.isna(r.reps):
+            cards.append(f"<div class=card><span class=mut>AI grader ({int(r.reps)} scorings)</span><h3 style='margin-top:4px'>"
+                         f"<span class='badge {'b-ok' if r.grader_pass else 'b-bad'}'>{'Pass' if r.grader_pass else 'Fail'}</span> "
+                         f"{r.share:.0%} of rubric points</h3><p class='small mut'>Scores per run: "
+                         f"{', '.join(f'{x:.0%}' for x in gg.share)}</p></div>")
+        b.append(f"<div class=verdicts>{''.join(cards)}</div>")
+        if r.files:
+            b.append("<h2>Files</h2><p>" + " ".join(
+                f"<a class=btn href='../files/{esc(f)}' download>⬇ {ftype(f)}: {esc(short_name(f))}</a>"
+                + (f" <a class=btn href='../files/{esc(f)}' target=_blank>Open in browser</a>" if f.lower().endswith(".pdf") else "")
+                for f in r.files) + "</p>")
+        b.append(f"<div class=kv><div><b>{money(r.cost_usd, 3)}</b><span>API cost</span></div>"
+                 f"<div><b>{(r.latency_s or 0) / 60:.1f} min</b><span>time to generate</span></div>"
+                 f"<div><b>{int((r.input_tokens or 0) + (r.cached_input_tokens or 0) + (r.cache_write_tokens or 0)):,}</b><span>input tokens (prompt + reference files)</span></div>"
+                 f"<div><b>{r.output_tokens or 0:,}</b><span>output tokens (incl. reasoning)</span></div></div>")
+        if isinstance(r.error, str) and r.error:
+            b.append(f"<p class=small style='color:var(--bad)'>{esc(r.error)}</p>")
         if len(gg):
             reps = [json.loads(x) for x in gg["items"] if x != "[]"]
-            b.append(f"<h2>Grades</h2><p class=mut>share per rep: {', '.join(f'{s:.2f}' for s in gg.share)} · penalties hit: {', '.join(str(int(p)) for p in gg.penalties_hit)}</p>")
             if reps:
-                b.append("<table><tr><th class=num>Pts</th><th>Criterion</th>" + "".join(f"<th>Rep {i}</th>" for i in range(len(reps))) + "<th>Evidence (rep 0)</th></tr>")
+                rows = []
                 for idx, rid in enumerate(rub):
                     votes = [rep[idx]["pass"] if idx < len(rep) else None for rep in reps]
-                    cells = "".join(f"<td class={'ok' if v else 'bad'}>{'pass' if v else 'fail'}</td>" if v is not None else "<td></td>" for v in votes)
+                    cells = "".join(f"<td><span class='badge {'b-ok' if v else 'b-bad'}'>{'pass' if v else 'fail'}</span></td>"
+                                    if v is not None else "<td></td>" for v in votes)
                     ev = reps[0][idx]["evidence"] if idx < len(reps[0]) else ""
-                    b.append(f"<tr><td class=num>{rub[rid]['score']:+d}</td><td>{html.escape(rub[rid]['criterion'])}</td>{cells}<td class=mut>{html.escape(ev)}</td></tr>")
-                b.append("</table>")
+                    rows.append(f"<tr><td class=num>{rub[rid]['score']:+d}</td><td>{esc(rub[rid]['criterion'])}</td>{cells}"
+                                f"<td class='small mut'>{esc(ev)}</td></tr>")
+                b.append(f"<details><summary>AI grader: item-by-item scores ({len(rub)} rubric items)</summary><div>"
+                         "<p class='small mut'>Each column is one independent scoring. Evidence is the grader's quote from the "
+                         "deliverable, from the first scoring.</p><div class=tw><table><tr><th class=num>Pts</th><th>Criterion</th>"
+                         + "".join(f"<th>Run {i + 1}</th>" for i in range(len(reps))) + f"<th>Evidence</th></tr>{''.join(rows)}</table></div></div></details>")
         if isinstance(r.deliverable_path, str) and r.deliverable_path:
-            b.append("<h2>Deliverable</h2>")
             for rel in json.loads(r.deliverable_path):
-                d = describe_file(ROOT / rel); text = d.pop("text")
-                b.append(f"<div class=card><b>{html.escape(d['name'])}</b> <span class=mut>{html.escape(json.dumps({k:v for k,v in d.items() if k!='name'}))}</span></div><pre>{html.escape(text)}</pre>")
-        if isinstance(r.raw_text_path, str) and r.raw_text_path:
-            b.append(f"<h2>Raw model output</h2><pre>{html.escape((ROOT / r.raw_text_path).read_text())}</pre>")
-        (SITE / "attempt" / f"{r.attempt_id.replace(':','__')}.html").write_text(page(f"{t.occupation} attempt", "\n".join(b), 1))
-    print(f"site written to {SITE}: {len(a)} attempts, {a.task_id.nunique()} tasks")
+                p = ROOT / rel
+                if not p.exists():
+                    continue
+                d = describe_file(p); text = d.pop("text")
+                facts = " · ".join(f"{k}: {v}" for k, v in d.items() if k not in ("name", "bytes"))
+                b.append(f"<details><summary>Deliverable text: {esc(short_name(d['name']))}</summary><div>"
+                         f"<p class='small mut'>{esc(facts)}. This is the text the AI grader saw.</p><pre>{esc(text)}</pre></div></details>")
+        if isinstance(r.raw_text_path, str) and r.raw_text_path and (ROOT / r.raw_text_path).exists():
+            b.append(f"<details><summary>Raw model output</summary><div><pre>{esc((ROOT / r.raw_text_path).read_text())}</pre></div></details>")
+        (SITE / "attempt" / f"{r.attempt_id.replace(':', '__')}.html").write_text(page(f"{tname}: attempt", "\n".join(b), 1))
+    print(f"site written to {SITE}: {len(a)} attempts, {a.task_id.nunique()} tasks, {len(list(FILES.iterdir()))} files")

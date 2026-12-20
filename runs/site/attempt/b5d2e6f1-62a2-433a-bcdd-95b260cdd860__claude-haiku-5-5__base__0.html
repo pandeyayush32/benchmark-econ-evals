@@ -1,25 +1,39 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Order Clerks attempt</title><style>
-:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
-@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
-body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
-a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
-.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
-pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
-.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
-details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
-details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
-details.help p{margin:8px 0}
-</style></head><body>
-<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Order Clerks · claude-haiku-5-5 · attempt 0</h1>
-<p class=mut>outcome <b>truncated</b> · cost $0.020 · in 602 + cached 0 · out 32000 · 101s</p>
-<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
-<h2>Grades</h2><p class=mut>share per rep: 0.00 · penalties hit: 0</p>
-<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Weekly_Sales_Analysis.xlsx&quot; type=&quot;xlsx&quot;&gt;
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Order Clerks: attempt</title><style>
+:root{--bg:#fafaf9;--fg:#1c1917;--mut:#6b6763;--line:#e7e5e4;--card:#fff;--soft:#f3f2f0;--ok:#15803d;--okbg:#e8f5ec;
+--bad:#b91c1c;--badbg:#fdecec;--warn:#a16207;--warnbg:#fdf6e3;--acc:#1d4ed8;--accbg:#e8effd}
+@media(prefers-color-scheme:dark){:root{--bg:#161514;--fg:#f0efec;--mut:#a29e98;--line:#2e2c2a;--card:#1f1e1c;--soft:#262422;
+--ok:#5fc47f;--okbg:#17301f;--bad:#ff7b73;--badbg:#3a1a18;--warn:#e0b44c;--warnbg:#33290f;--acc:#7aa2f7;--accbg:#1b2540}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 80px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:24px;margin:4px 0 6px;line-height:1.25}h2{font-size:18px;margin:32px 0 10px}h3{font-size:15px;margin:0 0 6px}
+.mut{color:var(--mut)}.small{font-size:13px}.crumb{font-size:13px;color:var(--mut);margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;vertical-align:middle}
+.b-study{background:var(--accbg);color:var(--acc)}.b-ok{background:var(--okbg);color:var(--ok)}
+.b-bad{background:var(--badbg);color:var(--bad)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-mut{background:var(--soft);color:var(--mut)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}th{font-weight:600;font-size:13px;color:var(--mut);background:var(--soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.why{font-size:13px;color:var(--mut);max-width:360px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);padding:12px;border-radius:8px;font-size:13px;max-height:560px;overflow:auto;margin:8px 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600}details>div{padding:0 14px 12px}
+.btn{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-size:13px;margin:4px 6px 4px 0}
+.btn:hover{text-decoration:none;border-color:var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.kv div{background:var(--soft);border-radius:8px;padding:8px 10px}.kv b{display:block;font-size:16px}.kv span{font-size:12px;color:var(--mut)}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.verdicts .card{margin:0}
+</style></head><body><main><div class=crumb><a href='../index.html'>All tasks</a></div><div class=crumb><a href='../task/b5d2e6f1-62a2-433a-bcdd-95b260cdd860.html'>← Order Clerks</a></div>
+<h1>Haiku 5.5 · attempt 1</h1><p class='mut small'>Order Clerks · pilot</p>
+<div class=verdicts><div class=card><span class=mut>Outcome</span><h3 style='margin-top:4px'>Ran out of room</h3><p class='small mut'>The model hit its output limit before finishing, so no file was produced.</p></div><div class=card><span class=mut>AI grader (1 scorings)</span><h3 style='margin-top:4px'><span class='badge b-bad'>Fail</span> 0% of rubric points</h3><p class='small mut'>Scores per run: 0%</p></div></div>
+<div class=kv><div><b>$0.020</b><span>API cost</span></div><div><b>1.7 min</b><span>time to generate</span></div><div><b>35,065</b><span>input tokens (prompt + reference files)</span></div><div><b>32,000</b><span>output tokens (incl. reasoning)</span></div></div>
+<details><summary>Raw model output</summary><div><pre>&lt;deliverable name=&quot;Weekly_Sales_Analysis.xlsx&quot; type=&quot;xlsx&quot;&gt;
 {&quot;sheets&quot;: [
 {&quot;name&quot;: &quot;Sales by Brand&quot;, &quot;rows&quot;: [
 [&quot;Brand&quot;,&quot;WTD Sales Quantity&quot;,&quot;WTD Sales $&quot;,&quot;WTD Stock On Hand&quot;,&quot;WTD ST%&quot;,&quot;MTD Sales Quantity&quot;,&quot;MTD Sales $&quot;,&quot;MTD Stock On Hand&quot;,&quot;MTD ST%&quot;,&quot;YTD Sales Quantity&quot;,&quot;YTD Sales $&quot;,&quot;YTD Stock On Hand&quot;,&quot;YTD ST%&quot;],
@@ -206,4 +220,4 @@ details.help p{margin:8px 0}
 [&quot;Store 2&quot;,&quot;Kiehl&#x27;s&quot;,&quot;Skincare&quot;,&quot;Ultra Facial Cream&quot;,888107334,50,4442.32,276,217,35611.44,520,1344,111780.94,2553,&quot;SKN7012&quot;,27.13,93.32,0.51],
 [&quot;Store 2&quot;,&quot;Kiehl&#x27;s&quot;,&quot;Skincare&quot;,&quot;Clearly Corrective Dark Spot Solution&quot;,888557688,61,3365.84,391,301,10419.03,303,941,95107.83,2656,&quot;SKN7013&quot;,99.02,52,0.68],
 [&quot;Store 2&quot;,&quot;Kiehl&#x27;s&quot;,&quot;Makeup&quot;,&quot;Calendula Herbal Extract Toner&quot;,888979720,19,4271.02,399,137,31022.97,171,1419,164005.29,1359,&quot;SKN7014&quot;,13.71,62.29,0.19],
-[&quot;Store 2&quot;,&quot;Laura Mercier&quot;,&quot;Men&#x27;s Grooming</pre></body></html>
+[&quot;Store 2&quot;,&quot;Laura Mercier&quot;,&quot;Men&#x27;s Grooming</pre></div></details></main></body></html>

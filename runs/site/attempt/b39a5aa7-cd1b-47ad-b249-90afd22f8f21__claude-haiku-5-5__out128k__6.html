@@ -1,24 +1,39 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Financial Managers attempt</title><style>
-:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
-@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
-body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
-a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
-.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
-pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
-.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
-details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
-details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
-details.help p{margin:8px 0}
-</style></head><body>
-<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Financial Managers · claude-haiku-5-5 · attempt 6</h1>
-<p class=mut>outcome <b>truncated</b> · cost $0.064 · in 337 + cached 0 · out 128000 · 448s</p>
-<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
-<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Renaissance_Orchestra_CBA_Compensation_Model.xlsx&quot; type=&quot;xlsx&quot;&gt;
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Task A: Orchestra labor-cost model: attempt</title><style>
+:root{--bg:#fafaf9;--fg:#1c1917;--mut:#6b6763;--line:#e7e5e4;--card:#fff;--soft:#f3f2f0;--ok:#15803d;--okbg:#e8f5ec;
+--bad:#b91c1c;--badbg:#fdecec;--warn:#a16207;--warnbg:#fdf6e3;--acc:#1d4ed8;--accbg:#e8effd}
+@media(prefers-color-scheme:dark){:root{--bg:#161514;--fg:#f0efec;--mut:#a29e98;--line:#2e2c2a;--card:#1f1e1c;--soft:#262422;
+--ok:#5fc47f;--okbg:#17301f;--bad:#ff7b73;--badbg:#3a1a18;--warn:#e0b44c;--warnbg:#33290f;--acc:#7aa2f7;--accbg:#1b2540}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 80px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:24px;margin:4px 0 6px;line-height:1.25}h2{font-size:18px;margin:32px 0 10px}h3{font-size:15px;margin:0 0 6px}
+.mut{color:var(--mut)}.small{font-size:13px}.crumb{font-size:13px;color:var(--mut);margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;vertical-align:middle}
+.b-study{background:var(--accbg);color:var(--acc)}.b-ok{background:var(--okbg);color:var(--ok)}
+.b-bad{background:var(--badbg);color:var(--bad)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-mut{background:var(--soft);color:var(--mut)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}th{font-weight:600;font-size:13px;color:var(--mut);background:var(--soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.why{font-size:13px;color:var(--mut);max-width:360px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);padding:12px;border-radius:8px;font-size:13px;max-height:560px;overflow:auto;margin:8px 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600}details>div{padding:0 14px 12px}
+.btn{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-size:13px;margin:4px 6px 4px 0}
+.btn:hover{text-decoration:none;border-color:var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.kv div{background:var(--soft);border-radius:8px;padding:8px 10px}.kv b{display:block;font-size:16px}.kv span{font-size:12px;color:var(--mut)}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.verdicts .card{margin:0}
+</style></head><body><main><div class=crumb><a href='../index.html'>All tasks</a></div><div class=crumb><a href='../task/b39a5aa7-cd1b-47ad-b249-90afd22f8f21.html'>← Task A: Orchestra labor-cost model</a></div>
+<h1>Haiku 5.5 · attempt 7</h1><p class='mut small'>Task A: Orchestra labor-cost model · 128K re-run</p>
+<div class=verdicts><div class=card><span class=mut>Outcome</span><h3 style='margin-top:4px'>Ran out of room</h3><p class='small mut'>The model hit its output limit before finishing, so no file was produced.</p></div><div class=card><span class=mut>Reference check (vs. expert)</span><h3 style='margin-top:4px'><span class='badge b-bad'>Not usable</span></h3><p class='small mut'>no deliverable (truncated)</p></div></div>
+<div class=kv><div><b>$0.064</b><span>API cost</span></div><div><b>7.5 min</b><span>time to generate</span></div><div><b>2,616</b><span>input tokens (prompt + reference files)</span></div><div><b>128,000</b><span>output tokens (incl. reasoning)</span></div></div>
+<details><summary>Raw model output</summary><div><pre>&lt;deliverable name=&quot;Renaissance_Orchestra_CBA_Compensation_Model.xlsx&quot; type=&quot;xlsx&quot;&gt;
 {&quot;sheets&quot;: [
 {&quot;name&quot;: &quot;Summary&quot;, &quot;rows&quot;: [
 [&quot;Renaissance Popular Orchestra – CBA Compensation Expense Summary: Year 1 (Current Calendar Year)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
@@ -252,4 +267,4 @@ details.help p{margin:8px 0}
 [97,&quot;&quot;,0,75,28,&quot;N&quot;,&quot;=LOOKUP(E101+Inputs!C$34,Inputs!$B$36:$B$41,Inputs!C$36:C$41)&quot;,&quot;=IF($C101=0,0,INDEX(Inputs!C$28:C$30,$C101))*Inputs!C$27&quot;,&quot;=(D101-IF(F101=\&quot;Y\&quot;,H101,0))*Inputs!C$32&quot;,&quot;=Inputs!C$27+G101+H101+I101&quot;,&quot;=LOOKUP(E101+Inputs!D$34,Inputs!$B$36:$B$41,Inputs!D$36:D$41)&quot;,&quot;=IF($C101=0,0,INDEX(Inputs!D$28:D$30,$C101))*Inputs!D$27&quot;,&quot;=(D101-IF(F101=\&quot;Y\&quot;,H101,0))*Inputs!D$32&quot;,&quot;=Inputs!D$27+K101+L101+M101&quot;,&quot;=LOOKUP(E101+Inputs!E$34,Inputs!$B$36:$B$41,Inputs!E$36:E$41)&quot;,&quot;=IF($C101=0,0,INDEX(Inputs!E$28:E$30,$C101))*Inputs!E$27&quot;,&quot;=(D101-IF(F101=\&quot;Y\&quot;,H101,0))*Inputs!E$32&quot;,&quot;=Inputs!E$27+O101+P101+Q101&quot;],
 [98,&quot;Principal&quot;,1,800,12,&quot;Y&quot;,&quot;=LOOKUP(E102+Inputs!C$34,Inputs!$B$36:$B$41,Inputs!C$36:C$41)&quot;,&quot;=IF($C102=0,0,INDEX(Inputs!C$28:C$30,$C102))*Inputs!C$27&quot;,&quot;=(D102-IF(F102=\&quot;Y\&quot;,H102,0))*Inputs!C$32&quot;,&quot;=Inputs!C$27+G102+H102+I102&quot;,&quot;=LOOKUP(E102+Inputs!D$34,Inputs!$B$36:$B$41,Inputs!D$36:D$41)&quot;,&quot;=IF($C102=0,0,INDEX(Inputs!D$28:D$30,$C102))*Inputs!D$27&quot;,&quot;=(D102-IF(F102=\&quot;Y\&quot;,H102,0))*Inputs!D$32&quot;,&quot;=Inputs!D$27+K102+L102+M102&quot;,&quot;=LOOKUP(E102+Inputs!E$34,Inputs!$B$36:$B$41,Inputs!E$36:E$41)&quot;,&quot;=IF($C102=0,0,INDEX(Inputs!E$28:E$30,$C102))*Inputs!E$27&quot;,&quot;=(D102-IF(F102=\&quot;Y\&quot;,H102,0))*Inputs!E$32&quot;,&quot;=Inputs!E$27+O102+P102+Q102&quot;],
 [99,&quot;Associate Principal&quot;,2,753.46,14,&quot;Y&quot;,&quot;=LOOKUP(E103+Inputs!C$34,Inputs!$B$36:$B$41,Inputs!C$36:C$41)&quot;,&quot;=IF($C103=0,0,INDEX(Inputs!C$28:C$30,$C103))*Inputs!C$27&quot;,&quot;=(D103-IF(F103=\&quot;Y\&quot;,H103,0))*Inputs!C$32&quot;,&quot;=Inputs!C$27+G103+H103+I103&quot;,&quot;=LOOKUP(E103+Inputs!D$34,Inputs!$B$36:$B$41,Inputs!D$36:D$41)&quot;,&quot;=IF($C103=0,0,INDEX(Inputs!D$28:D$30,$C103))*Inputs!D$27&quot;,&quot;=(D103-IF(F103=\&quot;Y\&quot;,H103,0))*Inputs!D$32&quot;,&quot;=Inputs!D$27+K103+L103+M103&quot;,&quot;=LOOKUP(E103+Inputs!E$34,Inputs!$B$36:$B$41,Inputs!E$36:E$41)&quot;,&quot;=IF($C103=0,0,INDEX(Inputs!E$28:E$30,$C103))*Inputs!E$27&quot;,&quot;=(D103-IF(F103=\&quot;Y\&quot;,H103,0))*Inputs!E$32&quot;,&quot;=Inputs!E$27+O103+P103+Q103&quot;],
-[100,&quot;Associate Principal&quot;,2,600,7,&quot;Y&quot;,&quot;=LOOKUP(E104+Inputs!C$34,Inputs!$B$36:$B$41,Inputs!C$36:C$41)&quot;,&quot;=IF($C104=0,0,INDEX(Inputs!C$28:C$30,$C104))*Inputs!C$27&quot;,&quot;=(D104-IF(F104=\&quot;Y\&quot;,H104,0))*Inputs!C$32&quot;,&quot;=Inputs!C$27+G104+H104+I104&quot;,&quot;=LOOKUP(E104+Inputs!D$34,Inputs!$B$36:$B$41,Inputs!D$36:D$41)&quot;,&quot;=IF($C104=0,0,INDEX(Inputs!D$28:D$30,$C104))*Inputs!D$27&quot;,&quot;=(D104-IF(F104=\&quot;Y\&quot;,H104,0))*Inputs!D$32&quot;,&quot;=Inputs!D$27+K104+L104+M104&quot;,&quot;=LOOKUP(E104+Inputs!E$34,Inputs!$B$36:$B$41,Inputs!E$36:E$41)&quot;,&quot;=IF($C104=0,0,INDEX(Inputs!E$28:E$30,$C104))*Inputs!E$27&quot;,&quot;=(D104-IF(F104=\&quot;Y\&quot;,H104,0))*Inputs!</pre></body></html>
+[100,&quot;Associate Principal&quot;,2,600,7,&quot;Y&quot;,&quot;=LOOKUP(E104+Inputs!C$34,Inputs!$B$36:$B$41,Inputs!C$36:C$41)&quot;,&quot;=IF($C104=0,0,INDEX(Inputs!C$28:C$30,$C104))*Inputs!C$27&quot;,&quot;=(D104-IF(F104=\&quot;Y\&quot;,H104,0))*Inputs!C$32&quot;,&quot;=Inputs!C$27+G104+H104+I104&quot;,&quot;=LOOKUP(E104+Inputs!D$34,Inputs!$B$36:$B$41,Inputs!D$36:D$41)&quot;,&quot;=IF($C104=0,0,INDEX(Inputs!D$28:D$30,$C104))*Inputs!D$27&quot;,&quot;=(D104-IF(F104=\&quot;Y\&quot;,H104,0))*Inputs!D$32&quot;,&quot;=Inputs!D$27+K104+L104+M104&quot;,&quot;=LOOKUP(E104+Inputs!E$34,Inputs!$B$36:$B$41,Inputs!E$36:E$41)&quot;,&quot;=IF($C104=0,0,INDEX(Inputs!E$28:E$30,$C104))*Inputs!E$27&quot;,&quot;=(D104-IF(F104=\&quot;Y\&quot;,H104,0))*Inputs!</pre></div></details></main></body></html>
