@@ -1,0 +1,1576 @@
+{
+  "tau": 0.8,
+  "tasks": {
+    "A_orchestra_labor_cost": {
+      "options": [
+        {
+          "name": "H",
+          "model": null,
+          "api": 0.0,
+          "hours": 6.733,
+          "p_error": 0.05,
+          "note": "human alone",
+          "inputs": {
+            "T_H_hours": 6.733,
+            "e_H": 0.05
+          }
+        },
+        {
+          "name": "AI_raw",
+          "model": "claude-fable-5-1",
+          "api": 3.2318575,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "ship first AI output",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.0,
+            "grader_passed": 0,
+            "precision_strict": NaN,
+            "precision_core": NaN,
+            "c_gen": 3.2318575,
+            "c_grade": 0.0,
+            "t_check_hours": 0.033,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.1644188888888889
+          }
+        },
+        {
+          "name": "AI_human",
+          "model": "claude-fable-5-1",
+          "api": 9.166904452160493,
+          "hours": 6.481984269547324,
+          "p_error": 0.05,
+          "note": "human reviews each output, edits lightly, <= 3 tries, then does it alone",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.0,
+            "grader_passed": 0,
+            "precision_strict": NaN,
+            "precision_core": NaN,
+            "c_gen": 3.2318575,
+            "c_grade": 0.0,
+            "t_check_hours": 0.033,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.1644188888888889
+          }
+        },
+        {
+          "name": "AI_raw",
+          "model": "claude-haiku-5-5",
+          "api": 0.03205649,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "ship first AI output",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.0,
+            "grader_passed": 0,
+            "precision_strict": NaN,
+            "precision_core": NaN,
+            "c_gen": 0.03205649,
+            "c_grade": 0.0,
+            "t_check_hours": 0.033,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.0727017013888889
+          }
+        },
+        {
+          "name": "AI_human",
+          "model": "claude-haiku-5-5",
+          "api": 0.09092566145061728,
+          "hours": 6.221835827224793,
+          "p_error": 0.05,
+          "note": "human reviews each output, edits lightly, <= 3 tries, then does it alone",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.0,
+            "grader_passed": 0,
+            "precision_strict": NaN,
+            "precision_core": NaN,
+            "c_gen": 0.03205649,
+            "c_grade": 0.0,
+            "t_check_hours": 0.033,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.0727017013888889
+          }
+        },
+        {
+          "name": "AI_raw",
+          "model": "claude-opus-5-5",
+          "api": 1.292743,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "ship first AI output",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.0,
+            "grader_passed": 0,
+            "precision_strict": NaN,
+            "precision_core": NaN,
+            "c_gen": 1.292743,
+            "c_grade": 0.0,
+            "t_check_hours": 0.033,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.13920909722222222
+          }
+        },
+        {
+          "name": "AI_human",
+          "model": "claude-opus-5-5",
+          "api": 3.6667617808641975,
+          "hours": 6.410478718492797,
+          "p_error": 0.05,
+          "note": "human reviews each output, edits lightly, <= 3 tries, then does it alone",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.0,
+            "grader_passed": 0,
+            "precision_strict": NaN,
+            "precision_core": NaN,
+            "c_gen": 1.292743,
+            "c_grade": 0.0,
+            "t_check_hours": 0.033,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.13920909722222222
+          }
+        },
+        {
+          "name": "AI_raw",
+          "model": "claude-sonnet-5-5",
+          "api": 0.5698335750000001,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "ship first AI output",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.5,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.1,
+            "c_gen": 0.5698335750000001,
+            "c_grade": 0.029266916666666667,
+            "t_check_hours": 0.9249999999999999,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.08868725694444445
+          }
+        },
+        {
+          "name": "AI_grader",
+          "model": "claude-sonnet-5-5",
+          "api": 1.1982009833333336,
+          "hours": 0.25,
+          "p_error": 0.9,
+          "note": "retry until AI grader passes, ship",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.5,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.1,
+            "c_gen": 0.5698335750000001,
+            "c_grade": 0.029266916666666667,
+            "t_check_hours": 0.9249999999999999,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.08868725694444445
+          }
+        },
+        {
+          "name": "AI_human",
+          "model": "claude-sonnet-5-5",
+          "api": 1.616287208101852,
+          "hours": 8.797263992519717,
+          "p_error": 0.05,
+          "note": "human reviews each output, edits lightly, <= 3 tries, then does it alone",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 0.5,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.1,
+            "c_gen": 0.5698335750000001,
+            "c_grade": 0.029266916666666667,
+            "t_check_hours": 0.9249999999999999,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.08868725694444445
+          }
+        }
+      ],
+      "has_human_alone": true,
+      "break_even": [
+        {
+          "L": 0,
+          "break_even_wage": 0.0049446999845750425,
+          "via": "AI_raw",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 100,
+          "break_even_wage": 0.17787956647463138,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 300,
+          "break_even_wage": 0.17787956647463138,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 1000,
+          "break_even_wage": 0.17787956647463485,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 3000,
+          "break_even_wage": 0.17787956647464875,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 10000,
+          "break_even_wage": 0.17787956647464875,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 30000,
+          "break_even_wage": 0.17787956647475997,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 100000,
+          "break_even_wage": 0.17787956647431516,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 300000,
+          "break_even_wage": 0.17787956647431516,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 1000000,
+          "break_even_wage": 0.1778795664814322,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        }
+      ],
+      "at_base_wage": [
+        {
+          "L": 0,
+          "best": "AI_raw",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.05555555555555558
+        },
+        {
+          "L": 100,
+          "best": "AI_grader",
+          "model": "claude-sonnet-5-5",
+          "reliability": 0.09999999999999998
+        },
+        {
+          "L": 300,
+          "best": "AI_grader",
+          "model": "claude-sonnet-5-5",
+          "reliability": 0.09999999999999998
+        },
+        {
+          "L": 1000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 3000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 10000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 30000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 100000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 300000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 1000000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        }
+      ]
+    },
+    "B_capital_budgeting": {
+      "options": [
+        {
+          "name": "H",
+          "model": null,
+          "api": 0.0,
+          "hours": 6.733,
+          "p_error": 0.05,
+          "note": "human alone",
+          "inputs": {
+            "T_H_hours": 6.733,
+            "e_H": 0.05
+          }
+        },
+        {
+          "name": "AI_raw",
+          "model": "claude-fable-5-1",
+          "api": 0.82765375,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "ship first AI output",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 7,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.8333333333333334,
+            "q_fix_ci": [
+              0.5291051942301386,
+              0.9775830911367038
+            ],
+            "grader_pass_rate": 1.0,
+            "grader_passed": 8,
+            "precision_strict": 0.05555555555555555,
+            "precision_core": 0.8333333333333334,
+            "c_gen": 0.82765375,
+            "c_grade": 0.08495758333333334,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.06300496527777778
+          }
+        },
+        {
+          "name": "AI_grader",
+          "model": "claude-fable-5-1",
+          "api": 0.9126113333333333,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "retry until AI grader passes, ship",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 7,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.8333333333333334,
+            "q_fix_ci": [
+              0.5291051942301386,
+              0.9775830911367038
+            ],
+            "grader_pass_rate": 1.0,
+            "grader_passed": 8,
+            "precision_strict": 0.05555555555555555,
+            "precision_core": 0.8333333333333334,
+            "c_gen": 0.82765375,
+            "c_grade": 0.08495758333333334,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.06300496527777778
+          }
+        },
+        {
+          "name": "AI_human",
+          "model": "claude-fable-5-1",
+          "api": 0.988586423611111,
+          "hours": 2.7755753751929007,
+          "p_error": 0.05,
+          "note": "human reviews each output, edits lightly, <= 3 tries, then does it alone",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 7,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.8333333333333334,
+            "q_fix_ci": [
+              0.5291051942301386,
+              0.9775830911367038
+            ],
+            "grader_pass_rate": 1.0,
+            "grader_passed": 8,
+            "precision_strict": 0.05555555555555555,
+            "precision_core": 0.8333333333333334,
+            "c_gen": 0.82765375,
+            "c_grade": 0.08495758333333334,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.06300496527777778
+          }
+        },
+        {
+          "name": "AI_raw",
+          "model": "claude-haiku-5-5",
+          "api": 0.012832025,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "ship first AI output",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 8,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.9444444444444444,
+            "q_fix_ci": [
+              0.6755843804891231,
+              1.0
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.9,
+            "c_gen": 0.012832025,
+            "c_grade": 0.09638583333333334,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.028673888888888888
+          }
+        },
+        {
+          "name": "AI_grader",
+          "model": "claude-haiku-5-5",
+          "api": 0.21843571666666667,
+          "hours": 0.25,
+          "p_error": 0.9,
+          "note": "retry until AI grader passes, ship",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 8,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.9444444444444444,
+            "q_fix_ci": [
+              0.6755843804891231,
+              1.0
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.9,
+            "c_gen": 0.012832025,
+            "c_grade": 0.09638583333333334,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.028673888888888888
+          }
+        },
+        {
+          "name": "AI_human",
+          "model": "claude-haiku-5-5",
+          "api": 0.013584520293209876,
+          "hours": 2.4550194770233196,
+          "p_error": 0.05,
+          "note": "human reviews each output, edits lightly, <= 3 tries, then does it alone",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 8,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.9444444444444444,
+            "q_fix_ci": [
+              0.6755843804891231,
+              1.0
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.9,
+            "c_gen": 0.012832025,
+            "c_grade": 0.09638583333333334,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.028673888888888888
+          }
+        },
+        {
+          "name": "AI_raw",
+          "model": "claude-opus-5-5",
+          "api": 0.4680655,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "ship first AI output",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.1,
+            "c_gen": 0.4680655,
+            "c_grade": 0.09044041666666666,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.060691249999999995
+          }
+        },
+        {
+          "name": "AI_grader",
+          "model": "claude-opus-5-5",
+          "api": 1.1170118333333334,
+          "hours": 0.25,
+          "p_error": 0.9,
+          "note": "retry until AI grader passes, ship",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.1,
+            "c_gen": 0.4680655,
+            "c_grade": 0.09044041666666666,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.060691249999999995
+          }
+        },
+        {
+          "name": "AI_human",
+          "model": "claude-opus-5-5",
+          "api": 1.3276302299382716,
+          "hours": 11.247941985168037,
+          "p_error": 0.05,
+          "note": "human reviews each output, edits lightly, <= 3 tries, then does it alone",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 0,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.05555555555555555,
+            "q_fix_ci": [
+              0.0,
+              0.3244156195108769
+            ],
+            "grader_pass_rate": 0.5,
+            "grader_passed": 4,
+            "precision_strict": 0.1,
+            "precision_core": 0.1,
+            "c_gen": 0.4680655,
+            "c_grade": 0.09044041666666666,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.0,
+            "t_wait_hours": 0.060691249999999995
+          }
+        },
+        {
+          "name": "AI_raw",
+          "model": "claude-sonnet-5-5",
+          "api": 0.143978,
+          "hours": 0.25,
+          "p_error": 0.9444444444444444,
+          "note": "ship first AI output",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 8,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.9444444444444444,
+            "q_fix_ci": [
+              0.6755843804891231,
+              1.0
+            ],
+            "grader_pass_rate": 0.875,
+            "grader_passed": 7,
+            "precision_strict": 0.0625,
+            "precision_core": 0.9375,
+            "c_gen": 0.143978,
+            "c_grade": 0.08135341666666665,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.030820868055555554
+          }
+        },
+        {
+          "name": "AI_grader",
+          "model": "claude-sonnet-5-5",
+          "api": 0.257521619047619,
+          "hours": 0.25,
+          "p_error": 0.9375,
+          "note": "retry until AI grader passes, ship",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 8,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.9444444444444444,
+            "q_fix_ci": [
+              0.6755843804891231,
+              1.0
+            ],
+            "grader_pass_rate": 0.875,
+            "grader_passed": 7,
+            "precision_strict": 0.0625,
+            "precision_core": 0.9375,
+            "c_gen": 0.143978,
+            "c_grade": 0.08135341666666665,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.030820868055555554
+          }
+        },
+        {
+          "name": "AI_human",
+          "model": "claude-sonnet-5-5",
+          "api": 0.15242115432098766,
+          "hours": 2.457292359289266,
+          "p_error": 0.05,
+          "note": "human reviews each output, edits lightly, <= 3 tries, then does it alone",
+          "inputs": {
+            "n_attempts": 8,
+            "ok_rate": 1.0,
+            "usable_core": 8,
+            "usable_strict": 0,
+            "q_strict": 0.05555555555555555,
+            "q_fix": 0.9444444444444444,
+            "q_fix_ci": [
+              0.6755843804891231,
+              1.0
+            ],
+            "grader_pass_rate": 0.875,
+            "grader_passed": 7,
+            "precision_strict": 0.0625,
+            "precision_core": 0.9375,
+            "c_gen": 0.143978,
+            "c_grade": 0.08135341666666665,
+            "t_check_hours": 1.817,
+            "t_fix_hours": 0.25,
+            "t_wait_hours": 0.030820868055555554
+          }
+        }
+      ],
+      "has_human_alone": true,
+      "break_even": [
+        {
+          "L": 0,
+          "break_even_wage": 0.0019793344130803643,
+          "via": "AI_raw",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 100,
+          "break_even_wage": 0.00317545164599249,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 300,
+          "break_even_wage": 0.0031754516459922824,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 1000,
+          "break_even_wage": 0.003175451645991867,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 3000,
+          "break_even_wage": 0.003175451645995189,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 10000,
+          "break_even_wage": 0.0031754516459885453,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 30000,
+          "break_even_wage": 0.00317545164601512,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 100000,
+          "break_even_wage": 0.0031754516459619703,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 300000,
+          "break_even_wage": 0.0031754516459619703,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "L": 1000000,
+          "break_even_wage": 0.003175451646812367,
+          "via": "AI_human",
+          "model": "claude-haiku-5-5"
+        }
+      ],
+      "at_base_wage": [
+        {
+          "L": 0,
+          "best": "AI_raw",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.05555555555555558
+        },
+        {
+          "L": 100,
+          "best": "AI_grader",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.09999999999999998
+        },
+        {
+          "L": 300,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 1000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 3000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 10000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 30000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 100000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 300000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        },
+        {
+          "L": 1000000,
+          "best": "AI_human",
+          "model": "claude-haiku-5-5",
+          "reliability": 0.95
+        }
+      ]
+    }
+  },
+  "grader_vs_reference": {
+    "core": {
+      "n": 64,
+      "agreement": 0.78125,
+      "agreement_ci": [
+        0.665669836692222,
+        0.8649780253865025
+      ],
+      "grader_passed": 27,
+      "passed_and_usable": 18,
+      "crosstab": {
+        "not usable": {
+          "grader fail": 32,
+          "grader pass": 9
+        },
+        "usable": {
+          "grader fail": 5,
+          "grader pass": 18
+        }
+      }
+    },
+    "strict": {
+      "n": 64,
+      "agreement": 0.578125,
+      "agreement_ci": [
+        0.4560981205252726,
+        0.6913040633854843
+      ],
+      "grader_passed": 27,
+      "passed_and_usable": 0,
+      "crosstab": {
+        "not usable": {
+          "grader fail": 37,
+          "grader pass": 27
+        }
+      }
+    },
+    "reps_unanimous_share": 0.828125,
+    "by_task_model": [
+      {
+        "task": "A_orchestra_labor_cost",
+        "model": "claude-fable-5-1",
+        "n": 8,
+        "grader_pass": 0,
+        "usable_core": 0,
+        "usable_strict": 0,
+        "mean_share": 0.0
+      },
+      {
+        "task": "A_orchestra_labor_cost",
+        "model": "claude-haiku-5-5",
+        "n": 8,
+        "grader_pass": 0,
+        "usable_core": 0,
+        "usable_strict": 0,
+        "mean_share": 0.0
+      },
+      {
+        "task": "A_orchestra_labor_cost",
+        "model": "claude-opus-5-5",
+        "n": 8,
+        "grader_pass": 0,
+        "usable_core": 0,
+        "usable_strict": 0,
+        "mean_share": 0.0
+      },
+      {
+        "task": "A_orchestra_labor_cost",
+        "model": "claude-sonnet-5-5",
+        "n": 8,
+        "grader_pass": 4,
+        "usable_core": 0,
+        "usable_strict": 0,
+        "mean_share": 0.42943548387096775
+      },
+      {
+        "task": "B_capital_budgeting",
+        "model": "claude-fable-5-1",
+        "n": 8,
+        "grader_pass": 8,
+        "usable_core": 7,
+        "usable_strict": 0,
+        "mean_share": 0.8678728070175439
+      },
+      {
+        "task": "B_capital_budgeting",
+        "model": "claude-haiku-5-5",
+        "n": 8,
+        "grader_pass": 4,
+        "usable_core": 8,
+        "usable_strict": 0,
+        "mean_share": 0.8037280701754386
+      },
+      {
+        "task": "B_capital_budgeting",
+        "model": "claude-opus-5-5",
+        "n": 8,
+        "grader_pass": 4,
+        "usable_core": 0,
+        "usable_strict": 0,
+        "mean_share": 0.8031798245614036
+      },
+      {
+        "task": "B_capital_budgeting",
+        "model": "claude-sonnet-5-5",
+        "n": 8,
+        "grader_pass": 7,
+        "usable_core": 8,
+        "usable_strict": 0,
+        "mean_share": 0.8601973684210527
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "variant": "base",
+      "task": "A_orchestra_labor_cost",
+      "L": 0,
+      "break_even_wage": 0.0049446999845750425,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "base",
+      "task": "A_orchestra_labor_cost",
+      "L": 1000,
+      "break_even_wage": 0.17787956647463485,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "base",
+      "task": "A_orchestra_labor_cost",
+      "L": 10000,
+      "break_even_wage": 0.17787956647464875,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "base",
+      "task": "A_orchestra_labor_cost",
+      "L": 100000,
+      "break_even_wage": 0.17787956647431516,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "base",
+      "task": "B_capital_budgeting",
+      "L": 0,
+      "break_even_wage": 0.0019793344130803643,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "base",
+      "task": "B_capital_budgeting",
+      "L": 1000,
+      "break_even_wage": 0.003175451645991867,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "base",
+      "task": "B_capital_budgeting",
+      "L": 10000,
+      "break_even_wage": 0.0031754516459885453,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "base",
+      "task": "B_capital_budgeting",
+      "L": 100000,
+      "break_even_wage": 0.0031754516459619703,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x0.5",
+      "task": "A_orchestra_labor_cost",
+      "L": 0,
+      "break_even_wage": 0.010286054869244346,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x0.5",
+      "task": "A_orchestra_labor_cost",
+      "L": 1000,
+      "break_even_wage": 273.1263279266271,
+      "via": "AI_grader",
+      "model": "claude-sonnet-5-5",
+      "best_at_base_wage": "H",
+      "best_model_at_base_wage": null
+    },
+    {
+      "variant": "expert time x0.5",
+      "task": "A_orchestra_labor_cost",
+      "L": 10000,
+      "break_even_wage": 2727.803048606878,
+      "via": "AI_grader",
+      "model": "claude-sonnet-5-5",
+      "best_at_base_wage": "H",
+      "best_model_at_base_wage": null
+    },
+    {
+      "variant": "expert time x0.5",
+      "task": "A_orchestra_labor_cost",
+      "L": 100000,
+      "break_even_wage": 27274.57025540938,
+      "via": "AI_grader",
+      "model": "claude-sonnet-5-5",
+      "best_at_base_wage": "H",
+      "best_model_at_base_wage": null
+    },
+    {
+      "variant": "expert time x0.5",
+      "task": "B_capital_budgeting",
+      "L": 0,
+      "break_even_wage": 0.004117447457083267,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x0.5",
+      "task": "B_capital_budgeting",
+      "L": 1000,
+      "break_even_wage": 0.014894363879009068,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x0.5",
+      "task": "B_capital_budgeting",
+      "L": 10000,
+      "break_even_wage": 0.014894363878993488,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x0.5",
+      "task": "B_capital_budgeting",
+      "L": 100000,
+      "break_even_wage": 0.014894363878868838,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x2",
+      "task": "A_orchestra_labor_cost",
+      "L": 0,
+      "break_even_wage": 0.0024255818704600487,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x2",
+      "task": "A_orchestra_labor_cost",
+      "L": 1000,
+      "break_even_wage": 0.057835500032797395,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x2",
+      "task": "A_orchestra_labor_cost",
+      "L": 10000,
+      "break_even_wage": 0.05783550003280191,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x2",
+      "task": "A_orchestra_labor_cost",
+      "L": 100000,
+      "break_even_wage": 0.05783550003269344,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x2",
+      "task": "B_capital_budgeting",
+      "L": 0,
+      "break_even_wage": 0.0009709462015738499,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x2",
+      "task": "B_capital_budgeting",
+      "L": 1000,
+      "break_even_wage": 0.0012338542185452034,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x2",
+      "task": "B_capital_budgeting",
+      "L": 10000,
+      "break_even_wage": 0.0012338542185439125,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "expert time x2",
+      "task": "B_capital_budgeting",
+      "L": 100000,
+      "break_even_wage": 0.0012338542185335866,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "review 30 min",
+      "task": "A_orchestra_labor_cost",
+      "L": 0,
+      "break_even_wage": 0.0049446999845750425,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "review 30 min",
+      "task": "A_orchestra_labor_cost",
+      "L": 1000,
+      "break_even_wage": 0.17787956647463485,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "review 30 min",
+      "task": "A_orchestra_labor_cost",
+      "L": 10000,
+      "break_even_wage": 0.17787956647464875,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "review 30 min",
+      "task": "A_orchestra_labor_cost",
+      "L": 100000,
+      "break_even_wage": 0.17787956647431516,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "review 30 min",
+      "task": "B_capital_budgeting",
+      "L": 0,
+      "break_even_wage": 0.0019793344130803643,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "review 30 min",
+      "task": "B_capital_budgeting",
+      "L": 1000,
+      "break_even_wage": 0.002394924640075245,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "review 30 min",
+      "task": "B_capital_budgeting",
+      "L": 10000,
+      "break_even_wage": 0.0023949246400727397,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "review 30 min",
+      "task": "B_capital_budgeting",
+      "L": 100000,
+      "break_even_wage": 0.0023949246400526967,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 1%",
+      "task": "A_orchestra_labor_cost",
+      "L": 0,
+      "break_even_wage": 0.0049446999845750425,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 1%",
+      "task": "A_orchestra_labor_cost",
+      "L": 1000,
+      "break_even_wage": 0.17787956647463138,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 1%",
+      "task": "A_orchestra_labor_cost",
+      "L": 10000,
+      "break_even_wage": 0.17787956647462097,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 1%",
+      "task": "A_orchestra_labor_cost",
+      "L": 100000,
+      "break_even_wage": 0.17787956647453756,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 1%",
+      "task": "B_capital_budgeting",
+      "L": 0,
+      "break_even_wage": 0.0019793344130803643,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 1%",
+      "task": "B_capital_budgeting",
+      "L": 1000,
+      "break_even_wage": 0.0031754516459922824,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 1%",
+      "task": "B_capital_budgeting",
+      "L": 10000,
+      "break_even_wage": 0.003175451645991867,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 1%",
+      "task": "B_capital_budgeting",
+      "L": 100000,
+      "break_even_wage": 0.0031754516459885453,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 15%",
+      "task": "A_orchestra_labor_cost",
+      "L": 0,
+      "break_even_wage": 0.0049446999845750425,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 15%",
+      "task": "A_orchestra_labor_cost",
+      "L": 1000,
+      "break_even_wage": 0.17787956647464875,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 15%",
+      "task": "A_orchestra_labor_cost",
+      "L": 10000,
+      "break_even_wage": 0.17787956647475997,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 15%",
+      "task": "A_orchestra_labor_cost",
+      "L": 100000,
+      "break_even_wage": 0.17787956647431516,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 15%",
+      "task": "B_capital_budgeting",
+      "L": 0,
+      "break_even_wage": 0.0019793344130803643,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 15%",
+      "task": "B_capital_budgeting",
+      "L": 1000,
+      "break_even_wage": 0.003175451645995189,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 15%",
+      "task": "B_capital_budgeting",
+      "L": 10000,
+      "break_even_wage": 0.00317545164601512,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "e_H 15%",
+      "task": "B_capital_budgeting",
+      "L": 100000,
+      "break_even_wage": 0.0031754516459619703,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "conservative rates (Wilson lower bound)",
+      "task": "A_orchestra_labor_cost",
+      "L": 0,
+      "break_even_wage": 0.0049446999845750425,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "conservative rates (Wilson lower bound)",
+      "task": "A_orchestra_labor_cost",
+      "L": 1000,
+      "break_even_wage": 146.54204172296775,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "H",
+      "best_model_at_base_wage": null
+    },
+    {
+      "variant": "conservative rates (Wilson lower bound)",
+      "task": "A_orchestra_labor_cost",
+      "L": 10000,
+      "break_even_wage": 1465.3759149298164,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "H",
+      "best_model_at_base_wage": null
+    },
+    {
+      "variant": "conservative rates (Wilson lower bound)",
+      "task": "A_orchestra_labor_cost",
+      "L": 100000,
+      "break_even_wage": 14653.714646998305,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "H",
+      "best_model_at_base_wage": null
+    },
+    {
+      "variant": "conservative rates (Wilson lower bound)",
+      "task": "B_capital_budgeting",
+      "L": 0,
+      "break_even_wage": 0.0019793344130803643,
+      "via": "AI_raw",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_raw",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "conservative rates (Wilson lower bound)",
+      "task": "B_capital_budgeting",
+      "L": 1000,
+      "break_even_wage": 0.005438974129877859,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "conservative rates (Wilson lower bound)",
+      "task": "B_capital_budgeting",
+      "L": 10000,
+      "break_even_wage": 0.005438974129882072,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    },
+    {
+      "variant": "conservative rates (Wilson lower bound)",
+      "task": "B_capital_budgeting",
+      "L": 100000,
+      "break_even_wage": 0.005438974129915778,
+      "via": "AI_human",
+      "model": "claude-haiku-5-5",
+      "best_at_base_wage": "AI_human",
+      "best_model_at_base_wage": "claude-haiku-5-5"
+    }
+  ],
+  "sessions": [],
+  "spend": {
+    "generation": 52.63215871999999,
+    "grading": 3.0592333333333332
+  }
+}

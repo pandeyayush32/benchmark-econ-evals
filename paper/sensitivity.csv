@@ -1,0 +1,57 @@
+variant,task,L,break_even_wage,via,model,best_at_base_wage,best_model_at_base_wage
+base,A_orchestra_labor_cost,0,0.0049446999845750425,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+base,A_orchestra_labor_cost,1000,0.17787956647463485,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+base,A_orchestra_labor_cost,10000,0.17787956647464875,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+base,A_orchestra_labor_cost,100000,0.17787956647431516,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+base,B_capital_budgeting,0,0.0019793344130803643,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+base,B_capital_budgeting,1000,0.003175451645991867,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+base,B_capital_budgeting,10000,0.0031754516459885453,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+base,B_capital_budgeting,100000,0.0031754516459619703,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x0.5,A_orchestra_labor_cost,0,0.010286054869244346,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+expert time x0.5,A_orchestra_labor_cost,1000,273.1263279266271,AI_grader,claude-sonnet-5-5,H,
+expert time x0.5,A_orchestra_labor_cost,10000,2727.803048606878,AI_grader,claude-sonnet-5-5,H,
+expert time x0.5,A_orchestra_labor_cost,100000,27274.57025540938,AI_grader,claude-sonnet-5-5,H,
+expert time x0.5,B_capital_budgeting,0,0.004117447457083267,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+expert time x0.5,B_capital_budgeting,1000,0.014894363879009068,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x0.5,B_capital_budgeting,10000,0.014894363878993488,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x0.5,B_capital_budgeting,100000,0.014894363878868838,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x2,A_orchestra_labor_cost,0,0.0024255818704600487,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+expert time x2,A_orchestra_labor_cost,1000,0.057835500032797395,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x2,A_orchestra_labor_cost,10000,0.05783550003280191,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x2,A_orchestra_labor_cost,100000,0.05783550003269344,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x2,B_capital_budgeting,0,0.0009709462015738499,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+expert time x2,B_capital_budgeting,1000,0.0012338542185452034,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x2,B_capital_budgeting,10000,0.0012338542185439125,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+expert time x2,B_capital_budgeting,100000,0.0012338542185335866,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+review 30 min,A_orchestra_labor_cost,0,0.0049446999845750425,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+review 30 min,A_orchestra_labor_cost,1000,0.17787956647463485,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+review 30 min,A_orchestra_labor_cost,10000,0.17787956647464875,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+review 30 min,A_orchestra_labor_cost,100000,0.17787956647431516,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+review 30 min,B_capital_budgeting,0,0.0019793344130803643,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+review 30 min,B_capital_budgeting,1000,0.002394924640075245,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+review 30 min,B_capital_budgeting,10000,0.0023949246400727397,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+review 30 min,B_capital_budgeting,100000,0.0023949246400526967,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 1%,A_orchestra_labor_cost,0,0.0049446999845750425,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+e_H 1%,A_orchestra_labor_cost,1000,0.17787956647463138,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 1%,A_orchestra_labor_cost,10000,0.17787956647462097,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 1%,A_orchestra_labor_cost,100000,0.17787956647453756,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 1%,B_capital_budgeting,0,0.0019793344130803643,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+e_H 1%,B_capital_budgeting,1000,0.0031754516459922824,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 1%,B_capital_budgeting,10000,0.003175451645991867,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 1%,B_capital_budgeting,100000,0.0031754516459885453,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 15%,A_orchestra_labor_cost,0,0.0049446999845750425,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+e_H 15%,A_orchestra_labor_cost,1000,0.17787956647464875,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 15%,A_orchestra_labor_cost,10000,0.17787956647475997,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 15%,A_orchestra_labor_cost,100000,0.17787956647431516,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 15%,B_capital_budgeting,0,0.0019793344130803643,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+e_H 15%,B_capital_budgeting,1000,0.003175451645995189,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 15%,B_capital_budgeting,10000,0.00317545164601512,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+e_H 15%,B_capital_budgeting,100000,0.0031754516459619703,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+conservative rates (Wilson lower bound),A_orchestra_labor_cost,0,0.0049446999845750425,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+conservative rates (Wilson lower bound),A_orchestra_labor_cost,1000,146.54204172296775,AI_raw,claude-haiku-5-5,H,
+conservative rates (Wilson lower bound),A_orchestra_labor_cost,10000,1465.3759149298164,AI_raw,claude-haiku-5-5,H,
+conservative rates (Wilson lower bound),A_orchestra_labor_cost,100000,14653.714646998305,AI_raw,claude-haiku-5-5,H,
+conservative rates (Wilson lower bound),B_capital_budgeting,0,0.0019793344130803643,AI_raw,claude-haiku-5-5,AI_raw,claude-haiku-5-5
+conservative rates (Wilson lower bound),B_capital_budgeting,1000,0.005438974129877859,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+conservative rates (Wilson lower bound),B_capital_budgeting,10000,0.005438974129882072,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
+conservative rates (Wilson lower bound),B_capital_budgeting,100000,0.005438974129915778,AI_human,claude-haiku-5-5,AI_human,claude-haiku-5-5
