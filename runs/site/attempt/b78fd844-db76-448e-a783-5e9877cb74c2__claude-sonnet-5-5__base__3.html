@@ -1,0 +1,1340 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Managers attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Financial Managers · claude-sonnet-5-5 · attempt 3</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.134 · in 555 + cached 1160 · out 13269 · 105s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.74, 0.79, 0.74 · penalties hit: 0, 0, 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Rep 1</th><th>Rep 2</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>The submission is provided as a single PDF file (.pdf).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>ext: .pdf, single file</td></tr>
+<tr><td class=num>+2</td><td>The PDF is 15 pages or fewer, counting all pages including title page, exhibits, and appendices.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>pages: 12</td></tr>
+<tr><td class=num>+2</td><td>The report is addressed to the Board of Directors of Tiny-Rod Hit Inc. (wording variations acceptable that unambiguously indicate the BOD and the company).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>To: Board of Directors, Tiny-Rod Hit Inc.</td></tr>
+<tr><td class=num>+2</td><td>The analysis explicitly uses 9% as the company WACC (discount/hurdle rate) when discussing NPV/IRR implications and does not contradict this rate elsewhere.</td><td class=bad>fail</td><td class=ok>pass</td><td class=bad>fail</td><td class=mut>Discount rate used 12% (WACC 9% + 3% country/FX premium); 10% (WACC 9% + 1% technology premium)</td></tr>
+<tr><td class=num>+2</td><td>The report explicitly acknowledges $100,000,000 in available cash and does not contradict this amount elsewhere.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Allocation of the $100M</td></tr>
+<tr><td class=num>+2</td><td>The report presents an initial recommendation that selects exactly one of the two projects before addressing the possibility of pursuing both.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Recommendation: approve Project B (disruptive-technology R&amp;D, $40M)</td></tr>
+<tr><td class=num>+2</td><td>The report includes a distinct section that proposes how to allocate the $100,000,000 if both projects are pursued.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>7. If Both Projects Proceed: Allocation of the $100M</td></tr>
+<tr><td class=num>+2</td><td>The report clearly identifies and analyzes both projects using the project names from Tiny Rod Hit Inc Reference.pdf (minor formatting/wording variations acceptable that unambiguously refer to the referenced projects).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Project A (Emerging-Market Expansion) and Project B (Disruptive-Technology R&amp;D)</td></tr>
+<tr><td class=num>+2</td><td>For each project, the report states whether NPV at a 9% discount rate is directionally positive or negative (or likely near break-even if supported) without supplying invented point estimates.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>NPV at 9% (unadjusted WACC) about +$79M; NPV about +$35M</td></tr>
+<tr><td class=num>+2</td><td>For each project, the report states whether the IRR is directionally above or below 9% (or approximately at 9% if supported) without providing invented point estimates.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>IRR about 16–17%; about 21% if successful; about 16% probability-weighted</td></tr>
+<tr><td class=num>+2</td><td>The report does not introduce fabricated exact NPVs or IRRs (e.g., “NPV = $12.4M”, “IRR = 11.2%”) and instead uses directional descriptors or ranges.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>Expected about +$35M; +$67M if successful, -$40M if it fails</td></tr>
+<tr><td class=num>+2</td><td>For each project, the report cites at least two project-specific factual drivers from Tiny Rod Hit Inc Reference.pdf (e.g., capex magnitude/timing, cash-flow start year, operating duration) to support its NPV/IRR direction statements.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Investment $50M at t=0; Growth 20% p.a. for first five growth years; Probability of success / failure 70% / 30%</td></tr>
+<tr><td class=num>+2</td><td>The report compares the two projects and states which has the higher directional IRR and which has the higher directional NPV at 9% (if determinable from the reference), with no contradictions.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Expected NPV about +$32M vs about +$35M; IRR about 16.5% vs about 21% if successful</td></tr>
+<tr><td class=num>+1</td><td>For each project, the report discusses the implications of the NPV/IRR direction for shareholder value (e.g., value accretive if NPV positive at 9%, value destructive if negative).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>A creates value but is back-loaded</td></tr>
+<tr><td class=num>+2</td><td>The initial recommendation cites quantitative reasons consistent with the reference-supported directions (e.g., NPV sign at 9%, IRR relative to 9%, payback cadence) and does not contradict earlier analysis.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Comparable or better expected value on less capital. Expected NPV of about $35M on $40M</td></tr>
+<tr><td class=num>+2</td><td>The initial recommendation cites at least two qualitative reasons grounded in Tiny Rod Hit Inc Reference.pdf (e.g., strategic fit, market positioning, execution feasibility specific to the project).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Strategic alignment. B protects market leadership in our core market... Capability fit. B draws on a strong internal R&amp;D team</td></tr>
+<tr><td class=num>+2</td><td>The report identifies exactly three top risks specific to the recommended project and labels them clearly as risks.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>6. Top Three Risks for Project B and Mitigation; Risk 1, Risk 2, Risk 3</td></tr>
+<tr><td class=num>+1</td><td>Among the three identified risks, at least one is a financial risk (e.g., demand shortfall, margin compression, capex overrun).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Risk 1: Technical / R&amp;D failure or cost overrun (financial and operational)</td></tr>
+<tr><td class=num>+1</td><td>Among the three identified risks, at least one is an operational risk (e.g., schedule delay, supply chain/integration, talent constraints).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Risk 3: Intellectual-property protection and talent retention (operational and legal)</td></tr>
+<tr><td class=num>+2</td><td>For each of the three risks, the report outlines a specific mitigation strategy tailored to that risk.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Stage-gate funding: for example $15M for proof of concept</td></tr>
+<tr><td class=num>+2</td><td>For each of the three risks, the report proposes a concrete contingency plan to be executed if the risk materializes.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Pivot to a narrower product... Pause the project and cap the sunk cost</td></tr>
+<tr><td class=num>+2</td><td>If the report proposes funding both projects, it provides dollar amounts for each project that sum to no more than $100,000,000.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Total $100M</td></tr>
+<tr><td class=num>+1</td><td>If proposing to fund both projects, the allocation rationale explicitly addresses long-term value creation beyond project-specific returns.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Long-term value creation. B offers the higher expected return per dollar and a core-market moat.</td></tr>
+<tr><td class=num>+1</td><td>If proposing to fund both projects, the allocation rationale discusses diversification benefits or concentration trade-offs.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Diversification. The two projects have largely independent risk drivers</td></tr>
+<tr><td class=num>+1</td><td>If proposing to fund both projects, the allocation rationale addresses strategic alignment with Tiny-Rod Hit Inc.’s objectives/capabilities, citing at least one reference-grounded strategic factor per project.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>B supports leadership and A supports diversification and customer-segment growth.</td></tr>
+<tr><td class=num>+1</td><td>If proposing to fund both projects, the analysis references the company’s strong financial health (e.g., strong balance sheet, healthy debt-to-equity) as a consideration for pursuing both.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>With a healthy debt-to-equity ratio, moderate leverage could fund A&#x27;s Phase 2</td></tr>
+<tr><td class=num>+1</td><td>If Tiny Rod Hit Inc Reference.pdf specifies any minimum or phased funding requirements by project, the proposed allocation respects those requirements; if none are specified, this criterion is satisfied.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Project B: $40M, released in three gated tranches.</td></tr>
+<tr><td class=num>+2</td><td>The final recommendation and any both-projects allocation are logically consistent with the earlier comparative directional NPV/IRR analysis (no contradictions).</td><td class=ok>pass</td><td class=ok>pass</td><td class=bad>fail</td><td class=mut>Fund B first and in full, because it is the better risk-adjusted project</td></tr>
+<tr><td class=num>+1</td><td>If a both-projects allocation is proposed, the rationale explains any unequal weighting relative to the initially recommended project.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Enter A in phases to learn before scaling and to limit currency and country exposure.</td></tr>
+<tr><td class=num>+1</td><td>The report identifies at least one qualitative strategic factor specific to each project drawn from Tiny Rod Hit Inc Reference.pdf.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>B protects market leadership; A supports diversification</td></tr>
+<tr><td class=num>+1</td><td>The report highlights relative risk between the two projects by naming at least one distinct risk for each, consistent with Tiny Rod Hit Inc Reference.pdf.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Gradual, many moderate risks (FX, geopolitics, execution) vs Binary (30% chance of failure)</td></tr>
+<tr><td class=num>+2</td><td>The report does not invent project-specific facts (e.g., capex amounts, timing, volumes, margins, durations) beyond Tiny Rod Hit Inc Reference.pdf; where exact values are absent, only directional language is used.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>Year-1 revenue $15M Assumed; After-tax FCF margin 25% Assumed; Revenue path 0 (R&amp;D), 12, 18, 27, 35...</td></tr>
+<tr><td class=num>+1</td><td>The report discusses capital budgeting prioritization under the $100,000,000 cash constraint.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>a technology firm should not commit 100% of cash to two long-dated, high-risk projects</td></tr>
+<tr><td class=num>+1</td><td>The report does not contradict the prompt’s description of the company’s strong balance sheet and healthy debt-to-equity ratio.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Spending is affordable... With a healthy debt-to-equity ratio</td></tr>
+<tr><td class=num>+1</td><td>The report includes an Executive Summary that states the initial recommendation up front.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>1. Executive Summary — Recommendation: approve Project B</td></tr>
+<tr><td class=num>+1</td><td>The report includes an Introduction section that frames the decision context, scope, and approach.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>The report includes a Project Overview section that accurately references key background details from Tiny Rod Hit Inc Reference.pdf.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>2. Approach and Key Assumptions</td></tr>
+<tr><td class=num>+1</td><td>The report includes a High-Level Financial Analysis &amp; Qualitative Factors section covering both projects.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>3. Directional NPV and IRR Results</td></tr>
+<tr><td class=num>+1</td><td>The report includes a Recommendation &amp; Justification section that synthesizes quantitative and qualitative arguments.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>5. Recommendation: Project B, Stage-Gated</td></tr>
+<tr><td class=num>+1</td><td>The report includes a Risk Mitigation &amp; Contingency section specific to the recommended project.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>6. Top Three Risks for Project B and Mitigation</td></tr>
+<tr><td class=num>+1</td><td>The report includes a section addressing factors beyond project-specific returns (e.g., long-term value creation, diversification, strategic alignment).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>8. Factors Beyond Project Returns</td></tr>
+<tr><td class=num>+1</td><td>The report includes an Organizational Capacity &amp; Learning section or equivalent discussion (e.g., resources, capabilities, knowledge transfer).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Execution capacity. Staggering avoids overstretching management</td></tr>
+<tr><td class=num>+1</td><td>The report includes a clear Conclusion section that reiterates the recommendation and next steps.</td><td class=bad>fail</td><td class=bad>fail</td><td class=ok>pass</td><td class=mut>9. Decision Requested and Next Steps</td></tr>
+<tr><td class=num>+1</td><td>The report provides a concise explanation of upside and downside scenarios for each project tied to underlying cash-flow assumptions from the reference.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Margin compression 15% FCF margin... Margin upside 30% FCF margin</td></tr>
+<tr><td class=num>+1</td><td>The report includes at least one simple exhibit (e.g., table or chart) summarizing the directional NPV/IRR comparison at 9%.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Side-by-Side Interpretation table; Executive summary comparison table</td></tr>
+<tr><td class=num>+1</td><td>If both projects proceed, the report provides a clear allocation plan from the $100,000,000 with qualitative support for the chosen split.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>7.1 Proposed allocation table with qualitative support in 7.3</td></tr>
+<tr><td class=num>+1</td><td>The report clearly states key assumptions for both projects (e.g., capex timing, cash-flow start, duration) with units and timeframes labeled, drawn from the reference Tiny Rod Hit Inc Reference.pdf.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Investment $50M at t=0; Growth 20% p.a. for first five growth years, then 5%</td></tr>
+<tr><td class=num>+1</td><td>The report acknowledges the timing context (assignment in January 2025 and analysis current as of May 2025).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>The brief cites May 2025 availability while we are in January 2025</td></tr>
+<tr><td class=num>+1</td><td>Title page mentions the preparer’s role (Senior Finance Manager), the target audience (Board of Directors), the company name, and the subject of the report.</td><td class=bad>fail</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>BOARD OF DIRECTORS: CAPITAL ALLOCATION REPORT / To: ... From: Senior Finance Manager</td></tr>
+<tr><td class=num>+1</td><td>Writing is professional and free of obvious spelling or grammatical errors, with clear section headings and a coherent logical flow.</td><td class=bad>fail</td><td class=ok>pass</td><td class=bad>fail</td><td class=mut>&lt;br&gt;(cid:127) Independent technical review before each release.</td></tr>
+<tr><td class=num>+5</td><td>Overall formatting and style of the deliverable</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>&lt;br&gt;(cid:127) Parallel technical pathways; no title page, garbled bullets/tables</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>b78fd844-db76-448e-a783-5e9877cb74c2__claude-sonnet-5-5__base__3__0__Board_Report_Project_A_vs_Project_B.pdf</b> <span class=mut>{&quot;ext&quot;: &quot;.pdf&quot;, &quot;bytes&quot;: 29205, &quot;pages&quot;: 12, &quot;chars&quot;: 21841}</span></div><pre>BOARD OF DIRECTORS: CAPITAL ALLOCATION
+REPORT
+
+To: Board of Directors, Tiny-Rod Hit Inc. From: Senior Finance Manager Date: January 2025 Subject:
+Evaluation of Project A (Emerging-Market Expansion) and Project B (Disruptive-Technology R&amp;D)
+Classification: Board confidential. Directional analysis, not a final investment appraisal.
+
+---
+
+1. Executive Summary
+
+Recommendation: approve Project B (disruptive-technology R&amp;D, $40M), funded in stage-gated
+tranches. Do not approve Project A in full at this time.
+
+Project A: Emerging Markets
+
+Project B: Disruptive R&amp;D
+
+Upfront investment
+
+$50M
+
+$40M
+
+Discount rate used
+
+12% (WACC 9% + 3%
+country/FX premium)
+
+10% (WACC 9% + 1%
+technology premium)
+
+Directional NPV
+
+about +$30M (range about
+-$1M to +$48M)
+
+Directional IRR
+
+about 16–17%
+
+Expected about +$35M;
++$67M if successful, -$40M if it
+fails
+
+about 21% if successful; about
+16% probability-weighted
+
+Nature of risk
+
+Gradual, many moderate risks
+(FX, geopolitics, execution)
+
+Binary (30% chance of failure),
+but within our core competence
+
+NPV per $ invested
+
+about 0.6x
+
+about 0.9x
+
+Strategic fit
+
+Why B.
+
+Diversification; limited
+experience
+
+Defends and extends market
+leadership; strong internal R&amp;D
+team
+
+1 Directional expected value is equal to or better than A on 20% less capital.
+
+1 B&#x27;s risk sits in areas where we have a proven edge (R&amp;D, existing customers, existing channels).
+A&#x27;s risk sits in areas where we are inexperienced (new geographies, regulation, local partners,
+currency).
+
+1 B&#x27;s largest loss ($40M) is affordable against $100M of cash and can be cut by stage-gating. B&#x27;s
+
+break-even success probability is only about 37%, against our 70% estimate.
+
+1 Not investing in a disruptive technology in our own market is itself a risk. If a competitor
+
+commercializes it first, we face lost share, not only a missed upside.
+
+If the Board wishes to pursue both, I recommend a staged commitment, not a split of cash on day
+one (Section 7):
+
+Project B: $40M, released in three gated tranches.
+
+Project A: $25M for a Phase 1 pilot, with a further $25M conditional on milestones.
+
+A liquidity reserve of about $10M, supported by operating cash flow and debt capacity.
+
+Only about 65% of the $100M is committed on day one.
+
+Key caveat. The reference materials give no revenue base, margins, tax or timing. All figures below
+rest on stated assumptions (Section 2) and should be read as order-of-magnitude indications. The
+ranking could change under different assumptions, so Section 4 stress-tests them.
+
+---
+
+2. Approach and Key Assumptions
+
+The Board asked for directional estimates, so I built simple 10-year free-cash-flow profiles. A refined
+model would follow Board approval.
+
+Common assumptions
+
+(cid:127) WACC is 9%, as given. Project-specific rates add a premium for risk not diversified away: +3% for
+A (country, regulatory and currency exposure, no local track record) and +1% for B (technology risk
+only, since failure risk is handled explicitly through probabilities).
+
+The cash flows are after-tax free cash flows. The explicit forecast covers 10 years, followed by a
+terminal value.
+
+The initial outlay is treated as occurring at t=0 (the &quot;front-loaded&quot; investment). Staging, discussed
+later, would improve both projects&#x27; economics.
+
+The $100M balance is assumed available when needed. The brief cites May 2025 availability while
+we are in January 2025, so the Board should confirm timing.
+
+Project A (given and assumed)
+
+Item
+
+Investment
+
+Growth
+
+Assumption
+
+$50M at t=0
+
+20% p.a. for first five growth
+years, then 5%
+
+Year-1 revenue
+
+$15M
+
+Source
+
+Given
+
+Given
+
+Assumed
+
+Revenue path ($M, Y1–Y10)
+
+After-tax FCF margin
+
+15, 18, 21.6, 25.9, 31.1, 37.3,
+39.2, 41.1, 43.2, 45.4
+
+Derived
+
+25% (infrastructure and partner
+costs depress early margins)
+
+Assumed
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+Item
+
+FCF Y1 ﬁ Y10
+
+Terminal growth
+
+Assumption
+$3.8M ﬁ $11.3M (cumulative
+about $79M)
+
+3%
+
+Source
+
+Derived
+
+Assumed
+
+Project B (given and assumed)
+
+Item
+
+Investment
+
+Assumption
+
+$40M at t=0
+
+Probability of success / failure
+
+70% / 30%
+
+Source
+
+Given
+
+Given
+
+Failure outcome
+
+Growth if successful
+
+Revenue path (Y1–Y10, $M)
+
+After-tax FCF margin
+
+FCF in success case
+
+Terminal growth
+
+---
+
+No significant revenue; zero
+salvage value
+
+Given and assumed
+
+50%+ p.a. for three years, then
+rapid penetration
+
+Given
+
+0 (R&amp;D), 12, 18, 27, 35, 40, 42,
+45, 47, 49
+
+Assumed
+
+30% (existing channels and
+customers, but IP and launch
+costs)
+$3.6M (Y2) ﬁ $14.7M (Y10)
+
+0% (conservative, given the
+obsolescence risk of
+technology products)
+
+Assumed
+
+Derived
+
+Assumed
+
+3. Directional NPV and IRR Results
+
+3.1 Project A
+
+Metric
+
+PV of Y1–Y10 free cash flows at 12%
+
+PV of terminal value at 12% (g = 3%)
+
+NPV at 12%
+
+NPV at 9% (unadjusted WACC)
+
+IRR
+
+Result
+
+about $40M
+
+about $42M
+
+about +$32M
+
+about +$79M
+
+about 16–17% (about 4–5 points above the
+risk-adjusted hurdle)
+
+Payback (undiscounted)
+
+Share of value from terminal value
+
+about Year 8–9
+
+about 50%
+
+Implications. A creates value but is back-loaded. It does not recover the $50M until the end of the
+forecast. If cash flows stopped after Year 10 (no terminal value), NPV would be about -$10M at 12%,
+and the IRR on the 10-year flows alone would be only about 8%. Value therefore depends on the
+business surviving and compounding in markets where we have no track record. IRR is above the
+hurdle, but the margin of safety is modest. The project is also sensitive to the rate: each +1% in
+discount rate removes roughly $8–10M of NPV.
+
+3.2 Project B
+
+Metric
+
+Success case (70%)
+
+Failure case (30%)
+
+Probability-weighted
+
+PV of Y2–Y10 FCF at
+10%
+
+PV of terminal value (g
+= 0%)
+
+PV of inflows
+
+about $50M
+
+about $57M
+
+about $107M
+
+0
+
+0
+
+0
+
+NPV (less $40M)
+
+about +$67M
+
+-$40M
+
+about $35M
+
+about $40M
+
+about $75M
+
+about +$35M
+
+IRR
+
+about 21%
+
+n/a (total loss)
+
+about 16%
+
+The standard deviation of NPV is about $49M, versus about $15–20M for A on our scenario range.
+
+Break-even success probability at 10% is about 37%, so there is substantial cushion against the
+70% estimate.
+
+At a 12% discount rate, expected NPV falls to about +$19M. B remains positive, but its lead over A
+narrows.
+
+Implications. B&#x27;s expected value is comparable to or better than A&#x27;s on less capital, and its
+success-case returns are high. The distribution is bimodal, so the *expected* NPV will never be the
+realized outcome. We will either earn about $67M or lose $40M. The Board should judge B by its
+portfolio contribution and the affordability of the downside, not by the average alone. Because the
+investment can be released in stages, an early failure signal could limit the loss to well under $40M.
+
+3.3 Side-by-Side Interpretation
+
+Dimension
+
+Expected NPV
+
+NPV / $ invested
+
+A
+
+about +$32M
+
+about 0.6x
+
+B
+
+about +$35M
+
+about 0.9x
+
+IRR vs hurdle
+
+about 16.5% vs 12%
+
+about 16% (expected) vs 10%;
+about 21% if successful
+
+Worst plausible outcome
+
+Probability of loss
+
+about -$10M to -$25M (partial
+write-down of a $50M asset
+base)
+
+-$40M (a pure loss, but capped
+and stageable)
+
+Low–moderate, driven by
+macro and FX
+
+30%
+
+Time to first cash flow
+
+Year 1, but slow ramp
+
+Year 2, after R&amp;D proves out
+
+(cid:127)
+(cid:127)
+(cid:127)
+Dimension
+
+Predictability
+
+---
+
+A
+
+Moderate
+
+B
+
+Low
+
+4. Sensitivity and Stress Tests
+
+Project A
+
+Scenario
+
+Base
+
+Assumption change
+
+NPV at 12% (approx.)
+
+25% FCF margin
+
++$32M
+
+Margin compression
+
+15% FCF margin (FX, local
+competition)
+
+Margin upside
+
+30% FCF margin
+
+about -$1M
+
+about +$48M
+
+No terminal value
+
+Cash flows stop after Y10
+
+about -$10M
+
+Lower discount rate
+
+9% (no country premium)
+
+about +$79M
+
+*Reading:* a 10-point shortfall in margin alone eliminates A&#x27;s value. This is plausible in markets with
+currency swings and strong local competitors.
+
+Project B
+
+Scenario
+
+Success, base
+
+Failure (30%)
+
+Expected (70/30)
+
+Expected at 12% discount rate
+
+NPV (approx.)
+
++$67M
+
+-$40M
+
++$35M
+
++$19M
+
+Expected if success probability is 50%
+
+Break-even success probability
+
+about +$13M
+
+about 37%
+
+Expected, no terminal value
+
+about -$5M (value rests on a sustained market
+position)
+
+*Reading:* B is most sensitive to the success probability and to competitor response, which erodes
+terminal value. Both projects depend on long-term value, so both need milestone discipline.
+
+---
+
+5. Recommendation: Project B, Stage-Gated
+
+5.1 Quantitative arguments
+
+1 Comparable or better expected value on less capital. Expected NPV of about $35M on $40M,
+
+versus about $32M on $50M (0.9x vs 0.6x).
+
+1 Wide margin for error. B needs only about a 37% success probability to break even, against our
+
+70% estimate. A&#x27;s value disappears with a 10-point margin shortfall.
+
+1 High success-case return. An IRR of about 21% and an NPV of about $67M give meaningful
+
+upside.
+
+1 Affordable downside. A $40M worst case equals 40% of cash on hand, but it is non-recurring, we
+
+are consistently profitable, and the stage gates can limit actual exposure.
+
+1 Lower discount-rate risk. B&#x27;s risk is idiosyncratic and largely diversifiable at the shareholder level.
+
+A&#x27;s currency and country risk is systematic and harder to hedge over a long horizon.
+
+5.2 Qualitative arguments
+
+1 Strategic alignment. B protects market leadership in our core market. A disruptive technology that
+a competitor brings to market first would damage our existing franchise, so declining B has a
+hidden cost.
+
+1 Capability fit. B draws on a strong internal R&amp;D team, existing customers and distribution. A
+
+requires new infrastructure, local partnerships and market knowledge we do not have.
+
+1 Control. R&amp;D risk can be managed through milestones, talent and IP strategy. Geopolitical,
+
+regulatory and currency risk in A cannot be controlled, only partly hedged.
+
+1 Optionality. Technology success could later fund and support international expansion, including a
+
+better-prepared Project A. The reverse is less true.
+
+1 Reputation and talent. Leading a disruptive innovation strengthens recruitment, partnerships and
+
+investor perception of the firm as a technology leader.
+
+5.3 Why not Project A?
+
+A is a sound, strategically coherent project and not a rejection on merit. The concerns are execution
+risk from limited experience, thin margin for error, back-loaded value, and exposure to events outside
+our control. These concerns can be addressed by a phased, partner-led entry, which I recommend
+revisiting (Section 7) once B&#x27;s first milestone is cleared.
+
+5.4 Honest limitations
+
+B&#x27;s 30% failure probability is management&#x27;s estimate. An independent technical review should
+validate it before the second tranche.
+
+Revenue, margin and timing assumptions are mine and must be replaced with business-case data.
+
+B&#x27;s value rests on sustained competitive advantage. A fast-follower response would erode the
+terminal value.
+
+(cid:127)
+(cid:127)
+(cid:127)
+---
+
+6. Top Three Risks for Project B and Mitigation
+
+Risk 1: Technical / R&amp;D failure or cost overrun (financial and operational)
+
+*The 30% failure probability is the largest single value driver. Cost overruns and delays reduce NPV
+even if the technology works.*
+
+(cid:127) Stage-gate funding: for example $15M for proof
+of concept (about 9–12 months), $15M for
+prototype and pilot, $10M for scale-up and
+launch. Each gate needs defined technical and
+commercial criteria. &lt;br&gt;(cid:127) Independent technical
+review before each release. &lt;br&gt;(cid:127) Parallel
+technical pathways for the highest-risk
+components. &lt;br&gt;(cid:127) Fixed budget with
+contingency (10–15%) and monthly burn and
+milestone reporting to a steering committee.
+&lt;br&gt;(cid:127) Early customer co-development to validate
+demand.
+
+Missing a milestone by more than 3 months;
+cost-to-complete more than 15% above plan;
+test results below threshold in two consecutive
+cycles.
+
+(cid:127) Pivot to a narrower product or an adjacent
+application of the technology. &lt;br&gt;(cid:127) Pause the
+project and cap the sunk cost at the tranche
+already spent (maximum loss about $15M if
+stopped at Gate 1). &lt;br&gt;(cid:127) License or sell the
+partial IP, or seek a co-development partner to
+share the remaining cost. &lt;br&gt;(cid:127) Redeploy the
+team to other core R&amp;D.
+
+Mitigation
+
+Early-warning triggers
+
+Contingency
+
+Risk 2: Competitive response and technological obsolescence / time to market
+(strategic and financial)
+
+*Incumbents may react, accelerate their own products or undercut pricing. Delay shortens the window
+of advantage and shrinks the terminal value, which carries about half of B&#x27;s value.*
+
+(cid:127) Time-to-market discipline: a launch plan with a
+&quot;minimum viable product&quot; approach and early
+adopters in the existing customer base. &lt;br&gt;(cid:127)
+Technology and competitor scanning (patent
+landscape, hiring and funding signals) reviewed
+quarterly. &lt;br&gt;(cid:127) Lock in anchor customers
+through multi-year agreements and pilot
+programs. &lt;br&gt;(cid:127) Modular architecture so the
+product can be updated as the technology
+moves.
+
+Competitor announcements or patent filings in
+the same space; loss of two or more pilot
+customers; target-price erosion above 15%.
+
+(cid:127) Accelerate launch with a reduced feature set.
+&lt;br&gt;(cid:127) Shift to defensive pricing and bundling with
+existing products, using our scale and customer
+relationships. &lt;br&gt;(cid:127) Consider acquiring or
+partnering with a smaller innovator. &lt;br&gt;(cid:127)
+Re-base the business case and, if value falls
+below break-even (success probability or
+margins), halt at the next gate.
+
+Mitigation
+
+Early-warning triggers
+
+Contingency
+
+Risk 3: Intellectual-property protection and talent retention (operational and
+legal)
+
+*The value of the project is the knowledge created. Leakage through staff departures, weak patents or
+infringement claims could eliminate the advantage.*
+
+(cid:127) An early patent strategy (filings in key
+jurisdictions) and freedom-to-operate analysis
+before scale-up. &lt;br&gt;(cid:127) Compartmentalized
+access to critical know-how and strong
+confidentiality / non-compete provisions where
+lawful. &lt;br&gt;(cid:127) Retention incentives for the core
+R&amp;D team tied to milestones (for example
+deferred bonuses or equity-linked awards). &lt;br&gt;(cid:127)
+IP insurance where available, plus a defined
+enforcement budget.
+
+Key-person resignations; third-party infringement
+claims; patent office objections; unusual
+data-access patterns.
+
+(cid:127) Legal action or settlement and cross-licensing
+as needed. &lt;br&gt;(cid:127) Succession and
+knowledge-transfer plans for each critical role.
+&lt;br&gt;(cid:127) Protect through trade-secret treatment
+where patents are weak. &lt;br&gt;(cid:127) Redesign around
+contested claims.
+
+Mitigation
+
+Early-warning triggers
+
+Contingency
+
+Governance. I propose a project steering committee (CFO, CTO, a Board-designated director), a
+quarterly risk dashboard to the Board, and pre-agreed &quot;stop / pivot / proceed&quot; criteria at each gate to
+avoid escalation of commitment.
+
+---
+
+7. If Both Projects Proceed: Allocation of the $100M
+
+Principles. (1) Retain liquidity: a technology firm should not commit 100% of cash to two long-dated,
+high-risk projects. (2) Fund B first and in full, because it is the better risk-adjusted project and has a
+time-sensitive competitive window. (3) Enter A in phases to learn before scaling and to limit currency
+and country exposure. (4) Use operating cash flow and our healthy debt capacity as secondary funding,
+not the sole source for contingencies.
+
+7.1 Proposed allocation
+
+Bucket
+
+Amount
+
+% of $100M
+
+Timing and conditions
+
+Project B: Tranche 1
+(proof of concept)
+
+Project B: Tranche 2
+(prototype / pilot)
+
+$15M
+
+$15M
+
+Project B: Tranche 3
+(scale-up / launch)
+
+$10M
+
+Project A: Phase 1
+(pilot in 1–2 priority
+markets, partner-led,
+asset-light)
+
+Project A: Phase 2
+(infrastructure
+scale-up)
+
+Liquidity and
+contingency reserve
+
+Total
+
+$25M
+
+$25M
+
+$10M
+
+$100M
+
+15%
+
+15%
+
+10%
+
+25%
+
+25%
+
+10%
+
+100%
+
+At approval
+
+On Gate 1 (technical
+proof)
+
+On Gate 2 (pilot
+results and customer
+commitments)
+
+At approval, with
+currency hedging and
+partner agreements
+
+Conditional on Phase
+1 milestones (see
+below); may be partly
+funded from operating
+cash flow or debt
+
+Held unallocated, in
+addition to operating
+cash flow
+
+Committed at approval: $40M (B-T1 $15M + A-P1 $25M) = 40%. Maximum commitments over
+18–24 months before the reserve: $90M.
+
+Overall split by project: B 40%, A 50%, reserve 10%, with A&#x27;s second half contingent.
+
+7.2 Gating criteria for Project A Phase 2 (illustrative)
+
+(cid:127)
+(cid:127)
+Revenue run-rate at or above 80% of the pilot plan after 12 months.
+
+Contribution margin at or above 20% after FX effects.
+
+Local partner performance and regulatory approvals secured.
+
+Political-risk and currency indicators within tolerance.
+
+Board confirmation that B&#x27;s Gate 1 has been passed and that liquidity (cash plus committed credit)
+exceeds a minimum, for example $40M.
+
+If the gates are not met, Phase 2 funds stay in the company, available for B overruns, buybacks, M&amp;A
+or dividends.
+
+7.3 Why this allocation
+
+Long-term value creation. B offers the higher expected return per dollar and a core-market moat.
+A adds a longer-dated growth platform (20% growth for five years in new segments). Combined
+expected NPV is about $65M, subject to the assumptions above.
+
+Diversification. The two projects have largely independent risk drivers: B&#x27;s outcome depends on
+technical success, while A&#x27;s depends on macro, FX, regulation and partner execution. Combined,
+the downside is not additive: B failing does not make A less likely to succeed. The portfolio mixes a
+core-market bet with a geographic diversification bet.
+
+Strategic alignment. B supports leadership and A supports diversification and customer-segment
+growth. Sequencing lets B&#x27;s success (or its learnings) strengthen A&#x27;s later phases, for example
+through new products for the emerging markets.
+
+Resilience. Worst case: B fails after full funding (-$40M) while A&#x27;s pilot underperforms (up to
+-$25M); the loss is still below the $100M cash balance, and the reserve, operating cash flow and
+debt capacity preserve flexibility. Because A&#x27;s Phase 2 is withheld in that scenario, the loss is not
+compounded.
+
+Execution capacity. Staggering avoids overstretching management, who would otherwise run an
+R&amp;D program, a new-market build-out and local partnerships at the same time.
+
+7.4 Alternatives considered
+
+Option
+
+Verdict
+
+B only ($40M), keep $60M
+
+B in full plus A staged (above)
+
+A and B both in full on day one ($90M)
+
+Primary recommendation: strong risk-adjusted
+return, preserves strategic and financial
+flexibility.
+
+Acceptable if the Board wants both; staged
+and gated.
+
+Not recommended: leaves 10% buffer, removes
+learning options, concentrates risk.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+Option
+
+A only
+
+---
+
+Verdict
+
+Not recommended: lower expected value per
+dollar and the weakest capability fit.
+
+8. Factors Beyond Project Returns
+
+1 Long-term value creation. NPV excludes real-option value. B&#x27;s stage-gating (abandon or expand)
+and A&#x27;s phased entry both carry option value that would raise the true value of each above the
+static numbers. Both projects derive roughly half their value from beyond Year 10, so competitive
+durability matters more than near-term earnings.
+
+1 Diversification. A reduces dependence on current markets and customers. B concentrates on the
+existing market, which strengthens the core but does not diversify it. Combining both addresses
+concentration in both senses.
+
+1 Strategic alignment. B is consistent with defending leadership. A is consistent with long-term
+
+growth but demands capabilities the firm must build.
+
+1 Financial profile. Spending is affordable, but large write-offs could pressure earnings and the
+
+share price in the near term. The Board should be prepared for a binary announcement risk on B
+and communicate the stage-gated approach to investors in advance.
+
+1 ESG, regulatory and reputational factors. Emerging-market entry raises anti-corruption,
+
+data-protection and labor-standard obligations that need compliance resources and partner due
+diligence.
+
+1 Capital structure. With a healthy debt-to-equity ratio, moderate leverage could fund A&#x27;s Phase 2
+without depleting liquidity, but borrowing in local versus hard currency should be matched to the
+revenue currency.
+
+---
+
+9. Decision Requested and Next Steps
+
+Decisions requested from the Board
+
+1 Approve Project B at $40M, with tranche-based release as set out in Section 7 and the
+
+stop/pivot/proceed criteria in Section 6.
+
+1 Decide whether to authorize the Project A Phase 1 pilot ($25M). If not, defer A for reassessment in
+
+12 months, after B&#x27;s Gate 1.
+
+1 Confirm a minimum liquidity floor (suggested $40M of cash plus committed credit).
+
+Next steps (first 90 days)
+
+Replace placeholder assumptions with business-unit forecasts; build a full model with Monte Carlo
+analysis and scenario weights.
+
+Commission an independent technical review of B&#x27;s 70% success estimate.
+
+Prepare IP strategy and key-staff retention plans.
+
+For A, conduct market, regulatory and partner due diligence and design a hedging policy.
+
+Set up the steering committee and Board dashboard.
+
+---
+
+Appendix: Method Notes
+
+Discounting is annual, end of year. NPV = S FCF_t / (1+r)^t + TV / (1+r)^10 - Investment. IRR is
+the rate at which NPV = 0.
+
+A terminal value uses the Gordon growth formula, TV = FCFnn × (1+g) / (r - g), with g = 3% for A
+and 0% for B.
+
+B&#x27;s expected NPV is 70% × (PV of success cash flows) - Investment; failure returns no cash flows.
+
+IRR results are rounded and indicative: A about 16–17% (NPV +$3.6M at 16%, negative at 18%); B
+success case about 21%; B probability-weighted about 16%.
+
+All figures are directional and in US dollars. They depend on the assumptions in Section 2 and are
+not forecasts or guarantees.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Board_Report_Project_A_vs_Project_B.pdf&quot; type=&quot;pdf&quot;&gt;
+
+# BOARD OF DIRECTORS: CAPITAL ALLOCATION REPORT
+
+**To:** Board of Directors, Tiny-Rod Hit Inc.
+**From:** Senior Finance Manager
+**Date:** January 2025
+**Subject:** Evaluation of Project A (Emerging-Market Expansion) and Project B (Disruptive-Technology R&amp;D)
+**Classification:** Board confidential. Directional analysis, not a final investment appraisal.
+
+---
+
+## 1. Executive Summary
+
+**Recommendation: approve Project B (disruptive-technology R&amp;D, $40M), funded in stage-gated tranches. Do not approve Project A in full at this time.**
+
+| | Project A: Emerging Markets | Project B: Disruptive R&amp;D |
+|---|---|---|
+| Upfront investment | $50M | $40M |
+| Discount rate used | 12% (WACC 9% + 3% country/FX premium) | 10% (WACC 9% + 1% technology premium) |
+| Directional NPV | about **+$30M** (range about -$1M to +$48M) | **Expected about +$35M**; +$67M if successful, -$40M if it fails |
+| Directional IRR | about **16–17%** | about **21%** if successful; about **16%** probability-weighted |
+| Nature of risk | Gradual, many moderate risks (FX, geopolitics, execution) | Binary (30% chance of failure), but within our core competence |
+| NPV per $ invested | about 0.6x | about 0.9x |
+| Strategic fit | Diversification; limited experience | Defends and extends market leadership; strong internal R&amp;D team |
+
+**Why B.**
+1. Directional expected value is equal to or better than A on 20% less capital.
+2. B&#x27;s risk sits in areas where we have a proven edge (R&amp;D, existing customers, existing channels). A&#x27;s risk sits in areas where we are inexperienced (new geographies, regulation, local partners, currency).
+3. B&#x27;s largest loss ($40M) is affordable against $100M of cash and can be cut by stage-gating. B&#x27;s break-even success probability is only about 37%, against our 70% estimate.
+4. Not investing in a disruptive technology in our own market is itself a risk. If a competitor commercializes it first, we face lost share, not only a missed upside.
+
+**If the Board wishes to pursue both**, I recommend a staged commitment, not a split of cash on day one (Section 7):
+
+- Project B: $40M, released in three gated tranches.
+- Project A: $25M for a Phase 1 pilot, with a further $25M conditional on milestones.
+- A liquidity reserve of about $10M, supported by operating cash flow and debt capacity.
+
+Only about 65% of the $100M is committed on day one.
+
+**Key caveat.** The reference materials give no revenue base, margins, tax or timing. All figures below rest on stated assumptions (Section 2) and should be read as order-of-magnitude indications. The ranking could change under different assumptions, so Section 4 stress-tests them.
+
+---
+
+## 2. Approach and Key Assumptions
+
+The Board asked for directional estimates, so I built simple 10-year free-cash-flow profiles. A refined model would follow Board approval.
+
+**Common assumptions**
+- WACC is 9%, as given. Project-specific rates add a premium for risk not diversified away: +3% for A (country, regulatory and currency exposure, no local track record) and +1% for B (technology risk only, since failure risk is handled explicitly through probabilities).
+- The cash flows are after-tax free cash flows. The explicit forecast covers 10 years, followed by a terminal value.
+- The initial outlay is treated as occurring at t=0 (the &quot;front-loaded&quot; investment). Staging, discussed later, would improve both projects&#x27; economics.
+- The $100M balance is assumed available when needed. The brief cites May 2025 availability while we are in January 2025, so the Board should confirm timing.
+
+**Project A (given and assumed)**
+
+| Item | Assumption | Source |
+|---|---|---|
+| Investment | $50M at t=0 | Given |
+| Growth | 20% p.a. for first five growth years, then 5% | Given |
+| Year-1 revenue | $15M | Assumed |
+| Revenue path ($M, Y1–Y10) | 15, 18, 21.6, 25.9, 31.1, 37.3, 39.2, 41.1, 43.2, 45.4 | Derived |
+| After-tax FCF margin | 25% (infrastructure and partner costs depress early margins) | Assumed |
+| FCF Y1 → Y10 | $3.8M → $11.3M (cumulative about $79M) | Derived |
+| Terminal growth | 3% | Assumed |
+
+**Project B (given and assumed)**
+
+| Item | Assumption | Source |
+|---|---|---|
+| Investment | $40M at t=0 | Given |
+| Probability of success / failure | 70% / 30% | Given |
+| Failure outcome | No significant revenue; zero salvage value | Given and assumed |
+| Growth if successful | 50%+ p.a. for three years, then rapid penetration | Given |
+| Revenue path (Y1–Y10, $M) | 0 (R&amp;D), 12, 18, 27, 35, 40, 42, 45, 47, 49 | Assumed |
+| After-tax FCF margin | 30% (existing channels and customers, but IP and launch costs) | Assumed |
+| FCF in success case | $3.6M (Y2) → $14.7M (Y10) | Derived |
+| Terminal growth | 0% (conservative, given the obsolescence risk of technology products) | Assumed |
+
+---
+
+## 3. Directional NPV and IRR Results
+
+### 3.1 Project A
+
+| Metric | Result |
+|---|---|
+| PV of Y1–Y10 free cash flows at 12% | about $40M |
+| PV of terminal value at 12% (g = 3%) | about $42M |
+| **NPV at 12%** | **about +$32M** |
+| NPV at 9% (unadjusted WACC) | about +$79M |
+| **IRR** | **about 16–17%** (about 4–5 points above the risk-adjusted hurdle) |
+| Payback (undiscounted) | about Year 8–9 |
+| Share of value from terminal value | about 50% |
+
+**Implications.** A creates value but is back-loaded. It does not recover the $50M until the end of the forecast. If cash flows stopped after Year 10 (no terminal value), NPV would be about -$10M at 12%, and the IRR on the 10-year flows alone would be only about 8%. Value therefore depends on the business surviving and compounding in markets where we have no track record. IRR is above the hurdle, but the margin of safety is modest. The project is also sensitive to the rate: each +1% in discount rate removes roughly $8–10M of NPV.
+
+### 3.2 Project B
+
+| Metric | Success case (70%) | Failure case (30%) | Probability-weighted |
+|---|---|---|---|
+| PV of Y2–Y10 FCF at 10% | about $50M | 0 | about $35M |
+| PV of terminal value (g = 0%) | about $57M | 0 | about $40M |
+| PV of inflows | about $107M | 0 | about $75M |
+| **NPV (less $40M)** | **about +$67M** | **-$40M** | **about +$35M** |
+| **IRR** | **about 21%** | n/a (total loss) | **about 16%** |
+
+- The standard deviation of NPV is about $49M, versus about $15–20M for A on our scenario range.
+- **Break-even success probability** at 10% is about 37%, so there is substantial cushion against the 70% estimate.
+- At a 12% discount rate, expected NPV falls to about +$19M. B remains positive, but its lead over A narrows.
+
+**Implications.** B&#x27;s expected value is comparable to or better than A&#x27;s on less capital, and its success-case returns are high. The distribution is bimodal, so the *expected* NPV will never be the realized outcome. We will either earn about $67M or lose $40M. The Board should judge B by its portfolio contribution and the affordability of the downside, not by the average alone. Because the investment can be released in stages, an early failure signal could limit the loss to well under $40M.
+
+### 3.3 Side-by-Side Interpretation
+
+| Dimension | A | B |
+|---|---|---|
+| Expected NPV | about +$32M | about +$35M |
+| NPV / $ invested | about 0.6x | about 0.9x |
+| IRR vs hurdle | about 16.5% vs 12% | about 16% (expected) vs 10%; about 21% if successful |
+| Worst plausible outcome | about -$10M to -$25M (partial write-down of a $50M asset base) | -$40M (a pure loss, but capped and stageable) |
+| Probability of loss | Low–moderate, driven by macro and FX | 30% |
+| Time to first cash flow | Year 1, but slow ramp | Year 2, after R&amp;D proves out |
+| Predictability | Moderate | Low |
+
+---
+
+## 4. Sensitivity and Stress Tests
+
+**Project A**
+
+| Scenario | Assumption change | NPV at 12% (approx.) |
+|---|---|---|
+| Base | 25% FCF margin | +$32M |
+| Margin compression | 15% FCF margin (FX, local competition) | about -$1M |
+| Margin upside | 30% FCF margin | about +$48M |
+| No terminal value | Cash flows stop after Y10 | about -$10M |
+| Lower discount rate | 9% (no country premium) | about +$79M |
+
+*Reading:* a 10-point shortfall in margin alone eliminates A&#x27;s value. This is plausible in markets with currency swings and strong local competitors.
+
+**Project B**
+
+| Scenario | NPV (approx.) |
+|---|---|
+| Success, base | +$67M |
+| Failure (30%) | -$40M |
+| Expected (70/30) | +$35M |
+| Expected at 12% discount rate | +$19M |
+| Expected if success probability is 50% | about +$13M |
+| Break-even success probability | about 37% |
+| Expected, no terminal value | about -$5M (value rests on a sustained market position) |
+
+*Reading:* B is most sensitive to the success probability and to competitor response, which erodes terminal value. Both projects depend on long-term value, so both need milestone discipline.
+
+---
+
+## 5. Recommendation: Project B, Stage-Gated
+
+### 5.1 Quantitative arguments
+1. **Comparable or better expected value on less capital.** Expected NPV of about $35M on $40M, versus about $32M on $50M (0.9x vs 0.6x).
+2. **Wide margin for error.** B needs only about a 37% success probability to break even, against our 70% estimate. A&#x27;s value disappears with a 10-point margin shortfall.
+3. **High success-case return.** An IRR of about 21% and an NPV of about $67M give meaningful upside.
+4. **Affordable downside.** A $40M worst case equals 40% of cash on hand, but it is non-recurring, we are consistently profitable, and the stage gates can limit actual exposure.
+5. **Lower discount-rate risk.** B&#x27;s risk is idiosyncratic and largely diversifiable at the shareholder level. A&#x27;s currency and country risk is systematic and harder to hedge over a long horizon.
+
+### 5.2 Qualitative arguments
+1. **Strategic alignment.** B protects market leadership in our core market. A disruptive technology that a competitor brings to market first would damage our existing franchise, so declining B has a hidden cost.
+2. **Capability fit.** B draws on a strong internal R&amp;D team, existing customers and distribution. A requires new infrastructure, local partnerships and market knowledge we do not have.
+3. **Control.** R&amp;D risk can be managed through milestones, talent and IP strategy. Geopolitical, regulatory and currency risk in A cannot be controlled, only partly hedged.
+4. **Optionality.** Technology success could later fund and support international expansion, including a better-prepared Project A. The reverse is less true.
+5. **Reputation and talent.** Leading a disruptive innovation strengthens recruitment, partnerships and investor perception of the firm as a technology leader.
+
+### 5.3 Why not Project A?
+A is a sound, strategically coherent project and not a rejection on merit. The concerns are execution risk from limited experience, thin margin for error, back-loaded value, and exposure to events outside our control. These concerns can be addressed by a phased, partner-led entry, which I recommend revisiting (Section 7) once B&#x27;s first milestone is cleared.
+
+### 5.4 Honest limitations
+- B&#x27;s 30% failure probability is management&#x27;s estimate. An independent technical review should validate it before the second tranche.
+- Revenue, margin and timing assumptions are mine and must be replaced with business-case data.
+- B&#x27;s value rests on sustained competitive advantage. A fast-follower response would erode the terminal value.
+
+---
+
+## 6. Top Three Risks for Project B and Mitigation
+
+### Risk 1: Technical / R&amp;D failure or cost overrun (financial and operational)
+*The 30% failure probability is the largest single value driver. Cost overruns and delays reduce NPV even if the technology works.*
+
+| | |
+|---|---|
+| **Mitigation** | • Stage-gate funding: for example $15M for proof of concept (about 9–12 months), $15M for prototype and pilot, $10M for scale-up and launch. Each gate needs defined technical and commercial criteria. &lt;br&gt;• Independent technical review before each release. &lt;br&gt;• Parallel technical pathways for the highest-risk components. &lt;br&gt;• Fixed budget with contingency (10–15%) and monthly burn and milestone reporting to a steering committee. &lt;br&gt;• Early customer co-development to validate demand. |
+| **Early-warning triggers** | Missing a milestone by more than 3 months; cost-to-complete more than 15% above plan; test results below threshold in two consecutive cycles. |
+| **Contingency** | • Pivot to a narrower product or an adjacent application of the technology. &lt;br&gt;• Pause the project and cap the sunk cost at the tranche already spent (maximum loss about $15M if stopped at Gate 1). &lt;br&gt;• License or sell the partial IP, or seek a co-development partner to share the remaining cost. &lt;br&gt;• Redeploy the team to other core R&amp;D. |
+
+### Risk 2: Competitive response and technological obsolescence / time to market (strategic and financial)
+*Incumbents may react, accelerate their own products or undercut pricing. Delay shortens the window of advantage and shrinks the terminal value, which carries about half of B&#x27;s value.*
+
+| | |
+|---|---|
+| **Mitigation** | • Time-to-market discipline: a launch plan with a &quot;minimum viable product&quot; approach and early adopters in the existing customer base. &lt;br&gt;• Technology and competitor scanning (patent landscape, hiring and funding signals) reviewed quarterly. &lt;br&gt;• Lock in anchor customers through multi-year agreements and pilot programs. &lt;br&gt;• Modular architecture so the product can be updated as the technology moves. |
+| **Early-warning triggers** | Competitor announcements or patent filings in the same space; loss of two or more pilot customers; target-price erosion above 15%. |
+| **Contingency** | • Accelerate launch with a reduced feature set. &lt;br&gt;• Shift to defensive pricing and bundling with existing products, using our scale and customer relationships. &lt;br&gt;• Consider acquiring or partnering with a smaller innovator. &lt;br&gt;• Re-base the business case and, if value falls below break-even (success probability or margins), halt at the next gate. |
+
+### Risk 3: Intellectual-property protection and talent retention (operational and legal)
+*The value of the project is the knowledge created. Leakage through staff departures, weak patents or infringement claims could eliminate the advantage.*
+
+| | |
+|---|---|
+| **Mitigation** | • An early patent strategy (filings in key jurisdictions) and freedom-to-operate analysis before scale-up. &lt;br&gt;• Compartmentalized access to critical know-how and strong confidentiality / non-compete provisions where lawful. &lt;br&gt;• Retention incentives for the core R&amp;D team tied to milestones (for example deferred bonuses or equity-linked awards). &lt;br&gt;• IP insurance where available, plus a defined enforcement budget. |
+| **Early-warning triggers** | Key-person resignations; third-party infringement claims; patent office objections; unusual data-access patterns. |
+| **Contingency** | • Legal action or settlement and cross-licensing as needed. &lt;br&gt;• Succession and knowledge-transfer plans for each critical role. &lt;br&gt;• Protect through trade-secret treatment where patents are weak. &lt;br&gt;• Redesign around contested claims. |
+
+**Governance.** I propose a project steering committee (CFO, CTO, a Board-designated director), a quarterly risk dashboard to the Board, and pre-agreed &quot;stop / pivot / proceed&quot; criteria at each gate to avoid escalation of commitment.
+
+---
+
+## 7. If Both Projects Proceed: Allocation of the $100M
+
+**Principles.** (1) Retain liquidity: a technology firm should not commit 100% of cash to two long-dated, high-risk projects. (2) Fund B first and in full, because it is the better risk-adjusted project and has a time-sensitive competitive window. (3) Enter A in phases to learn before scaling and to limit currency and country exposure. (4) Use operating cash flow and our healthy debt capacity as secondary funding, not the sole source for contingencies.
+
+### 7.1 Proposed allocation
+
+| Bucket | Amount | % of $100M | Timing and conditions |
+|---|---|---|---|
+| **Project B: Tranche 1** (proof of concept) | $15M | 15% | At approval |
+| **Project B: Tranche 2** (prototype / pilot) | $15M | 15% | On Gate 1 (technical proof) |
+| **Project B: Tranche 3** (scale-up / launch) | $10M | 10% | On Gate 2 (pilot results and customer commitments) |
+| **Project A: Phase 1** (pilot in 1–2 priority markets, partner-led, asset-light) | $25M | 25% | At approval, with currency hedging and partner agreements |
+| **Project A: Phase 2** (infrastructure scale-up) | $25M | 25% | Conditional on Phase 1 milestones (see below); may be partly funded from operating cash flow or debt |
+| **Liquidity and contingency reserve** | $10M | 10% | Held unallocated, in addition to operating cash flow |
+| **Total** | **$100M** | **100%** | |
+
+- **Committed at approval:** $40M (B-T1 $15M + A-P1 $25M) = 40%. Maximum commitments over 18–24 months before the reserve: $90M.
+- **Overall split by project:** B 40%, A 50%, reserve 10%, with A&#x27;s second half contingent.
+
+### 7.2 Gating criteria for Project A Phase 2 (illustrative)
+- Revenue run-rate at or above 80% of the pilot plan after 12 months.
+- Contribution margin at or above 20% after FX effects.
+- Local partner performance and regulatory approvals secured.
+- Political-risk and currency indicators within tolerance.
+- Board confirmation that B&#x27;s Gate 1 has been passed and that liquidity (cash plus committed credit) exceeds a minimum, for example $40M.
+
+If the gates are not met, Phase 2 funds stay in the company, available for B overruns, buybacks, M&amp;A or dividends.
+
+### 7.3 Why this allocation
+- **Long-term value creation.** B offers the higher expected return per dollar and a core-market moat. A adds a longer-dated growth platform (20% growth for five years in new segments). Combined expected NPV is about $65M, subject to the assumptions above.
+- **Diversification.** The two projects have largely independent risk drivers: B&#x27;s outcome depends on technical success, while A&#x27;s depends on macro, FX, regulation and partner execution. Combined, the downside is not additive: B failing does not make A less likely to succeed. The portfolio mixes a core-market bet with a geographic diversification bet.
+- **Strategic alignment.** B supports leadership and A supports diversification and customer-segment growth. Sequencing lets B&#x27;s success (or its learnings) strengthen A&#x27;s later phases, for example through new products for the emerging markets.
+- **Resilience.** Worst case: B fails after full funding (-$40M) while A&#x27;s pilot underperforms (up to -$25M); the loss is still below the $100M cash balance, and the reserve, operating cash flow and debt capacity preserve flexibility. Because A&#x27;s Phase 2 is withheld in that scenario, the loss is not compounded.
+- **Execution capacity.** Staggering avoids overstretching management, who would otherwise run an R&amp;D program, a new-market build-out and local partnerships at the same time.
+
+### 7.4 Alternatives considered
+
+| Option | Verdict |
+|---|---|
+| B only ($40M), keep $60M | **Primary recommendation**: strong risk-adjusted return, preserves strategic and financial flexibility. |
+| B in full plus A staged (above) | **Acceptable if the Board wants both**; staged and gated. |
+| A and B both in full on day one ($90M) | Not recommended: leaves 10% buffer, removes learning options, concentrates risk. |
+| A only | Not recommended: lower expected value per dollar and the weakest capability fit. |
+
+---
+
+## 8. Factors Beyond Project Returns
+
+1. **Long-term value creation.** NPV excludes real-option value. B&#x27;s stage-gating (abandon or expand) and A&#x27;s phased entry both carry option value that would raise the true value of each above the static numbers. Both projects derive roughly half their value from beyond Year 10, so competitive durability matters more than near-term earnings.
+2. **Diversification.** A reduces dependence on current markets and customers. B concentrates on the existing market, which strengthens the core but does not diversify it. Combining both addresses concentration in both senses.
+3. **Strategic alignment.** B is consistent with defending leadership. A is consistent with long-term growth but demands capabilities the firm must build.
+4. **Financial profile.** Spending is affordable, but large write-offs could pressure earnings and the share price in the near term. The Board should be prepared for a binary announcement risk on B and communicate the stage-gated approach to investors in advance.
+5. **ESG, regulatory and reputational factors.** Emerging-market entry raises anti-corruption, data-protection and labor-standard obligations that need compliance resources and partner due diligence.
+6. **Capital structure.** With a healthy debt-to-equity ratio, moderate leverage could fund A&#x27;s Phase 2 without depleting liquidity, but borrowing in local versus hard currency should be matched to the revenue currency.
+
+---
+
+## 9. Decision Requested and Next Steps
+
+**Decisions requested from the Board**
+1. Approve Project B at $40M, with tranche-based release as set out in Section 7 and the stop/pivot/proceed criteria in Section 6.
+2. Decide whether to authorize the Project A Phase 1 pilot ($25M). If not, defer A for reassessment in 12 months, after B&#x27;s Gate 1.
+3. Confirm a minimum liquidity floor (suggested $40M of cash plus committed credit).
+
+**Next steps (first 90 days)**
+- Replace placeholder assumptions with business-unit forecasts; build a full model with Monte Carlo analysis and scenario weights.
+- Commission an independent technical review of B&#x27;s 70% success estimate.
+- Prepare IP strategy and key-staff retention plans.
+- For A, conduct market, regulatory and partner due diligence and design a hedging policy.
+- Set up the steering committee and Board dashboard.
+
+---
+
+## Appendix: Method Notes
+
+- Discounting is annual, end of year. NPV = Σ FCF_t / (1+r)^t + TV / (1+r)^10 − Investment. IRR is the rate at which NPV = 0.
+- A terminal value uses the Gordon growth formula, TV = FCF₁₀ × (1+g) / (r − g), with g = 3% for A and 0% for B.
+- B&#x27;s expected NPV is 70% × (PV of success cash flows) − Investment; failure returns no cash flows.
+- IRR results are rounded and indicative: A about 16–17% (NPV +$3.6M at 16%, negative at 18%); B success case about 21%; B probability-weighted about 16%.
+- All figures are directional and in US dollars. They depend on the assumptions in Section 2 and are not forecasts or guarantees.
+
+&lt;/deliverable&gt;
+
+&lt;notes&gt;The reference file gives no revenue base, margins or timing, so I assumed them and stated them in Section 2. All NPV and IRR figures are directional. The report is Markdown for conversion to Word and then PDF, and should fit within the 15-page limit.&lt;/notes&gt;</pre></body></html>

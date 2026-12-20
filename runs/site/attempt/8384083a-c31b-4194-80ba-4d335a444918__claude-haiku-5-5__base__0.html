@@ -1,0 +1,535 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacists attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Pharmacists · claude-haiku-5-5 · attempt 0</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.008 · in 845 + cached 0 · out 16788 · 72s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.75 · penalties hit: 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>The deliverable is a single PDF file</td><td class=ok>pass</td><td class=mut>ext .pdf, single file</td></tr>
+<tr><td class=num>+2</td><td>The deliverable is 1 - 2 pages.</td><td class=bad>fail</td><td class=mut>pages: 4</td></tr>
+<tr><td class=num>+2</td><td>The guide includes a row for Ozempic</td><td class=ok>pass</td><td class=mut>Ozempic 0.25 or 0.5 mg pen (2 mg/3 mL)</td></tr>
+<tr><td class=num>+2</td><td>The guide includes a row for Mounjaro</td><td class=ok>pass</td><td class=mut>Mounjaro 2.5 to 15 mg single-dose pens</td></tr>
+<tr><td class=num>+2</td><td>The guide includes a row for Wegovy</td><td class=ok>pass</td><td class=mut>Wegovy 0.25 mg single-dose pen</td></tr>
+<tr><td class=num>+2</td><td>The guide includes a row for Zepbound</td><td class=ok>pass</td><td class=mut>Zepbound 2.5 to 15 mg single-dose pens</td></tr>
+<tr><td class=num>+2</td><td>The guide includes a row for Saxenda</td><td class=ok>pass</td><td class=mut>Saxenda 18 mg/3 mL pen (6 mg/mL)</td></tr>
+<tr><td class=num>+2</td><td>The guide includes a row for Victoza</td><td class=ok>pass</td><td class=mut>Victoza 18 mg/3 mL pen (6 mg/mL)</td></tr>
+<tr><td class=num>+2</td><td>The guide includes a row for Miebo</td><td class=ok>pass</td><td class=mut>Miebo 1% ophthalmic solution 10 mL bottle</td></tr>
+<tr><td class=num>+1</td><td>Ozempic entry lists at least one NDC in a valid NDC format (10- or 11‑digit with standard hyphenation or 11-digit without hyphens).</td><td class=ok>pass</td><td class=mut>0169-4132-12 (verify)</td></tr>
+<tr><td class=num>+1</td><td>Mounjaro entry lists at least one NDC in a valid NDC format (10- or 11‑digit with standard hyphenation or 11-digit without hyphens).</td><td class=ok>pass</td><td class=mut>0002-1506-80 for 2.5 mg (verify other strengths)</td></tr>
+<tr><td class=num>+1</td><td>Wegovy entry lists at least one NDC in a valid NDC format (10- or 11‑digit with standard hyphenation or 11-digit without hyphens).</td><td class=ok>pass</td><td class=mut>0169-4501-14 (verify)</td></tr>
+<tr><td class=num>+1</td><td>Zepbound entry lists at least one NDC in a valid NDC format (10- or 11‑digit with standard hyphenation or 11-digit without hyphens).</td><td class=ok>pass</td><td class=mut>0002-2506-80 for 2.5 mg (verify)</td></tr>
+<tr><td class=num>+1</td><td>Saxenda entry lists at least one NDC in a valid NDC format (10- or 11‑digit with standard hyphenation or 11-digit without hyphens).</td><td class=ok>pass</td><td class=mut>0169-4161-13 (verify)</td></tr>
+<tr><td class=num>+1</td><td>Victoza entry lists at least one NDC in a valid NDC format (10- or 11‑digit with standard hyphenation or 11-digit without hyphens).</td><td class=ok>pass</td><td class=mut>0169-4060-13 for 3-pak (verify)</td></tr>
+<tr><td class=num>+1</td><td>Miebo entry lists at least one NDC in a valid NDC format (10- or 11‑digit with standard hyphenation or 11-digit without hyphens).</td><td class=bad>fail</td><td class=mut>Verify (not confirmed)</td></tr>
+<tr><td class=num>+1</td><td>Ozempic entry states strength with numeric units</td><td class=ok>pass</td><td class=mut>0.25 or 0.5 mg pen (2 mg/3 mL)</td></tr>
+<tr><td class=num>+1</td><td>Mounjaro entry states strength with numeric units</td><td class=ok>pass</td><td class=mut>2.5 to 15 mg single-dose pens</td></tr>
+<tr><td class=num>+1</td><td>Wegovy entry states strength with numeric units</td><td class=ok>pass</td><td class=mut>0.25 mg single-dose pen</td></tr>
+<tr><td class=num>+1</td><td>Zepbound entry states strength with numeric units</td><td class=ok>pass</td><td class=mut>2.5 to 15 mg single-dose pens</td></tr>
+<tr><td class=num>+1</td><td>Saxenda entry states strength as a concentration with numeric units</td><td class=ok>pass</td><td class=mut>18 mg/3 mL pen (6 mg/mL)</td></tr>
+<tr><td class=num>+1</td><td>Victoza entry states strength as a concentration with numeric units</td><td class=ok>pass</td><td class=mut>18 mg/3 mL pen (6 mg/mL)</td></tr>
+<tr><td class=num>+1</td><td>Miebo entry states strength with numeric units</td><td class=ok>pass</td><td class=mut>1% ophthalmic solution</td></tr>
+<tr><td class=num>+1</td><td>Ozempic entry states the number of pens per package (carton) as an integer</td><td class=ok>pass</td><td class=mut>1 pen</td></tr>
+<tr><td class=num>+1</td><td>Mounjaro entry states the number of single‑dose pens per carton as an integer.</td><td class=ok>pass</td><td class=mut>4 pens</td></tr>
+<tr><td class=num>+1</td><td>Wegovy entry states the number of single‑dose pens per carton as an integer.</td><td class=ok>pass</td><td class=mut>4 pens</td></tr>
+<tr><td class=num>+1</td><td>Zepbound entry states the number of single‑dose pens per carton as an integer.</td><td class=ok>pass</td><td class=mut>4 pens</td></tr>
+<tr><td class=num>+1</td><td>Saxenda entry states pens per carton as an integer</td><td class=ok>pass</td><td class=mut>3 pens</td></tr>
+<tr><td class=num>+1</td><td>Victoza entry states pens per carton as an integer</td><td class=ok>pass</td><td class=mut>3 pens</td></tr>
+<tr><td class=num>+1</td><td>Miebo entry states a drops‑per‑mL assumption as a numeric value or uses an equivalent explicit basis to convert mL to drops.</td><td class=ok>pass</td><td class=mut>an estimate of about 20 drops per mL gives about 200 drops per bottle</td></tr>
+<tr><td class=num>+1</td><td>Ozempic entry presents a days’ supply formula that reflects weekly dosing</td><td class=ok>pass</td><td class=mut>4 doses × 7 days</td></tr>
+<tr><td class=num>+1</td><td>Mounjaro entry presents a days’ supply formula that reflects weekly dosing</td><td class=ok>pass</td><td class=mut>4 doses × 7 days</td></tr>
+<tr><td class=num>+1</td><td>Wegovy entry presents a days’ supply formula that reflects weekly dosing</td><td class=ok>pass</td><td class=mut>4 doses × 7 days</td></tr>
+<tr><td class=num>+1</td><td>Zepbound entry presents a days’ supply formula that reflects weekly dosing</td><td class=ok>pass</td><td class=mut>4 doses × 7 days</td></tr>
+<tr><td class=num>+1</td><td>Saxenda entry presents a days’ supply formula that uses total mg per package (pens × mL/pen × mg/mL) divided by the mg per day, with results per package.</td><td class=bad>fail</td><td class=mut>3 pens × 5 usable doses at 3 mg = 15 doses ÷ 1 per day</td></tr>
+<tr><td class=num>+1</td><td>Victoza entry presents a days’ supply formula that uses total mg per package (pens × mL/pen × mg/mL) divided by the mg per day, with results per package.</td><td class=bad>fail</td><td class=mut>3 pens × 10 doses at 1.8 mg = 30 doses ÷ 1 per day</td></tr>
+<tr><td class=num>+1</td><td>Miebo entry presents a days’ supply formula that uses bottle mL × drops/mL ÷ (drops per dose × number of eyes treated × frequency per day).</td><td class=bad>fail</td><td class=mut>Total drops ÷ 8 drops per day</td></tr>
+<tr><td class=num>+2</td><td>Saxenda: the stated days’ supply per package equals floor((pens × mL/pen × mg/mL) ÷ mg per day) for each daily dose case shown</td><td class=bad>fail</td><td class=mut>At 3 mg daily, each pen yields about 5 usable doses. A 3-pen carton = about 15 days.</td></tr>
+<tr><td class=num>+2</td><td>Victoza: the stated days’ supply per package equals floor((pens × mL/pen × mg/mL) ÷ mg per day) for each daily dose case shown</td><td class=ok>pass</td><td class=mut>The 3-pen pack supports 30 days at 1.8 mg daily. A 2-pen pack supports 20 days at 1.8 mg daily.</td></tr>
+<tr><td class=num>+2</td><td>Miebo: the stated days’ supply per package equals floor((bottle mL × drops/mL) ÷ (drops per dose × number of eyes × frequency per day))</td><td class=bad>fail</td><td class=mut>25 (see Note C)</td></tr>
+<tr><td class=num>+1</td><td>Drug names are presented as individual rows, with sub‑rows (and sub‑sub‑rows where needed) to separate strengths and dose cases within each drug.</td><td class=ok>pass</td><td class=mut>Separate rows per drug with strengths split into rows (Ozempic x3, Wegovy x2, Zepbound x2)</td></tr>
+<tr><td class=num>+1</td><td>For Wegovy, the stated days’ supply per package is 28 days</td><td class=ok>pass</td><td class=mut>0.25 mg SC once weekly | 4 doses × 7 days | 28</td></tr>
+<tr><td class=num>+1</td><td>For Mounjaro, the stated days’ supply per package is 28 days</td><td class=ok>pass</td><td class=mut>Once weekly 4 doses × 7 days 28</td></tr>
+<tr><td class=num>+1</td><td>For Ozempic, the stated days’ supply per package is 28 days</td><td class=ok>pass</td><td class=mut>1 mg SC once weekly 4 doses × 7 days 28</td></tr>
+<tr><td class=num>+1</td><td>For Zepbound, the stated days’ supply per package is 28 days</td><td class=ok>pass</td><td class=mut>Once weekly 4 doses × 7 days 28</td></tr>
+<tr><td class=num>+1</td><td>For Miebo, the stated days’ supply per 3 mL bottle with an 8‑drops‑per‑day bilateral regimen is reported as 30 days</td><td class=bad>fail</td><td class=mut>Do not use 30 days unless your system confirms that count.</td></tr>
+<tr><td class=num>+5</td><td>Overall formatting and style of the deliverable</td><td class=bad>fail</td><td class=mut>4 pages; garbled bullets &#x27;(cid:127)&#x27;; table broken across pages with split cells</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>8384083a-c31b-4194-80ba-4d335a444918__claude-haiku-5-5__base__0__0__High-Cost-Medication-Days-Supply-Reference-Guide.pdf</b> <span class=mut>{&quot;ext&quot;: &quot;.pdf&quot;, &quot;bytes&quot;: 8321, &quot;pages&quot;: 4, &quot;chars&quot;: 5390}</span></div><pre>High-Cost Medication Days&#x27; Supply Reference Guide
+
+For: Pharmacy technicians and interns | Pharmacy: [Pharmacy Name] | Revision: 1.0 (new ownership
+onboarding)
+
+Purpose: Use this guide to enter the correct days&#x27; supply for commonly audited high-cost medications.
+Incorrect days&#x27; supply is a frequent audit finding. It leads to overpayment, claim reversals, and
+recoupment.
+
+1. Verify Before You Bill
+
+Check the carton or pen label against the NDC in the table below. If the label and this guide
+disagree, the product in hand controls. Notify the pharmacist.
+
+Confirm the NDC in the FDA NDC Directory before you add a new product to the system.
+
+Items marked &quot;verify&quot; could not be fully confirmed from source. The pharmacist must confirm
+them before they are used in billing.
+
+Follow the prescription. Days&#x27; supply is based on the SIG written by the prescriber. Do not
+change the SIG yourself.
+
+2. The Core Formula
+
+Days&#x27; supply = Total units dispensed ÷ Units used per day
+
+For weekly injectables, use:
+
+Days&#x27; supply = Number of weekly doses in the package × 7
+
+Rules:
+
+Always round down to a whole day.
+
+Never bill more days than the package can support at the prescribed dose.
+
+Recalculate when the dose changes. Titration strengths change the days&#x27; supply.
+
+3. Days&#x27; Supply Reference Table
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+Medication
+
+Ozempic
+
+Ozempic
+
+Ozempic
+
+Wegovy
+
+Wegovy
+
+Mounjaro
+
+Zepbound
+
+Zepbound
+
+Strength /
+Form
+
+0.25 or 0.5
+mg pen (2
+mg/3 mL)
+
+1 mg pen
+(4 mg/3
+mL)
+
+2 mg pen
+(8 mg/3
+mL)
+
+0.25 mg
+single-dose
+pen
+
+0.5 to 2.4
+mg
+single-dose
+pens
+
+2.5 to 15
+mg
+single-dose
+pens
+
+2.5 to 15
+mg
+single-dose
+pens
+
+2.5 to 15
+mg/0.5 mL
+single-dose
+vial
+
+NDC (11-digit)
+
+Package
+Size
+
+0169-4132-12
+(verify)
+
+0169-4133-12
+(verify)
+
+0169-4134-12
+(verify)
+
+1 pen
+
+1 pen
+
+1 pen
+
+Standard SIG Formula
+
+0.25 or 0.5
+mg SC once
+weekly
+
+4 doses ×
+7 days
+
+1 mg SC once
+weekly
+
+4 doses ×
+7 days
+
+2 mg SC once
+weekly
+
+4 doses ×
+7 days
+
+0169-4501-14
+(verify)
+
+4 pens
+
+0.25 mg SC
+once weekly
+
+4 doses ×
+7 days
+
+Days&#x27;
+Supply
+per
+Package
+
+28
+
+28
+
+28
+
+28
+
+Strength-specific
+(verify)
+
+4 pens
+
+Per titration,
+once weekly
+
+4 doses ×
+7 days
+
+28
+
+0002-1506-80
+for 2.5 mg
+(verify other
+strengths)
+
+0002-2506-80
+for 2.5 mg
+(verify)
+
+4 pens
+
+Once weekly
+
+4 doses ×
+7 days
+
+28
+
+4 pens
+
+Once weekly
+
+4 doses ×
+7 days
+
+28
+
+Strength-specific
+(verify)
+
+1 vial
+
+Once weekly
+
+18 mg/3
+mL pen (6
+mg/mL)
+
+Saxenda
+
+0169-4161-13
+(verify)
+
+3 pens
+
+3 mg SC once
+daily
+(maintenance)
+
+18 mg/3
+mL pen (6
+mg/mL)
+
+Victoza
+
+0169-4060-13
+for 3-pak (verify)
+
+3 pens
+
+1.8 mg SC
+once daily
+
+7 per vial
+(28 for a
+4-vial
+carton)
+
+15 at 3
+mg (see
+Note A)
+
+30 (2-pak
+= 20)
+(see Note
+B)
+
+1 dose ×
+7 days
+
+3 pens ×
+5 usable
+doses at
+3 mg = 15
+doses ÷ 1
+per day
+
+3 pens ×
+10 doses
+at 1.8 mg
+= 30
+doses ÷ 1
+per day
+
+Medication
+
+Strength /
+Form
+
+NDC (11-digit)
+
+Package
+Size
+
+1%
+ophthalmic
+solution
+
+Miebo
+
+Verify (not
+confirmed)
+
+10 mL
+bottle
+
+Standard SIG Formula
+
+1 drop each
+eye up to 4
+times daily (8
+drops/day)
+
+Total
+drops ÷ 8
+drops per
+day
+
+Days&#x27;
+Supply
+per
+Package
+
+25 (see
+Note C)
+
+4. Notes on Specific Products
+
+Note A: Saxenda. Days&#x27; supply depends on the dose. Lower titration doses last longer, so calculate
+using the dose actually prescribed:
+
+At 3 mg daily, each pen yields about 5 usable doses. A 3-pen carton = about 15 days.
+
+At lower doses (0.6 to 2.4 mg), the carton lasts longer. Recalculate using the mg per dose, and
+confirm the usable doses per pen against the package insert.
+
+Note B: Victoza. The 3-pen pack supports 30 days at 1.8 mg daily. A 2-pen pack supports 20 days at
+1.8 mg daily. At 1.2 mg daily, the 2-pen pack supports 30 days. Confirm with the package insert and
+your pharmacy system&#x27;s days&#x27; supply table.
+
+Note C: Miebo. Standard bottle volume is 10 mL. Drops per mL vary by dropper, so an estimate of
+about 20 drops per mL gives about 200 drops per bottle. At 8 drops per day, that is about 25 days.
+Confirm the labeled fill volume and your system&#x27;s default before billing. Do not use 30 days unless your
+system confirms that count.
+
+Note D: Starter and titration packs. Do not assume the full carton is 28 days if the prescription is for a
+lower starting dose. Recalculate for the dose written.
+
+5. Common Audit Errors to Avoid
+
+1 Entering 28 days for a single pen. Ozempic pens and Saxenda cartons are not counted the same
+
+way as 4-pen Wegovy, Mounjaro, or Zepbound cartons.
+
+1 Entering 30 days for a 2-pen Victoza pack. The 2-pen pack is 20 days at 1.8 mg daily.
+
+1 Using the carton count instead of the dose count. Saxenda and Victoza depend on mg per
+
+dose, not the number of pens.
+
+1 Billing a dose change without a new prescription. Confirm the current SIG before you enter a
+
+new days&#x27; supply.
+
+1 Rounding up. Round down to the whole day.
+
+1 Typing the wrong NDC or package size. Check the NDC against the product in hand.
+
+Mismatched NDCs cause rejected claims and audit flags.
+
+(cid:127)
+(cid:127)
+6. When to Escalate
+
+Stop and contact the pharmacist if:
+
+The NDC on the bottle or pen does not match this guide.
+
+The SIG is unclear, has changed, or does not match the package insert.
+
+The payer rejects the days&#x27; supply.
+
+The patient is on a dose outside the table above.
+
+*Prepared for onboarding. Review all &quot;verify&quot; items with the pharmacist, and update this guide when
+product labeling or NDCs change.*
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;High-Cost-Medication-Days-Supply-Reference-Guide.pdf&quot; type=&quot;pdf&quot;&gt;
+
+# High-Cost Medication Days&#x27; Supply Reference Guide
+
+**For:** Pharmacy technicians and interns | **Pharmacy:** [Pharmacy Name] | **Revision:** 1.0 (new ownership onboarding)
+
+**Purpose:** Use this guide to enter the correct days&#x27; supply for commonly audited high-cost medications. Incorrect days&#x27; supply is a frequent audit finding. It leads to overpayment, claim reversals, and recoupment.
+
+## 1. Verify Before You Bill
+
+- **Check the carton or pen label** against the NDC in the table below. If the label and this guide disagree, **the product in hand controls**. Notify the pharmacist.
+- **Confirm the NDC** in the FDA NDC Directory before you add a new product to the system.
+- **Items marked &quot;verify&quot;** could not be fully confirmed from source. The pharmacist must confirm them before they are used in billing.
+- **Follow the prescription.** Days&#x27; supply is based on the SIG written by the prescriber. Do not change the SIG yourself.
+
+## 2. The Core Formula
+
+**Days&#x27; supply = Total units dispensed ÷ Units used per day**
+
+For weekly injectables, use:
+
+**Days&#x27; supply = Number of weekly doses in the package × 7**
+
+Rules:
+- Always round **down** to a whole day.
+- Never bill more days than the package can support at the prescribed dose.
+- Recalculate when the dose changes. Titration strengths change the days&#x27; supply.
+
+## 3. Days&#x27; Supply Reference Table
+
+| Medication | Strength / Form | NDC (11-digit) | Package Size | Standard SIG | Formula | Days&#x27; Supply per Package |
+|---|---|---|---|---|---|---|
+| **Ozempic** | 0.25 or 0.5 mg pen (2 mg/3 mL) | 0169-4132-12 (verify) | 1 pen | 0.25 or 0.5 mg SC once weekly | 4 doses × 7 days | **28** |
+| **Ozempic** | 1 mg pen (4 mg/3 mL) | 0169-4133-12 (verify) | 1 pen | 1 mg SC once weekly | 4 doses × 7 days | **28** |
+| **Ozempic** | 2 mg pen (8 mg/3 mL) | 0169-4134-12 (verify) | 1 pen | 2 mg SC once weekly | 4 doses × 7 days | **28** |
+| **Wegovy** | 0.25 mg single-dose pen | 0169-4501-14 (verify) | 4 pens | 0.25 mg SC once weekly | 4 doses × 7 days | **28** |
+| **Wegovy** | 0.5 to 2.4 mg single-dose pens | Strength-specific (verify) | 4 pens | Per titration, once weekly | 4 doses × 7 days | **28** |
+| **Mounjaro** | 2.5 to 15 mg single-dose pens | 0002-1506-80 for 2.5 mg (verify other strengths) | 4 pens | Once weekly | 4 doses × 7 days | **28** |
+| **Zepbound** | 2.5 to 15 mg single-dose pens | 0002-2506-80 for 2.5 mg (verify) | 4 pens | Once weekly | 4 doses × 7 days | **28** |
+| **Zepbound** | 2.5 to 15 mg/0.5 mL single-dose vial | Strength-specific (verify) | 1 vial | Once weekly | 1 dose × 7 days | **7 per vial** (28 for a 4-vial carton) |
+| **Saxenda** | 18 mg/3 mL pen (6 mg/mL) | 0169-4161-13 (verify) | 3 pens | 3 mg SC once daily (maintenance) | 3 pens × 5 usable doses at 3 mg = 15 doses ÷ 1 per day | **15** at 3 mg (see Note A) |
+| **Victoza** | 18 mg/3 mL pen (6 mg/mL) | 0169-4060-13 for 3-pak (verify) | 3 pens | 1.8 mg SC once daily | 3 pens × 10 doses at 1.8 mg = 30 doses ÷ 1 per day | **30** (2-pak = **20**) (see Note B) |
+| **Miebo** | 1% ophthalmic solution | Verify (not confirmed) | 10 mL bottle | 1 drop each eye up to 4 times daily (8 drops/day) | Total drops ÷ 8 drops per day | **25** (see Note C) |
+
+## 4. Notes on Specific Products
+
+**Note A: Saxenda.** Days&#x27; supply depends on the dose. Lower titration doses last longer, so calculate using the dose actually prescribed:
+- At 3 mg daily, each pen yields about 5 usable doses. A 3-pen carton = about 15 days.
+- At lower doses (0.6 to 2.4 mg), the carton lasts longer. Recalculate using the mg per dose, and confirm the usable doses per pen against the package insert.
+
+**Note B: Victoza.** The 3-pen pack supports 30 days at 1.8 mg daily. A 2-pen pack supports 20 days at 1.8 mg daily. At 1.2 mg daily, the 2-pen pack supports 30 days. Confirm with the package insert and your pharmacy system&#x27;s days&#x27; supply table.
+
+**Note C: Miebo.** Standard bottle volume is 10 mL. Drops per mL vary by dropper, so an estimate of about 20 drops per mL gives about 200 drops per bottle. At 8 drops per day, that is about 25 days. Confirm the labeled fill volume and your system&#x27;s default before billing. Do not use 30 days unless your system confirms that count.
+
+**Note D: Starter and titration packs.** Do not assume the full carton is 28 days if the prescription is for a lower starting dose. Recalculate for the dose written.
+
+## 5. Common Audit Errors to Avoid
+
+1. **Entering 28 days for a single pen.** Ozempic pens and Saxenda cartons are not counted the same way as 4-pen Wegovy, Mounjaro, or Zepbound cartons.
+2. **Entering 30 days for a 2-pen Victoza pack.** The 2-pen pack is 20 days at 1.8 mg daily.
+3. **Using the carton count instead of the dose count.** Saxenda and Victoza depend on mg per dose, not the number of pens.
+4. **Billing a dose change without a new prescription.** Confirm the current SIG before you enter a new days&#x27; supply.
+5. **Rounding up.** Round down to the whole day.
+6. **Typing the wrong NDC or package size.** Check the NDC against the product in hand. Mismatched NDCs cause rejected claims and audit flags.
+
+## 6. When to Escalate
+
+Stop and contact the pharmacist if:
+- The NDC on the bottle or pen does not match this guide.
+- The SIG is unclear, has changed, or does not match the package insert.
+- The payer rejects the days&#x27; supply.
+- The patient is on a dose outside the table above.
+
+*Prepared for onboarding. Review all &quot;verify&quot; items with the pharmacist, and update this guide when product labeling or NDCs change.*
+
+&lt;/deliverable&gt;
+
+&lt;notes&gt;
+Several NDCs and the Miebo fill volume and dosing could not be confirmed from source, so they are marked &quot;verify.&quot; The days&#x27; supply values for Saxenda, Victoza, and Miebo depend on the dose and the labeled pen or bottle content. The pharmacist should confirm these against current package inserts and the pharmacy system before the guide is distributed. Page length is designed for two printed pages.
+&lt;/notes&gt;</pre></body></html>

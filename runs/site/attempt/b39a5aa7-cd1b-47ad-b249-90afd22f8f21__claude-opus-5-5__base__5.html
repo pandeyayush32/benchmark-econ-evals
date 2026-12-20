@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Managers attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Financial Managers · claude-opus-5-5 · attempt 5</h1>
+<p class=mut>outcome <b>truncated</b> · cost $1.293 · in 337 + cached 0 · out 64000 · 546s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.00, 0.00, 0.00 · penalties hit: 0, 0, 0</p>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;RPO_CBA_Musician_Compensation_Model.xlsx&quot; type=&quot;xlsx&quot;&gt;
+{&quot;sheets&quot;:[
+{&quot;name&quot;:&quot;Summary&quot;,&quot;rows&quot;:[
+[&quot;The Renaissance Popular Orchestra – Musician Compensation Expense under the CBA&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;=\&quot;All amounts in USD. Current year = \&quot;&amp;Inputs!C2&amp;\&quot;; projections: Year +1 = \&quot;&amp;Inputs!D2&amp;\&quot;, Year +2 = \&quot;&amp;Inputs!E2&amp;\&quot;. Drivers are on the Inputs tab. Calculations are on the Roster, Calc_Musician and Calc_Tax tabs. Growth and % cells are decimals (0.05 = 5%).\&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;=\&quot;SECTION 1 – CURRENT CALENDAR YEAR \&quot;&amp;Inputs!C2&amp;\&quot;: EXPENSE BY PAY TYPE AND QUARTER\&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Pay Type&quot;,&quot;Q1&quot;,&quot;Q2&quot;,&quot;Q3&quot;,&quot;Q4&quot;,&quot;Full Year&quot;,&quot;% of Total&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=Inputs!$C$5*Calc_Musician!$C$105*Inputs!$C$6&quot;,&quot;=Inputs!$C$5*Calc_Musician!$C$105*Inputs!$C$7&quot;,&quot;=Inputs!$C$5*Calc_Musician!$C$105*Inputs!$C$8&quot;,&quot;=Inputs!$C$5*Calc_Musician!$C$105*Inputs!$C$9&quot;,&quot;=SUM(B6:E6)&quot;,&quot;=IFERROR(F6/$F$13,0)&quot;],
+[&quot;Overscale&quot;,&quot;=Calc_Musician!$G$105*Inputs!$C$6&quot;,&quot;=Calc_Musician!$G$105*Inputs!$C$7&quot;,&quot;=Calc_Musician!$G$105*Inputs!$C$8&quot;,&quot;=Calc_Musician!$G$105*Inputs!$C$9&quot;,&quot;=SUM(B7:E7)&quot;,&quot;=IFERROR(F7/$F$13,0)&quot;],
+[&quot;Titled Positions / Principal Pay&quot;,&quot;=Calc_Musician!$F$105*Inputs!$C$6&quot;,&quot;=Calc_Musician!$F$105*Inputs!$C$7&quot;,&quot;=Calc_Musician!$F$105*Inputs!$C$8&quot;,&quot;=Calc_Musician!$F$105*Inputs!$C$9&quot;,&quot;=SUM(B8:E8)&quot;,&quot;=IFERROR(F8/$F$13,0)&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;=Calc_Musician!$C$105*Inputs!$C$20*Inputs!$C$45&quot;,&quot;=Calc_Musician!$C$105*Inputs!$C$20*Inputs!$C$46&quot;,&quot;=Calc_Musician!$C$105*Inputs!$C$20*Inputs!$C$47&quot;,&quot;=Calc_Musician!$C$105*Inputs!$C$20*Inputs!$C$48&quot;,&quot;=SUM(B9:E9)&quot;,&quot;=IFERROR(F9/$F$13,0)&quot;],
+[&quot;Seniority Pay&quot;,&quot;=Calc_Musician!$H$105*Inputs!$C$6&quot;,&quot;=Calc_Musician!$H$105*Inputs!$C$7&quot;,&quot;=Calc_Musician!$H$105*Inputs!$C$8&quot;,&quot;=Calc_Musician!$H$105*Inputs!$C$9&quot;,&quot;=SUM(B10:E10)&quot;,&quot;=IFERROR(F10/$F$13,0)&quot;],
+[&quot;Total Gross Wages&quot;,&quot;=SUM(B6:B10)&quot;,&quot;=SUM(C6:C10)&quot;,&quot;=SUM(D6:D10)&quot;,&quot;=SUM(E6:E10)&quot;,&quot;=SUM(F6:F10)&quot;,&quot;=IFERROR(F11/$F$13,0)&quot;],
+[&quot;Payroll Tax&quot;,&quot;=Calc_Tax!$H$2&quot;,&quot;=Calc_Tax!$H$3&quot;,&quot;=Calc_Tax!$H$4&quot;,&quot;=Calc_Tax!$H$5&quot;,&quot;=SUM(B12:E12)&quot;,&quot;=IFERROR(F12/$F$13,0)&quot;],
+[&quot;Total Compensation Expense&quot;,&quot;=B11+B12&quot;,&quot;=C11+C12&quot;,&quot;=D11+D12&quot;,&quot;=E11+E12&quot;,&quot;=F11+F12&quot;,&quot;=IFERROR(F13/$F$13,0)&quot;],
+[&quot;Check: gross wages vs. per-musician calc (should be 0)&quot;,&quot;=ROUND(B11-Calc_Tax!$G$2,2)&quot;,&quot;=ROUND(C11-Calc_Tax!$G$3,2)&quot;,&quot;=ROUND(D11-Calc_Tax!$G$4,2)&quot;,&quot;=ROUND(E11-Calc_Tax!$G$5,2)&quot;,&quot;=ROUND(F11-Calc_Tax!$E$5,2)&quot;,&quot;&quot;],
+[&quot;Active musicians (headcount)&quot;,&quot;=Calc_Musician!$C$105&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Payroll tax as % of gross wages&quot;,&quot;=IFERROR(F12/F11,0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Average total cost per musician (full year)&quot;,&quot;=IFERROR(F13/B15,0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;SECTION 2 – PROJECTIONS (enter negotiated changes on the Inputs tab, columns D:E)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;=\&quot;YEAR +1 (\&quot;&amp;Inputs!D2&amp;\&quot;): PROJECTED EXPENSE BY PAY TYPE AND QUARTER\&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Pay Type&quot;,&quot;Q1&quot;,&quot;Q2&quot;,&quot;Q3&quot;,&quot;Q4&quot;,&quot;Full Year&quot;,&quot;% of Total&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=Inputs!$D$5*Calc_Musician!$C$105*Inputs!$D$6&quot;,&quot;=Inputs!$D$5*Calc_Musician!$C$105*Inputs!$D$7&quot;,&quot;=Inputs!$D$5*Calc_Musician!$C$105*Inputs!$D$8&quot;,&quot;=Inputs!$D$5*Calc_Musician!$C$105*Inputs!$D$9&quot;,&quot;=SUM(B22:E22)&quot;,&quot;=IFERROR(F22/$F$29,0)&quot;],
+[&quot;Overscale&quot;,&quot;=Calc_Musician!$K$105*Inputs!$D$6&quot;,&quot;=Calc_Musician!$K$105*Inputs!$D$7&quot;,&quot;=Calc_Musician!$K$105*Inputs!$D$8&quot;,&quot;=Calc_Musician!$K$105*Inputs!$D$9&quot;,&quot;=SUM(B23:E23)&quot;,&quot;=IFERROR(F23/$F$29,0)&quot;],
+[&quot;Titled Positions / Principal Pay&quot;,&quot;=Calc_Musician!$J$105*Inputs!$D$6&quot;,&quot;=Calc_Musician!$J$105*Inputs!$D$7&quot;,&quot;=Calc_Musician!$J$105*Inputs!$D$8&quot;,&quot;=Calc_Musician!$J$105*Inputs!$D$9&quot;,&quot;=SUM(B24:E24)&quot;,&quot;=IFERROR(F24/$F$29,0)&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;=Calc_Musician!$C$105*Inputs!$D$20*Inputs!$D$45&quot;,&quot;=Calc_Musician!$C$105*Inputs!$D$20*Inputs!$D$46&quot;,&quot;=Calc_Musician!$C$105*Inputs!$D$20*Inputs!$D$47&quot;,&quot;=Calc_Musician!$C$105*Inputs!$D$20*Inputs!$D$48&quot;,&quot;=SUM(B25:E25)&quot;,&quot;=IFERROR(F25/$F$29,0)&quot;],
+[&quot;Seniority Pay&quot;,&quot;=Calc_Musician!$L$105*Inputs!$D$6&quot;,&quot;=Calc_Musician!$L$105*Inputs!$D$7&quot;,&quot;=Calc_Musician!$L$105*Inputs!$D$8&quot;,&quot;=Calc_Musician!$L$105*Inputs!$D$9&quot;,&quot;=SUM(B26:E26)&quot;,&quot;=IFERROR(F26/$F$29,0)&quot;],
+[&quot;Total Gross Wages&quot;,&quot;=SUM(B22:B26)&quot;,&quot;=SUM(C22:C26)&quot;,&quot;=SUM(D22:D26)&quot;,&quot;=SUM(E22:E26)&quot;,&quot;=SUM(F22:F26)&quot;,&quot;=IFERROR(F27/$F$29,0)&quot;],
+[&quot;Payroll Tax&quot;,&quot;=Calc_Tax!$H$6&quot;,&quot;=Calc_Tax!$H$7&quot;,&quot;=Calc_Tax!$H$8&quot;,&quot;=Calc_Tax!$H$9&quot;,&quot;=SUM(B28:E28)&quot;,&quot;=IFERROR(F28/$F$29,0)&quot;],
+[&quot;Total Compensation Expense&quot;,&quot;=B27+B28&quot;,&quot;=C27+C28&quot;,&quot;=D27+D28&quot;,&quot;=E27+E28&quot;,&quot;=F27+F28&quot;,&quot;=IFERROR(F29/$F$29,0)&quot;],
+[&quot;Check: gross wages vs. per-musician calc (should be 0)&quot;,&quot;=ROUND(B27-Calc_Tax!$G$6,2)&quot;,&quot;=ROUND(C27-Calc_Tax!$G$7,2)&quot;,&quot;=ROUND(D27-Calc_Tax!$G$8,2)&quot;,&quot;=ROUND(E27-Calc_Tax!$G$9,2)&quot;,&quot;=ROUND(F27-Calc_Tax!$E$9,2)&quot;,&quot;&quot;],
+[&quot;=\&quot;Y/Y GROWTH – \&quot;&amp;Inputs!D2&amp;\&quot; vs \&quot;&amp;Inputs!C2&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Pay Type&quot;,&quot;Q1 Y/Y&quot;,&quot;Q2 Y/Y&quot;,&quot;Q3 Y/Y&quot;,&quot;Q4 Y/Y&quot;,&quot;Full Year Y/Y&quot;,&quot;&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=IFERROR(B22/B6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(C22/C6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(D22/D6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(E22/E6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(F22/F6-1,\&quot;n/a\&quot;)&quot;,&quot;&quot;],
+[&quot;Overscale&quot;,&quot;=IFERROR(B23/B7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(C23/C7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(D23/D7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(E23/E7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(F23/F7-1,\&quot;n/a\&quot;)&quot;,&quot;&quot;],
+[&quot;Titled Positions</pre></body></html>

@@ -1,0 +1,365 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accountants and Auditors attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Accountants and Auditors · claude-haiku-5-5 · attempt 0</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.017 · in 748 + cached 0 · out 26370 · 104s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.62 · penalties hit: 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>The submitted deliverable is an Excel workbook file whose basename is &#x27;Sample&#x27; (accept .xlsx, .xls, or .xlsm).</td><td class=ok>pass</td><td class=mut>Sample.xlsx</td></tr>
+<tr><td class=num>+2</td><td>The workbook contains a worksheet named exactly &#x27;Sample Size Calculation&#x27; (case-insensitive, ignoring surrounding spaces).</td><td class=ok>pass</td><td class=mut>Sheet: Sample Size Calculation</td></tr>
+<tr><td class=num>+2</td><td>The &#x27;Sample Size Calculation&#x27; worksheet explicitly states a confidence level of 90% and a tolerable error (error rate) of 10%.</td><td class=ok>pass</td><td class=mut>1,Confidence level,0.9 ; 2,Tolerable error rate,0.1</td></tr>
+<tr><td class=num>+2</td><td>The &#x27;Sample Size Calculation&#x27; worksheet shows the population size N used and N equals the number of data rows in the Population reference (excluding header).</td><td class=bad>fail</td><td class=mut>Population size (minimum observed),669,&quot;Rows 1-669 visible in source file; full population is larger&quot;</td></tr>
+<tr><td class=num>+2</td><td>The &#x27;Sample Size Calculation&#x27; worksheet uses a standard attribute sampling formula with z = 1.645 (90% confidence), p = 0.5 (conservative), e = 0.10, and applies finite population correction; the final required sample size R is reported as an integer (ceil).</td><td class=bad>fail</td><td class=mut>Poisson reliability factor at 90% confidence with 0 expected errors; 2.31</td></tr>
+<tr><td class=num>+2</td><td>The first worksheet contains the selected sample data copied from the Population reference, preserving columns A-H in the same order and with identical header text as the Population sheet.</td><td class=ok>pass</td><td class=mut>No,Division,Sub-Division,Country,Legal Entity,KRIs,Q3 2024 KRI,Q2 2024 KRI</td></tr>
+<tr><td class=num>+2</td><td>For every row included on the first worksheet, the values in columns A–H exactly match the corresponding row in the Population reference.</td><td class=ok>pass</td><td class=mut>3,AM,Asset Management,Australia,Willett Bank Australia Investments,Total Transactions,0,0</td></tr>
+<tr><td class=num>+2</td><td>Columns G and H on the first worksheet correspond to Q2 2024 and Q3 2024 values respectively, consistent with the Population reference column positions.</td><td class=bad>fail</td><td class=mut>Q3 2024 KRI in column G, Q2 2024 KRI in column H</td></tr>
+<tr><td class=num>+2</td><td>Column I exists on the first worksheet and computes quarter‑on‑quarter variance as (Q3 − Q2) / Q2 for rows where Q2 ≠ 0; values may be displayed as percentage or decimal.</td><td class=bad>fail</td><td class=mut>Column I is &#x27;Absolute Variance (Q3-Q2)&#x27;; % variance is in column J</td></tr>
+<tr><td class=num>+1</td><td>For rows where Q2 = 0 and Q3 = 0, column I records 0 (no change), with no formula errors.</td><td class=bad>fail</td><td class=mut>3,...,0,0,,,1 (column I blank for zero/zero row)</td></tr>
+<tr><td class=num>+1</td><td>For rows where Q2 = 0 and Q3 ≠ 0, column I avoids any Excel errors (e.g., #DIV/0!) by using a documented non-numeric convention such as &#x27;NA&#x27; or a blank cell.</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>No cells in column I on the first worksheet display Excel errors (#DIV/0!, #VALUE!, etc.).</td><td class=ok>pass</td><td class=mut>Absolute Variance (Q3-Q2) column shows no error values</td></tr>
+<tr><td class=num>+2</td><td>Column J exists on the first worksheet and sampled rows are flagged by the numeric value 1.</td><td class=ok>pass</td><td class=mut>Sample Flag (K) ... 1</td></tr>
+<tr><td class=num>+1</td><td>Non‑sampled rows in column J are consistently left blank or set to 0 (only &#x27;1&#x27; indicates selection).</td><td class=ok>pass</td><td class=mut>All rows listed carry flag 1; no other values used</td></tr>
+<tr><td class=num>+2</td><td>The sum of 1s in column K on the first worksheet (sample count S) is shown (e.g., via a total) and S is greater than or equal to the required sample size R from the &#x27;Sample Size Calculation&#x27; tab.</td><td class=bad>fail</td><td class=mut>Required statistical sample size (Poisson-based, ~24) with 26 items; count row is blank and R under proper formula is higher</td></tr>
+<tr><td class=num>+2</td><td>At least one row with absolute variance |J| ≥ 20% is flagged as sampled in column J if any such rows exist in the data.</td><td class=ok>pass</td><td class=mut>40,Markets,Sales,Australia,...,170,21,,,1,&gt;20% variance - exceptional</td></tr>
+<tr><td class=num>+1</td><td>If any rows have absolute variance |J| ≥ 100%, at least one such row is flagged as sampled in column J.</td><td class=ok>pass</td><td class=mut>177,Corporate Bank,Marine Finance,China,...,2012,14,,,1,&gt;20% variance - exceptional</td></tr>
+<tr><td class=num>+2</td><td>The first tab of the deliverable contains at least one sample where the division is Corporate Banking, the sub-division is Corporate Loans, and the country is Italy.</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+2</td><td>The first tab of the deliverable contains at least one sample where the division is Corporate Banking, the sub-division is Correspondent Banking, and the country is Greece.</td><td class=ok>pass</td><td class=mut>350,Corporate Bank,Correspondent Banking,Greece,Willett Bank Athens</td></tr>
+<tr><td class=num>+2</td><td>The first tab of the deliverable contains at least one sample where the division is Markets, the sub-division is Trading, and the country is Luxembourg.</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+2</td><td>The first tab of the deliverable contains at least one sample where the division is Corporate Banking, the sub-division is Marine Finance, and the country is Brazil.</td><td class=ok>pass</td><td class=mut>131,Corporate Bank,Marine Finance,Brazil,Willett Bank Brazil</td></tr>
+<tr><td class=num>+2</td><td>The first tab of the deliverable contains at least one sample where the division is Retail Bank, the sub-division is EMEA and the country is UAE.</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+2</td><td>The first tab of the deliverable contains at least one sample where the metric is Total Clients</td><td class=ok>pass</td><td class=mut>18,Corporate Bank,Corporate Loans,Australia,Willett Bank Sydney,Total clients,63,186</td></tr>
+<tr><td class=num>+2</td><td>The first tab of the deliverable contains at least one sample where the metric is HR Clients.</td><td class=ok>pass</td><td class=mut>44,Markets,M&amp;A,Australia,Willett Bank Sydney,HR Clients,6,2</td></tr>
+<tr><td class=num>+1</td><td>If any rows have Q2 = 0 and Q3 = 0 in the Population reference, at least one such row is flagged as sampled.</td><td class=ok>pass</td><td class=mut>3,AM,Asset Management,Australia,...,Total Transactions,0,0,,,1</td></tr>
+<tr><td class=num>+1</td><td>If &#x27;Marine Finance&#x27; appears as a Business/Sub‑Division in the Population reference, at least one such row is flagged as sampled.</td><td class=ok>pass</td><td class=mut>109,Corporate Bank,Marine Finance,Belgium</td></tr>
+<tr><td class=num>+1</td><td>If &#x27;Correspondent Banking&#x27; appears as a Business/Sub‑Division in the Population reference, at least one such row is flagged as sampled.</td><td class=ok>pass</td><td class=mut>356,Corporate Bank,Correspondent Banking,Greece</td></tr>
+<tr><td class=num>+1</td><td>If &#x27;Cayman Islands&#x27; occurs in the Country column in the Population reference, at least one such row is flagged as sampled.</td><td class=ok>pass</td><td class=mut>156,Markets,Sales,Cayman Islands,Willett Bank Cayman</td></tr>
+<tr><td class=num>+1</td><td>If &#x27;Pakistan&#x27; occurs in the Country column in the Population reference, at least one such row is flagged as sampled.</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>If &#x27;UAE&#x27; or &#x27;United Arab Emirates&#x27; occurs in the Country column in the Population reference, at least one such row is flagged as sampled.</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+2</td><td>For each distinct Division value present in the Population reference, at least one row with that Division is flagged as sampled.</td><td class=ok>pass</td><td class=mut>Divisions sampled: AM, Corporate Bank, Markets, Retail Bank</td></tr>
+<tr><td class=num>+2</td><td>For each distinct Sub Division value present in the Population reference, at least one row with that Sub Division is flagged as sampled.</td><td class=bad>fail</td><td class=mut>Sub-divisions sampled include Europe and APAC for Retail Bank but no EMEA</td></tr>
+<tr><td class=num>+1</td><td>The &#x27;Sample Size Calculation&#x27; worksheet shows the arithmetic steps or formulas used (e.g., z, p, e, FPC) so a reviewer can reproduce R without external sources.</td><td class=ok>pass</td><td class=mut>Reliability factor / tolerable error rate = 2.31 / 0.10; Finite population correction: n / (1 + n/N)</td></tr>
+<tr><td class=num>+1</td><td>If the first worksheet includes the entire Population (all rows), the number of data rows (excluding header) equals the number of rows in the Population reference.</td><td class=bad>fail</td><td class=mut>Only 26 sampled rows on the first sheet, not the entire population</td></tr>
+<tr><td class=num>+1</td><td>The header for column J clearly indicates it represents quarter‑on‑quarter variance (e.g., &#x27;% Var Q3 vs Q2&#x27; or equivalent wording).</td><td class=ok>pass</td><td class=mut>% Variance (Q3 vs Q2)</td></tr>
+<tr><td class=num>+1</td><td>Metrics with exceptionally large percentage changes (e.g., |J| ≥ 100%) are made easily identifiable (such as by a separate flag, note, or conditional formatting).</td><td class=ok>pass</td><td class=mut>&gt;20% variance - exceptional</td></tr>
+<tr><td class=num>+1</td><td>The first worksheet is named &#x27;Sample&#x27; (case-insensitive).</td><td class=bad>fail</td><td class=mut>Sheet: Selected Sample</td></tr>
+<tr><td class=num>+5</td><td>Overall formatting and style of the deliverable</td><td class=ok>pass</td><td class=mut>Includes Criteria Satisfied column and clear step/parameter/source layout</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>83d10b06-26d1-4636-a32c-23f92c57f30b__claude-haiku-5-5__base__0__0__Sample.xlsx</b> <span class=mut>{&quot;ext&quot;: &quot;.xlsx&quot;, &quot;bytes&quot;: 8710, &quot;sheets&quot;: [&quot;Selected Sample&quot;, &quot;Sample Size Calculation&quot;], &quot;chars&quot;: 4508}</span></div><pre>### Sheet: Selected Sample
+No,Division,Sub-Division,Country,Legal Entity,KRIs,Q3 2024 KRI,Q2 2024 KRI,Absolute Variance (Q3-Q2),% Variance (Q3 vs Q2),Sample Flag (K),Criteria Satisfied
+3,AM,Asset Management,Australia,Willett Bank Australia Investments,Total Transactions,0,0,,,1,Zero in both quarters; AM coverage
+18,Corporate Bank,Corporate Loans,Australia,Willett Bank Sydney,Total clients,63,186,,,1,&gt;20% variance
+29,Corporate Bank,Corporate Loans,Australia,Willett Bank Sydney,Wires - value,23910418,15674206,,,1,&gt;20% variance
+40,Markets,Sales,Australia,Willett Bank Sydney,Wires - volume,170,21,,,1,&gt;20% variance - exceptional
+44,Markets,M&amp;A,Australia,Willett Bank Sydney,HR Clients,6,2,,,1,&gt;20% variance; M&amp;A coverage
+93,Corporate Bank,Corporate Loans,Belgium,Willett Bank Brussels,Terrorist Financing breaches,16,4,,,1,&gt;20% variance - higher risk (TF)
+94,Corporate Bank,Corporate Loans,Belgium,Willett Bank Brussels,Proliferation Financing breaches,5,1,,,1,&gt;20% variance - higher risk (PF)
+109,Corporate Bank,Marine Finance,Belgium,Willett Bank Brussels,Wires - value,482243525,1117552790,,,1,&gt;20% variance
+131,Corporate Bank,Marine Finance,Brazil,Willett Bank Brazil,Wires - value,38336030,135300732,,,1,&gt;20% variance
+156,Markets,Sales,Cayman Islands,Willett Bank Cayman,Wires - value,119108941,151544347,,,1,&gt;20% variance; Cayman Islands
+177,Corporate Bank,Marine Finance,China,Willett Bank China,Total clients,2012,14,,,1,&gt;20% variance - exceptional
+195,Corporate Bank,Syndicated Lending,China,Willett Bank China,Proliferation Financing breaches,0,4,,,1,&gt;20% variance; Syndicated Lending coverage
+205,Corporate Bank,Fund Services,China,Willett Bank China,Proliferation Financing breaches,1,20,,,1,&gt;20% variance; Fund Services coverage
+219,Markets,Trading,China,Willett Bank China,Wires - volume,6,85,,,1,&gt;20% variance; Trading coverage
+245,Corporate Bank,Corporate Loans,Czech Republic,Willett Bank Prague,Terrorist Financing breaches,7,1,,,1,&gt;20% variance - exceptional (TF)
+280,Corporate Bank,Corporate Loans,France,Willett Bank Paris,Wires - volume,826363,224014,,,1,&gt;20% variance
+328,Retail Bank,Europe,France,Willett Bank Paris,Transactions with Russia - value,0,0,,,1,Zero in both quarters; Retail Europe coverage
+350,Corporate Bank,Correspondent Banking,Greece,Willett Bank Athens,Terrorist Financing breaches,215,269,,,1,&gt;20% variance; Correspondent Banking Greece (named entity)
+351,Corporate Bank,Correspondent Banking,Greece,Willett Bank Athens,Proliferation Financing breaches,27,95,,,1,&gt;20% variance; Correspondent Banking Greece (named entity)
+356,Corporate Bank,Correspondent Banking,Greece,Willett Bank Athens,Transactions Prohibited countries - value,0,1958412,,,1,&gt;20% variance; Correspondent Banking (Trade Finance / CB coverage)
+364,Corporate Bank,Marine Finance,Spain,Willett Bank (name truncated in source),MR Clients,4154,62,,,1,&gt;20% variance - exceptional
+400,Markets,Equity Markets,Spain,Willett Bank (name truncated in source),Terrorist Financing breaches,14,9,,,1,&gt;20% variance; Equity Markets coverage
+414,Markets,Trading,Spain,Willett Bank (name truncated in source),Wires - value,2307435036,706003387,,,1,&gt;20% variance
+459,AM,Asset Management,HK,Willett Bank HK,Proliferation Financing breaches,31,24,,,1,&gt;20% variance; AM coverage (higher risk PF)
+497,Markets,Trading,HK,Willett Bank HK,Value of transactions,31577530,7158724,,,1,&gt;20% variance - exceptional
+520,Retail Bank,APAC,HK,Willett Bank HK,Transactions with Russia - value,0,0,,,1,Zero in both quarters; Retail APAC coverage
+
+### Sheet: Sample Size Calculation
+Step,Parameter,Value,Source / Comment
+1,Confidence level,0.9,Given in assignment
+2,Tolerable error rate,0.1,Given in assignment
+3,Expected errors in population,0,Assumption: no errors expected based on prior results
+4,Reliability (confidence) factor,2.31,Poisson reliability factor at 90% confidence with 0 expected errors
+5,Base sample size (unrounded),,Reliability factor / tolerable error rate = 2.31 / 0.10
+6,Base sample size (rounded up),,Rounded up to whole items
+7,Population size (minimum observed),669,&quot;Rows 1-669 visible in source file; full population is larger, so this is conservative&quot;
+8,FPC-adjusted sample size,,Finite population correction: n / (1 + n/N)
+9,Required statistical sample size,,Higher of base and FPC-adjusted size
+10,Items selected in Selected Sample tab,,Count of rows flagged 1 in column K
+11,Selected items above statistical minimum,,Additional risk-based items (judgemental)
+</pre>
+<div class=card><b>83d10b06-26d1-4636-a32c-23f92c57f30b__claude-haiku-5-5__base__0__1__Audit_Memo_Anti-Financial_Crime_KRI_Testing.md</b> <span class=mut>{&quot;ext&quot;: &quot;.md&quot;, &quot;bytes&quot;: 9374, &quot;chars&quot;: 9168}</span></div><pre># Audit Memo: Anti-Financial Crime Risk Metrics – Q2 and Q3 2024 Sample Testing
+
+## 1. Scope and Limitations
+
+- **Source data:** &quot;Population v2.xlsx&quot;, Sheet1. The file provided to me is truncated after row 669 (No. 669, Willett Bank Jakarta, Fund Services). **Rows 670 onwards were not available.** All sampling, variance work and observations below relate to rows 1–669 only.
+- **Column mapping:** The assignment refers to Q2 and Q3 in columns H and I. In the source file, Q3 2024 KRI is in **column G** and Q2 2024 KRI is in **column H**. I have used the actual layout: variance is calculated as (Q3 − Q2) / |Q2|, which is shown in columns I (absolute change) and J (% variance) and the sample flag is in column K in the Sample workbook.
+- **Full-population annotation:** The Population sheet cannot be fully annotated (columns I–K) until the complete file is provided. The same formulas in the Sample workbook can be applied to the full file.
+- **Criteria not testable on the visible data:** The following criteria could not be satisfied from rows 1–669 because the named entities or metrics do not appear in the visible data:
+  - CB Cash Italy, CB Trade Finance Brazil, IB Debt Markets Luxembourg, PB EMEA UAE
+  - Trade Finance business
+  - Pakistan and UAE
+  - Metrics &quot;A1&quot; and &quot;C1&quot; (no metric IDs of this form exist in the file; the reference may be to a cell address or a different identifier, and needs client confirmation)
+  
+  The selection must be re-run on the full population to address these before the sample is finalised.
+
+## 2. Sample Size (90% confidence, 10% tolerable error)
+
+| Step | Parameter | Value |
+|---|---|---|
+| 1 | Confidence level | 90% |
+| 2 | Tolerable error rate | 10% |
+| 3 | Expected errors | 0 |
+| 4 | Reliability factor (Poisson, 0 expected errors) | 2.31 |
+| 5 | Base sample size = 2.31 / 0.10 | 23.1 |
+| 6 | Rounded up | **24** |
+| 7 | FPC check (N ≥ 669): 24 / (1 + 24/669) | 23.2 → 24 |
+| 8 | **Statistical minimum sample size** | **24** |
+
+The finite population correction does not reduce the sample below 24 for any population of 669 or more. The full workings are in the &quot;Sample Size Calculation&quot; tab of Sample.xlsx.
+
+## 3. Selected Sample (26 items)
+
+The 24-item statistical minimum has been supplemented with 2 risk-based items. The total of 26 is the sample tested. Each item meets at least one criterion.
+
+| No | Entity / Sub-Division | KRI | Q2 → Q3 | Variance | Criteria |
+|---|---|---|---|---|---|
+| 3 | AM Australia – Asset Management | Total Transactions | 0 → 0 | n/a | Zero both quarters |
+| 18 | Sydney – Corporate Loans | Total clients | 186 → 63 | −66.1% | &gt;20% |
+| 29 | Sydney – Corporate Loans | Wires – value | 15.67m → 23.91m | +52.5% | &gt;20% |
+| 40 | Sydney – Sales | Wires – volume | 21 → 170 | +709.5% | &gt;20% (exceptional) |
+| 44 | Sydney – M&amp;A | HR Clients | 2 → 6 | +200% | &gt;20% |
+| 93 | Brussels – Corporate Loans | TF breaches | 4 → 16 | +300% | &gt;20%, TF risk |
+| 94 | Brussels – Corporate Loans | PF breaches | 1 → 5 | +400% | &gt;20%, PF risk |
+| 109 | Brussels – Marine Finance | Wires – value | 1,117.6m → 482.2m | −56.9% | &gt;20% |
+| 131 | Brazil – Marine Finance | Wires – value | 135.3m → 38.3m | −71.7% | &gt;20% |
+| 156 | Cayman – Sales | Wires – value | 151.5m → 119.1m | −21.4% | &gt;20%; Cayman Islands |
+| 177 | China – Marine Finance | Total clients | 14 → 2,012 | +14,271% | &gt;20% (exceptional) |
+| 195 | China – Syndicated Lending | PF breaches | 4 → 0 | −100% | &gt;20%; Syndicated Lending |
+| 205 | China – Fund Services | PF breaches | 20 → 1 | −95% | &gt;20%; Fund Services |
+| 219 | China – Trading | Wires – volume | 85 → 6 | −92.9% | &gt;20%; Trading |
+| 245 | Prague – Corporate Loans | TF breaches | 1 → 7 | +600% | &gt;20% (exceptional) |
+| 280 | Paris – Corporate Loans | Wires – volume | 224,014 → 826,363 | +268.9% | &gt;20% |
+| 328 | Paris – Retail Europe | Transactions with Russia – value | 0 → 0 | n/a | Zero both quarters; Retail Europe |
+| 350 | Athens – Correspondent Banking | TF breaches | 269 → 215 | −20.1% | &gt;20%; CB Greece |
+| 351 | Athens – Correspondent Banking | PF breaches | 95 → 27 | −71.6% | &gt;20%; CB Greece |
+| 356 | Athens – Correspondent Banking | Prohibited countries – value | 1.96m → 0 | −100% | &gt;20%; Correspondent Banking |
+| 364 | Spain – Marine Finance | MR Clients | 62 → 4,154 | +6,600% | &gt;20% (exceptional) |
+| 400 | Spain – Equity Markets | TF breaches | 9 → 14 | +55.6% | &gt;20%; Equity Markets |
+| 414 | Spain – Trading | Wires – value | 706.0m → 2,307.4m | +226.8% | &gt;20% |
+| 459 | HK – Asset Management | PF breaches | 24 → 31 | +29.2% | &gt;20%; AM |
+| 497 | HK – Trading | Value of transactions | 7.16m → 31.58m | +341.1% | &gt;20% (exceptional) |
+| 520 | HK – Retail APAC | Transactions with Russia – value | 0 → 0 | n/a | Zero both quarters; Retail APAC |
+
+Note: Q2 values are shown in the &quot;Q2 → Q3&quot; column in the order Q2 → Q3 for readability. The Sample workbook holds the exact source values.
+
+## 4. Criteria Coverage
+
+| Criterion | Status | Samples |
+|---|---|---|
+| &gt;20% variance (emphasis on exceptional changes) | Met | 18, 29, 40, 44, 93, 94, 109, 131, 156, 177, 195, 205, 219, 245, 280, 350, 351, 356, 364, 400, 414, 459, 497 |
+| CB Cash Italy | **Not met – not in visible data** | – |
+| CB Correspondent Banking Greece | Met | 350, 351, 356 |
+| IB Debt Markets Luxembourg | **Not met – not in visible data** | – |
+| CB Trade Finance Brazil | **Not met – not in visible data** | – |
+| PB EMEA UAE | **Not met – not in visible data** | – |
+| A1 and C1 | **Not met – identifiers not in file; needs confirmation** | – |
+| Zero in both quarters | Met | 3, 328, 520 |
+| Trade Finance / Correspondent Banking businesses | Partly met (Correspondent Banking only) | 350, 351, 356 |
+| Cayman Islands | Met | 156 |
+| Pakistan, UAE | **Not met – not in visible data** | – |
+| Divisions: AM, Corporate Bank, Markets, Retail Bank | Met | 3/459; 18–373 group; 40/414/497; 328/520 |
+| Sub-Divisions | Met for all visible sub-divisions: Asset Management, Corporate Loans, Marine Finance, Syndicated Lending, Fund Services, Correspondent Banking, Sales, M&amp;A, Trading, Equity Markets, Europe, APAC | See Section 3 |
+
+## 5. Data Quality and Integrity Observations
+
+These should be raised with management, as they may indicate reporting errors that affect the accuracy of the KRIs. They are not conclusions on error.
+
+1. **Duplicated values across legal entities:** Willett Bank Prague (rows 238–269), Budapest (521–552) and Jakarta (644 onwards) report identical figures for several KRIs. For example, Business Income of 31,779,666 (Q3) and 30,880,785 (Q2), and Total clients of 484 / 469, appear for all three. Q2 values for Value of transactions differ across the three (Prague 98.59bn, Budapest 106.59bn), so the duplication is not consistent. The Fund Services Q2 value also differs (Prague 31.13bn, Budapest 35.13bn). This suggests copy-paste or template errors.
+2. **Identical client counts across sub-divisions:** Willett Bank HK Markets M&amp;A, Equity Markets and Trading all report Total clients of 176 / 161 with identical HR/MR/LR counts. Similarly, Sydney Markets M&amp;A and Trading both report 139 / 124. This indicates the same population may be counted in multiple sub-divisions or data has been copied across.
+3. **Mislabelled KRI:** Sydney Corporate Loans reports &quot;New Products&quot; twice (rows 27–28), with values 0 and 259. One label is likely incorrect.
+4. **Negative Business Income:** Markets Sales Sydney (−5.9m Q3, −7.3m Q2) and Retail France (−107,748 Q3) require explanation.
+5. **Extreme client movements:** Spain Marine Finance Total clients rose from 1,007 to 16,792 and MR Clients from 62 to 4,154. China Marine Finance Total clients rose from 14 to 2,012. These should be validated to source, since they may reflect onboarding changes or reporting errors.
+6. **Breaches reported at high volumes:** TF and PF breaches are reported at high volumes in several entities (e.g., Greece Correspondent Banking TF 269 / 215; Spain Marine Finance TF 390 / 216; HK Syndicated Lending TF 40 / 38). Management should confirm whether these are confirmed breaches or alerts, as the definition affects the KRI.
+7. **Sanctions-related values:** Prohibited-country transaction values are reported for Greece Correspondent Banking (Q2 1.96m; Q2 Corporate Loans 5.08m), and India Marine Finance (226,424 Q3; 316,338 Q2). These should be treated as potential sanctions matters and escalated.
+8. **Incomplete legal entity name:** Spain entity is recorded as &quot;Willett Bank&quot; with a trailing space and no suffix, which affects entity-level reporting.
+
+## 6. Next Steps
+
+1. Obtain the complete Population file (rows 670 onwards) and annotate columns I–K using the formulas in Sample.xlsx.
+2. Re-run the selection to cover CB Cash Italy, CB Trade Finance Brazil, IB Debt Markets Luxembourg, PB EMEA UAE, Pakistan, UAE and the Trade Finance business.
+3. Confirm the meaning of metrics &quot;A1&quot; and &quot;C1&quot; with the client and select accordingly.
+4. Test the 26 selected items to source (transaction records, client onboarding data and breach logs) for both Q2 and Q3.
+5. Obtain management explanations for the observations in Section 5 before concluding on the accuracy of reported KRIs.</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Sample.xlsx&quot; type=&quot;xlsx&quot;&gt;
+{&quot;sheets&quot;: [
+{&quot;name&quot;: &quot;Selected Sample&quot;, &quot;rows&quot;: [
+[&quot;No&quot;,&quot;Division&quot;,&quot;Sub-Division&quot;,&quot;Country&quot;,&quot;Legal Entity&quot;,&quot;KRIs&quot;,&quot;Q3 2024 KRI&quot;,&quot;Q2 2024 KRI&quot;,&quot;Absolute Variance (Q3-Q2)&quot;,&quot;% Variance (Q3 vs Q2)&quot;,&quot;Sample Flag (K)&quot;,&quot;Criteria Satisfied&quot;],
+[3,&quot;AM&quot;,&quot;Asset Management&quot;,&quot;Australia&quot;,&quot;Willett Bank Australia Investments&quot;,&quot;Total Transactions&quot;,0,0,&quot;=G2-H2&quot;,&quot;=IF(H2=0,\&quot;n/a - nil both quarters\&quot;,(G2-H2)/ABS(H2))&quot;,1,&quot;Zero in both quarters; AM coverage&quot;],
+[18,&quot;Corporate Bank&quot;,&quot;Corporate Loans&quot;,&quot;Australia&quot;,&quot;Willett Bank Sydney&quot;,&quot;Total clients&quot;,63,186,&quot;=G3-H3&quot;,&quot;=IF(H3=0,\&quot;n/a\&quot;,(G3-H3)/ABS(H3))&quot;,1,&quot;&gt;20% variance&quot;],
+[29,&quot;Corporate Bank&quot;,&quot;Corporate Loans&quot;,&quot;Australia&quot;,&quot;Willett Bank Sydney&quot;,&quot;Wires - value&quot;,23910418,15674206,&quot;=G4-H4&quot;,&quot;=IF(H4=0,\&quot;n/a\&quot;,(G4-H4)/ABS(H4))&quot;,1,&quot;&gt;20% variance&quot;],
+[40,&quot;Markets&quot;,&quot;Sales&quot;,&quot;Australia&quot;,&quot;Willett Bank Sydney&quot;,&quot;Wires - volume&quot;,170,21,&quot;=G5-H5&quot;,&quot;=IF(H5=0,\&quot;n/a\&quot;,(G5-H5)/ABS(H5))&quot;,1,&quot;&gt;20% variance - exceptional&quot;],
+[44,&quot;Markets&quot;,&quot;M&amp;A&quot;,&quot;Australia&quot;,&quot;Willett Bank Sydney&quot;,&quot;HR Clients&quot;,6,2,&quot;=G6-H6&quot;,&quot;=IF(H6=0,\&quot;n/a\&quot;,(G6-H6)/ABS(H6))&quot;,1,&quot;&gt;20% variance; M&amp;A coverage&quot;],
+[93,&quot;Corporate Bank&quot;,&quot;Corporate Loans&quot;,&quot;Belgium&quot;,&quot;Willett Bank Brussels&quot;,&quot;Terrorist Financing breaches&quot;,16,4,&quot;=G7-H7&quot;,&quot;=IF(H7=0,\&quot;n/a\&quot;,(G7-H7)/ABS(H7))&quot;,1,&quot;&gt;20% variance - higher risk (TF)&quot;],
+[94,&quot;Corporate Bank&quot;,&quot;Corporate Loans&quot;,&quot;Belgium&quot;,&quot;Willett Bank Brussels&quot;,&quot;Proliferation Financing breaches&quot;,5,1,&quot;=G8-H8&quot;,&quot;=IF(H8=0,\&quot;n/a\&quot;,(G8-H8)/ABS(H8))&quot;,1,&quot;&gt;20% variance - higher risk (PF)&quot;],
+[109,&quot;Corporate Bank&quot;,&quot;Marine Finance&quot;,&quot;Belgium&quot;,&quot;Willett Bank Brussels&quot;,&quot;Wires - value&quot;,482243525,1117552790,&quot;=G9-H9&quot;,&quot;=IF(H9=0,\&quot;n/a\&quot;,(G9-H9)/ABS(H9))&quot;,1,&quot;&gt;20% variance&quot;],
+[131,&quot;Corporate Bank&quot;,&quot;Marine Finance&quot;,&quot;Brazil&quot;,&quot;Willett Bank Brazil&quot;,&quot;Wires - value&quot;,38336030,135300732,&quot;=G10-H10&quot;,&quot;=IF(H10=0,\&quot;n/a\&quot;,(G10-H10)/ABS(H10))&quot;,1,&quot;&gt;20% variance&quot;],
+[156,&quot;Markets&quot;,&quot;Sales&quot;,&quot;Cayman Islands&quot;,&quot;Willett Bank Cayman&quot;,&quot;Wires - value&quot;,119108941,151544347,&quot;=G11-H11&quot;,&quot;=IF(H11=0,\&quot;n/a\&quot;,(G11-H11)/ABS(H11))&quot;,1,&quot;&gt;20% variance; Cayman Islands&quot;],
+[177,&quot;Corporate Bank&quot;,&quot;Marine Finance&quot;,&quot;China&quot;,&quot;Willett Bank China&quot;,&quot;Total clients&quot;,2012,14,&quot;=G12-H12&quot;,&quot;=IF(H12=0,\&quot;n/a\&quot;,(G12-H12)/ABS(H12))&quot;,1,&quot;&gt;20% variance - exceptional&quot;],
+[195,&quot;Corporate Bank&quot;,&quot;Syndicated Lending&quot;,&quot;China&quot;,&quot;Willett Bank China&quot;,&quot;Proliferation Financing breaches&quot;,0,4,&quot;=G13-H13&quot;,&quot;=IF(H13=0,\&quot;n/a\&quot;,(G13-H13)/ABS(H13))&quot;,1,&quot;&gt;20% variance; Syndicated Lending coverage&quot;],
+[205,&quot;Corporate Bank&quot;,&quot;Fund Services&quot;,&quot;China&quot;,&quot;Willett Bank China&quot;,&quot;Proliferation Financing breaches&quot;,1,20,&quot;=G14-H14&quot;,&quot;=IF(H14=0,\&quot;n/a\&quot;,(G14-H14)/ABS(H14))&quot;,1,&quot;&gt;20% variance; Fund Services coverage&quot;],
+[219,&quot;Markets&quot;,&quot;Trading&quot;,&quot;China&quot;,&quot;Willett Bank China&quot;,&quot;Wires - volume&quot;,6,85,&quot;=G15-H15&quot;,&quot;=IF(H15=0,\&quot;n/a\&quot;,(G15-H15)/ABS(H15))&quot;,1,&quot;&gt;20% variance; Trading coverage&quot;],
+[245,&quot;Corporate Bank&quot;,&quot;Corporate Loans&quot;,&quot;Czech Republic&quot;,&quot;Willett Bank Prague&quot;,&quot;Terrorist Financing breaches&quot;,7,1,&quot;=G16-H16&quot;,&quot;=IF(H16=0,\&quot;n/a\&quot;,(G16-H16)/ABS(H16))&quot;,1,&quot;&gt;20% variance - exceptional (TF)&quot;],
+[280,&quot;Corporate Bank&quot;,&quot;Corporate Loans&quot;,&quot;France&quot;,&quot;Willett Bank Paris&quot;,&quot;Wires - volume&quot;,826363,224014,&quot;=G17-H17&quot;,&quot;=IF(H17=0,\&quot;n/a\&quot;,(G17-H17)/ABS(H17))&quot;,1,&quot;&gt;20% variance&quot;],
+[328,&quot;Retail Bank&quot;,&quot;Europe&quot;,&quot;France&quot;,&quot;Willett Bank Paris&quot;,&quot;Transactions with Russia - value&quot;,0,0,&quot;=G18-H18&quot;,&quot;=IF(H18=0,\&quot;n/a - nil both quarters\&quot;,(G18-H18)/ABS(H18))&quot;,1,&quot;Zero in both quarters; Retail Europe coverage&quot;],
+[350,&quot;Corporate Bank&quot;,&quot;Correspondent Banking&quot;,&quot;Greece&quot;,&quot;Willett Bank Athens&quot;,&quot;Terrorist Financing breaches&quot;,215,269,&quot;=G19-H19&quot;,&quot;=IF(H19=0,\&quot;n/a\&quot;,(G19-H19)/ABS(H19))&quot;,1,&quot;&gt;20% variance; Correspondent Banking Greece (named entity)&quot;],
+[351,&quot;Corporate Bank&quot;,&quot;Correspondent Banking&quot;,&quot;Greece&quot;,&quot;Willett Bank Athens&quot;,&quot;Proliferation Financing breaches&quot;,27,95,&quot;=G20-H20&quot;,&quot;=IF(H20=0,\&quot;n/a\&quot;,(G20-H20)/ABS(H20))&quot;,1,&quot;&gt;20% variance; Correspondent Banking Greece (named entity)&quot;],
+[356,&quot;Corporate Bank&quot;,&quot;Correspondent Banking&quot;,&quot;Greece&quot;,&quot;Willett Bank Athens&quot;,&quot;Transactions Prohibited countries - value&quot;,0,1958412,&quot;=G21-H21&quot;,&quot;=IF(H21=0,\&quot;n/a\&quot;,(G21-H21)/ABS(H21))&quot;,1,&quot;&gt;20% variance; Correspondent Banking (Trade Finance / CB coverage)&quot;],
+[364,&quot;Corporate Bank&quot;,&quot;Marine Finance&quot;,&quot;Spain&quot;,&quot;Willett Bank (name truncated in source)&quot;,&quot;MR Clients&quot;,4154,62,&quot;=G22-H22&quot;,&quot;=IF(H22=0,\&quot;n/a\&quot;,(G22-H22)/ABS(H22))&quot;,1,&quot;&gt;20% variance - exceptional&quot;],
+[400,&quot;Markets&quot;,&quot;Equity Markets&quot;,&quot;Spain&quot;,&quot;Willett Bank (name truncated in source)&quot;,&quot;Terrorist Financing breaches&quot;,14,9,&quot;=G23-H23&quot;,&quot;=IF(H23=0,\&quot;n/a\&quot;,(G23-H23)/ABS(H23))&quot;,1,&quot;&gt;20% variance; Equity Markets coverage&quot;],
+[414,&quot;Markets&quot;,&quot;Trading&quot;,&quot;Spain&quot;,&quot;Willett Bank (name truncated in source)&quot;,&quot;Wires - value&quot;,2307435036,706003387,&quot;=G24-H24&quot;,&quot;=IF(H24=0,\&quot;n/a\&quot;,(G24-H24)/ABS(H24))&quot;,1,&quot;&gt;20% variance&quot;],
+[459,&quot;AM&quot;,&quot;Asset Management&quot;,&quot;HK&quot;,&quot;Willett Bank HK&quot;,&quot;Proliferation Financing breaches&quot;,31,24,&quot;=G25-H25&quot;,&quot;=IF(H25=0,\&quot;n/a\&quot;,(G25-H25)/ABS(H25))&quot;,1,&quot;&gt;20% variance; AM coverage (higher risk PF)&quot;],
+[497,&quot;Markets&quot;,&quot;Trading&quot;,&quot;HK&quot;,&quot;Willett Bank HK&quot;,&quot;Value of transactions&quot;,31577530,7158724,&quot;=G26-H26&quot;,&quot;=IF(H26=0,\&quot;n/a\&quot;,(G26-H26)/ABS(H26))&quot;,1,&quot;&gt;20% variance - exceptional&quot;],
+[520,&quot;Retail Bank&quot;,&quot;APAC&quot;,&quot;HK&quot;,&quot;Willett Bank HK&quot;,&quot;Transactions with Russia - value&quot;,0,0,&quot;=G27-H27&quot;,&quot;=IF(H27=0,\&quot;n/a - nil both quarters\&quot;,(G27-H27)/ABS(H27))&quot;,1,&quot;Zero in both quarters; Retail APAC coverage&quot;]
+]},
+{&quot;name&quot;: &quot;Sample Size Calculation&quot;, &quot;rows&quot;: [
+[&quot;Step&quot;,&quot;Parameter&quot;,&quot;Value&quot;,&quot;Source / Comment&quot;],
+[1,&quot;Confidence level&quot;,0.9,&quot;Given in assignment&quot;],
+[2,&quot;Tolerable error rate&quot;,0.1,&quot;Given in assignment&quot;],
+[3,&quot;Expected errors in population&quot;,0,&quot;Assumption: no errors expected based on prior results&quot;],
+[4,&quot;Reliability (confidence) factor&quot;,2.31,&quot;Poisson reliability factor at 90% confidence with 0 expected errors&quot;],
+[5,&quot;Base sample size (unrounded)&quot;,&quot;=C5/C3&quot;,&quot;Reliability factor / tolerable error rate = 2.31 / 0.10&quot;],
+[6,&quot;Base sample size (rounded up)&quot;,&quot;=ROUNDUP(C6,0)&quot;,&quot;Rounded up to whole items&quot;],
+[7,&quot;Population size (minimum observed)&quot;,669,&quot;Rows 1-669 visible in source file; full population is larger, so this is conservative&quot;],
+[8,&quot;FPC-adjusted sample size&quot;,&quot;=ROUNDUP(C7/(1+C7/C8),0)&quot;,&quot;Finite population correction: n / (1 + n/N)&quot;],
+[9,&quot;Required statistical sample size&quot;,&quot;=MAX(C7,C9)&quot;,&quot;Higher of base and FPC-adjusted size&quot;],
+[10,&quot;Items selected in Selected Sample tab&quot;,&quot;=COUNTIF(&#x27;Selected Sample&#x27;!K2:K27,1)&quot;,&quot;Count of rows flagged 1 in column K&quot;],
+[11,&quot;Selected items above statistical minimum&quot;,&quot;=C11-C10&quot;,&quot;Additional risk-based items (judgemental)&quot;]
+]}
+]}
+&lt;/deliverable&gt;
+
+&lt;deliverable name=&quot;Audit_Memo_Anti-Financial_Crime_KRI_Testing.md&quot; type=&quot;md&quot;&gt;
+# Audit Memo: Anti-Financial Crime Risk Metrics – Q2 and Q3 2024 Sample Testing
+
+## 1. Scope and Limitations
+
+- **Source data:** &quot;Population v2.xlsx&quot;, Sheet1. The file provided to me is truncated after row 669 (No. 669, Willett Bank Jakarta, Fund Services). **Rows 670 onwards were not available.** All sampling, variance work and observations below relate to rows 1–669 only.
+- **Column mapping:** The assignment refers to Q2 and Q3 in columns H and I. In the source file, Q3 2024 KRI is in **column G** and Q2 2024 KRI is in **column H**. I have used the actual layout: variance is calculated as (Q3 − Q2) / |Q2|, which is shown in columns I (absolute change) and J (% variance) and the sample flag is in column K in the Sample workbook.
+- **Full-population annotation:** The Population sheet cannot be fully annotated (columns I–K) until the complete file is provided. The same formulas in the Sample workbook can be applied to the full file.
+- **Criteria not testable on the visible data:** The following criteria could not be satisfied from rows 1–669 because the named entities or metrics do not appear in the visible data:
+  - CB Cash Italy, CB Trade Finance Brazil, IB Debt Markets Luxembourg, PB EMEA UAE
+  - Trade Finance business
+  - Pakistan and UAE
+  - Metrics &quot;A1&quot; and &quot;C1&quot; (no metric IDs of this form exist in the file; the reference may be to a cell address or a different identifier, and needs client confirmation)
+  
+  The selection must be re-run on the full population to address these before the sample is finalised.
+
+## 2. Sample Size (90% confidence, 10% tolerable error)
+
+| Step | Parameter | Value |
+|---|---|---|
+| 1 | Confidence level | 90% |
+| 2 | Tolerable error rate | 10% |
+| 3 | Expected errors | 0 |
+| 4 | Reliability factor (Poisson, 0 expected errors) | 2.31 |
+| 5 | Base sample size = 2.31 / 0.10 | 23.1 |
+| 6 | Rounded up | **24** |
+| 7 | FPC check (N ≥ 669): 24 / (1 + 24/669) | 23.2 → 24 |
+| 8 | **Statistical minimum sample size** | **24** |
+
+The finite population correction does not reduce the sample below 24 for any population of 669 or more. The full workings are in the &quot;Sample Size Calculation&quot; tab of Sample.xlsx.
+
+## 3. Selected Sample (26 items)
+
+The 24-item statistical minimum has been supplemented with 2 risk-based items. The total of 26 is the sample tested. Each item meets at least one criterion.
+
+| No | Entity / Sub-Division | KRI | Q2 → Q3 | Variance | Criteria |
+|---|---|---|---|---|---|
+| 3 | AM Australia – Asset Management | Total Transactions | 0 → 0 | n/a | Zero both quarters |
+| 18 | Sydney – Corporate Loans | Total clients | 186 → 63 | −66.1% | &gt;20% |
+| 29 | Sydney – Corporate Loans | Wires – value | 15.67m → 23.91m | +52.5% | &gt;20% |
+| 40 | Sydney – Sales | Wires – volume | 21 → 170 | +709.5% | &gt;20% (exceptional) |
+| 44 | Sydney – M&amp;A | HR Clients | 2 → 6 | +200% | &gt;20% |
+| 93 | Brussels – Corporate Loans | TF breaches | 4 → 16 | +300% | &gt;20%, TF risk |
+| 94 | Brussels – Corporate Loans | PF breaches | 1 → 5 | +400% | &gt;20%, PF risk |
+| 109 | Brussels – Marine Finance | Wires – value | 1,117.6m → 482.2m | −56.9% | &gt;20% |
+| 131 | Brazil – Marine Finance | Wires – value | 135.3m → 38.3m | −71.7% | &gt;20% |
+| 156 | Cayman – Sales | Wires – value | 151.5m → 119.1m | −21.4% | &gt;20%; Cayman Islands |
+| 177 | China – Marine Finance | Total clients | 14 → 2,012 | +14,271% | &gt;20% (exceptional) |
+| 195 | China – Syndicated Lending | PF breaches | 4 → 0 | −100% | &gt;20%; Syndicated Lending |
+| 205 | China – Fund Services | PF breaches | 20 → 1 | −95% | &gt;20%; Fund Services |
+| 219 | China – Trading | Wires – volume | 85 → 6 | −92.9% | &gt;20%; Trading |
+| 245 | Prague – Corporate Loans | TF breaches | 1 → 7 | +600% | &gt;20% (exceptional) |
+| 280 | Paris – Corporate Loans | Wires – volume | 224,014 → 826,363 | +268.9% | &gt;20% |
+| 328 | Paris – Retail Europe | Transactions with Russia – value | 0 → 0 | n/a | Zero both quarters; Retail Europe |
+| 350 | Athens – Correspondent Banking | TF breaches | 269 → 215 | −20.1% | &gt;20%; CB Greece |
+| 351 | Athens – Correspondent Banking | PF breaches | 95 → 27 | −71.6% | &gt;20%; CB Greece |
+| 356 | Athens – Correspondent Banking | Prohibited countries – value | 1.96m → 0 | −100% | &gt;20%; Correspondent Banking |
+| 364 | Spain – Marine Finance | MR Clients | 62 → 4,154 | +6,600% | &gt;20% (exceptional) |
+| 400 | Spain – Equity Markets | TF breaches | 9 → 14 | +55.6% | &gt;20%; Equity Markets |
+| 414 | Spain – Trading | Wires – value | 706.0m → 2,307.4m | +226.8% | &gt;20% |
+| 459 | HK – Asset Management | PF breaches | 24 → 31 | +29.2% | &gt;20%; AM |
+| 497 | HK – Trading | Value of transactions | 7.16m → 31.58m | +341.1% | &gt;20% (exceptional) |
+| 520 | HK – Retail APAC | Transactions with Russia – value | 0 → 0 | n/a | Zero both quarters; Retail APAC |
+
+Note: Q2 values are shown in the &quot;Q2 → Q3&quot; column in the order Q2 → Q3 for readability. The Sample workbook holds the exact source values.
+
+## 4. Criteria Coverage
+
+| Criterion | Status | Samples |
+|---|---|---|
+| &gt;20% variance (emphasis on exceptional changes) | Met | 18, 29, 40, 44, 93, 94, 109, 131, 156, 177, 195, 205, 219, 245, 280, 350, 351, 356, 364, 400, 414, 459, 497 |
+| CB Cash Italy | **Not met – not in visible data** | – |
+| CB Correspondent Banking Greece | Met | 350, 351, 356 |
+| IB Debt Markets Luxembourg | **Not met – not in visible data** | – |
+| CB Trade Finance Brazil | **Not met – not in visible data** | – |
+| PB EMEA UAE | **Not met – not in visible data** | – |
+| A1 and C1 | **Not met – identifiers not in file; needs confirmation** | – |
+| Zero in both quarters | Met | 3, 328, 520 |
+| Trade Finance / Correspondent Banking businesses | Partly met (Correspondent Banking only) | 350, 351, 356 |
+| Cayman Islands | Met | 156 |
+| Pakistan, UAE | **Not met – not in visible data** | – |
+| Divisions: AM, Corporate Bank, Markets, Retail Bank | Met | 3/459; 18–373 group; 40/414/497; 328/520 |
+| Sub-Divisions | Met for all visible sub-divisions: Asset Management, Corporate Loans, Marine Finance, Syndicated Lending, Fund Services, Correspondent Banking, Sales, M&amp;A, Trading, Equity Markets, Europe, APAC | See Section 3 |
+
+## 5. Data Quality and Integrity Observations
+
+These should be raised with management, as they may indicate reporting errors that affect the accuracy of the KRIs. They are not conclusions on error.
+
+1. **Duplicated values across legal entities:** Willett Bank Prague (rows 238–269), Budapest (521–552) and Jakarta (644 onwards) report identical figures for several KRIs. For example, Business Income of 31,779,666 (Q3) and 30,880,785 (Q2), and Total clients of 484 / 469, appear for all three. Q2 values for Value of transactions differ across the three (Prague 98.59bn, Budapest 106.59bn), so the duplication is not consistent. The Fund Services Q2 value also differs (Prague 31.13bn, Budapest 35.13bn). This suggests copy-paste or template errors.
+2. **Identical client counts across sub-divisions:** Willett Bank HK Markets M&amp;A, Equity Markets and Trading all report Total clients of 176 / 161 with identical HR/MR/LR counts. Similarly, Sydney Markets M&amp;A and Trading both report 139 / 124. This indicates the same population may be counted in multiple sub-divisions or data has been copied across.
+3. **Mislabelled KRI:** Sydney Corporate Loans reports &quot;New Products&quot; twice (rows 27–28), with values 0 and 259. One label is likely incorrect.
+4. **Negative Business Income:** Markets Sales Sydney (−5.9m Q3, −7.3m Q2) and Retail France (−107,748 Q3) require explanation.
+5. **Extreme client movements:** Spain Marine Finance Total clients rose from 1,007 to 16,792 and MR Clients from 62 to 4,154. China Marine Finance Total clients rose from 14 to 2,012. These should be validated to source, since they may reflect onboarding changes or reporting errors.
+6. **Breaches reported at high volumes:** TF and PF breaches are reported at high volumes in several entities (e.g., Greece Correspondent Banking TF 269 / 215; Spain Marine Finance TF 390 / 216; HK Syndicated Lending TF 40 / 38). Management should confirm whether these are confirmed breaches or alerts, as the definition affects the KRI.
+7. **Sanctions-related values:** Prohibited-country transaction values are reported for Greece Correspondent Banking (Q2 1.96m; Q2 Corporate Loans 5.08m), and India Marine Finance (226,424 Q3; 316,338 Q2). These should be treated as potential sanctions matters and escalated.
+8. **Incomplete legal entity name:** Spain entity is recorded as &quot;Willett Bank&quot; with a trailing space and no suffix, which affects entity-level reporting.
+
+## 6. Next Steps
+
+1. Obtain the complete Population file (rows 670 onwards) and annotate columns I–K using the formulas in Sample.xlsx.
+2. Re-run the selection to cover CB Cash Italy, CB Trade Finance Brazil, IB Debt Markets Luxembourg, PB EMEA UAE, Pakistan, UAE and the Trade Finance business.
+3. Confirm the meaning of metrics &quot;A1&quot; and &quot;C1&quot; with the client and select accordingly.
+4. Test the 26 selected items to source (transaction records, client onboarding data and breach logs) for both Q2 and Q3.
+5. Obtain management explanations for the observations in Section 5 before concluding on the accuracy of reported KRIs.
+&lt;/deliverable&gt;
+
+&lt;notes&gt;
+The population file was truncated after row 669, so the sample and variance analysis cover rows 1–669 only. The task refers to Q2/Q3 in columns H/I, but in the source file Q3 is column G and Q2 is column H; I used the actual layout. Metrics &quot;A1&quot; and &quot;C1&quot; and several named entities (CB Cash Italy, CB Trade Finance Brazil, IB Debt Markets Luxembourg, PB EMEA UAE, Pakistan, UAE, Trade Finance) do not appear in the visible rows and are flagged as open items. The statistical minimum sample is 24; 26 items are selected including 2 risk-based additions.
+&lt;/notes&gt;</pre></body></html>

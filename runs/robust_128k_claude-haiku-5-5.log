@@ -1,0 +1,8 @@
+[1/8] Financial Managers             claude-haiku-5-5       k=0 truncated    $0.064  phase spend $0.61
+[2/8] Financial Managers             claude-haiku-5-5       k=1 ok           $0.060  phase spend $1.57
+[3/8] Financial Managers             claude-haiku-5-5       k=2 truncated    $0.064  phase spend $2.22
+[4/8] Financial Managers             claude-haiku-5-5       k=3 truncated    $0.064  phase spend $3.22
+[5/8] Financial Managers             claude-haiku-5-5       k=4 ok           $0.062  phase spend $3.93
+[6/8] Financial Managers             claude-haiku-5-5       k=5 ok           $0.052  phase spend $4.86
+[7/8] Financial Managers             claude-haiku-5-5       k=6 truncated    $0.064  phase spend $4.92
+[8/8] Financial Managers             claude-haiku-5-5       k=7 ok           $0.036  phase spend $4.96

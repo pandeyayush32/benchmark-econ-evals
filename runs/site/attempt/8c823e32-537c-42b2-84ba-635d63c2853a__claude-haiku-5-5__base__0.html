@@ -1,0 +1,1850 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First-Line Supervisors of Police and Detectives attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>First-Line Supervisors of Police and Detectives · claude-haiku-5-5 · attempt 0</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.008 · in 1188 + cached 0 · out 16152 · 73s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.94 · penalties hit: 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+3</td><td>Creates the document as a PDF file.</td><td class=ok>pass</td><td class=mut>File ext .pdf, 20 pages</td></tr>
+<tr><td class=num>+3</td><td>Includes a header section with title.</td><td class=ok>pass</td><td class=mut>Section: GM 4.42 Unmanned Aircraft Systems (UAS) Operations</td></tr>
+<tr><td class=num>+3</td><td>Includes a space to identify Office with Primary Responsibility in the header.</td><td class=ok>pass</td><td class=mut>Responsible Office ... Office of the Chief of Police, Air Support Unit (ASU)</td></tr>
+<tr><td class=num>+3</td><td>Shows an Effective Date in the header.</td><td class=ok>pass</td><td class=mut>Effective Date: [To be set upon approval]</td></tr>
+<tr><td class=num>+4</td><td>Includes a section focused on the topic of &quot;Purpose&quot;.</td><td class=ok>pass</td><td class=mut>I. PURPOSE</td></tr>
+<tr><td class=num>+4</td><td>Includes a section focused on the topic of &quot;Policy&quot;.</td><td class=ok>pass</td><td class=mut>II. POLICY</td></tr>
+<tr><td class=num>+4</td><td>Includes a Definitions section.</td><td class=ok>pass</td><td class=mut>IV. DEFINITIONS</td></tr>
+<tr><td class=num>+4</td><td>Includes a section focused on the topic of &quot;Authorized Uses&quot;.</td><td class=ok>pass</td><td class=mut>VI. OPERATIONAL USE CASES AND AUTHORIZATION ... E. Other Authorized Uses</td></tr>
+<tr><td class=num>+4</td><td>Includes a section focused on the topic of &quot;Prohibited Uses&quot;.</td><td class=ok>pass</td><td class=mut>XII. PROHIBITED USES</td></tr>
+<tr><td class=num>+4</td><td>Includes a section focused on the topic of &quot;Operational Guidance&quot;.</td><td class=ok>pass</td><td class=mut>VII. OPERATIONAL GUIDANCE</td></tr>
+<tr><td class=num>+4</td><td>Includes a section focused on the topic of &quot;Training&quot;.</td><td class=ok>pass</td><td class=mut>IX. TRAINING AND CERTIFICATION</td></tr>
+<tr><td class=num>+5</td><td>States under &quot;Purpose&quot; that the procedure authorizes and regulates the use of drones (UAS) for law enforcement operations.</td><td class=ok>pass</td><td class=mut>This procedure establishes the authority, requirements, and limitations governing the operation of Department Unmanned Aircraft Systems (UAS), commonly referred to as drones, for law enforcement purposes.</td></tr>
+<tr><td class=num>+5</td><td>States under &quot;Purpose&quot; that UAS will enhance community safety.</td><td class=ok>pass</td><td class=mut>Their purpose is to protect life, reduce risk to officers and the public</td></tr>
+<tr><td class=num>+5</td><td>States under &quot;Purpose&quot; that UAS will replace or supplement the use of police helicopters.</td><td class=ok>pass</td><td class=mut>The Department deploys UAS as a supplement to, and in appropriate cases a substitute for, manned police helicopter operations.</td></tr>
+<tr><td class=num>+5</td><td>States under &quot;Policy&quot; that UAS deployment must be in accordance with FAA regulations.</td><td class=ok>pass</td><td class=mut>Members shall comply with all FAA requirements at all times.</td></tr>
+<tr><td class=num>+5</td><td>States under &quot;Policy&quot; that UAS deployment must be in accordance with federal and state regulations.</td><td class=ok>pass</td><td class=mut>a conflict exists between this procedure and an FAA regulation or a federal or state law</td></tr>
+<tr><td class=num>+5</td><td>States under &quot;Policy&quot; that UAS deployment emphasizes rapid response.</td><td class=ok>pass</td><td class=mut>Provide early aerial visual information to responding officers and incident commanders</td></tr>
+<tr><td class=num>+5</td><td>States under &quot;Policy&quot; that UAS deployment emphasizes tactical utility.</td><td class=ok>pass</td><td class=mut>Support tactical team operations under GM 4.10 and GM 4.15</td></tr>
+<tr><td class=num>+5</td><td>Includes high-risk calls for service involving firearms as an Authorized Use for UAS.</td><td class=ok>pass</td><td class=mut>UAS may supplement or replace helicopter response to high-risk calls for service involving firearms</td></tr>
+<tr><td class=num>+5</td><td>Includes strategic staging throughout the city for the purpose of rapid response as an Authorized Use for UAS.</td><td class=ok>pass</td><td class=mut>UAS shall be strategically staged or airborne throughout the City to obtain aerial visuals before ground officers arrive</td></tr>
+<tr><td class=num>+5</td><td>Indicates that UAS deployment may reduce the need for high-speed ground pursuit.</td><td class=ok>pass</td><td class=mut>Maintain visual contact with the suspect vehicle, reducing the need for close-following pursuits</td></tr>
+<tr><td class=num>+5</td><td>States that UAS usage in tactical operations will continue under current tactical standard operating procedures (SOPs).</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+5</td><td>States that the Unmanned Aerial Systems (UAS) Deployment Policy will expand, but not replace, the standard operating procedures (SOPs) of UAS usage in tactical operations.</td><td class=ok>pass</td><td class=mut>This section expands upon existing UAS support for tactical operations.</td></tr>
+<tr><td class=num>+5</td><td>States that the policy authorizes and regulates the operational use of UAS by Police for law enforcement operations.</td><td class=ok>pass</td><td class=mut>establishes the authority, requirements, and limitations governing the operation of Department Unmanned Aircraft Systems (UAS)</td></tr>
+<tr><td class=num>+5</td><td>States that UAS are intended to supplement or replace police helicopters.</td><td class=ok>pass</td><td class=mut>UAS may supplement or replace helicopter response</td></tr>
+<tr><td class=num>+5</td><td>References community safety as a key emphasis.</td><td class=ok>pass</td><td class=mut>Enhance officer and public safety during high-risk and emergency incidents</td></tr>
+<tr><td class=num>+2</td><td>Employs numbered and lettered subsections within main sections for organization.</td><td class=ok>pass</td><td class=mut>3. Authorization. a. The Watch Commander or Incident Commander may authorize an immediate launch</td></tr>
+<tr><td class=num>+1</td><td>Formats the document with section headers using consistent formatting throughout.</td><td class=ok>pass</td><td class=mut>I. PURPOSE ... II. POLICY ... III. LEGAL BASIS AND OPERATING AUTHORITY</td></tr>
+<tr><td class=num>+1</td><td>Displays page numbers in &quot;Page X of Y&quot; format at the bottom of each page.</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>Includes &quot;Police Department GENERAL MANUAL&quot; header on each page.</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>Presents definitions in quotation marks followed by explanatory text.</td><td class=bad>fail</td><td class=mut>Air Support Unit (ASU) | The organizational component responsible for the Department&#x27;s aviation assets</td></tr>
+<tr><td class=num>+5</td><td>Overall formatting and style of the deliverable</td><td class=ok>pass</td><td class=mut>Professional multi-section policy with tables, appendices, and consistent numbering</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>8c823e32-537c-42b2-84ba-635d63c2853a__claude-haiku-5-5__base__0__0__LPD_GM_Drone_UAS_Operations_Policy.pdf</b> <span class=mut>{&quot;ext&quot;: &quot;.pdf&quot;, &quot;bytes&quot;: 45045, &quot;pages&quot;: 20, &quot;chars&quot;: 41730}</span></div><pre>LINCOLN POLICE DEPARTMENT
+
+GENERAL MANUAL
+
+Section: GM 4.42 Unmanned Aircraft Systems (UAS) Operations Status: DRAFT for Internal Review
+Effective Date: [To be set upon approval] Supersedes: None (new procedure)
+
+Item
+
+Title
+
+Referenced Files
+
+Responsible Office
+
+Related Procedures
+
+---
+
+I. PURPOSE
+
+Detail
+
+Unmanned Aircraft Systems (UAS) Operations:
+Rapid Response, High-Risk Emergency
+Deployment, Pursuit Support, and Tactical
+Integration
+
+14 CFR Part 107 (Small Unmanned Aircraft
+Systems); 14 CFR Part 89 (Remote
+Identification); 14 CFR Part 91 (General
+Operating and Flight Rules, including public
+aircraft provisions); 49 U.S.C. § 40102(a)(41)
+and § 40125 (public aircraft definitions); FAA
+Reauthorization Act of 2018, § 2209; FAA
+Certificates of Waiver or Authorization and
+LAANC authorizations as issued; GM 2.10 (Use
+of Force); GM 2.14 (Pursuit Operations); GM
+3.05 (Evidence and Property); GM 4.10 (Critical
+Incident and Tactical Team Activation); GM 5.20
+(Records Retention and Public Records
+Requests); applicable state statutes governing
+law enforcement aerial surveillance and data
+retention (see Section III, Legal Basis)
+
+Office of the Chief of Police, Air Support Unit
+(ASU) (Program Administration); Policy
+Development Unit (Policy Maintenance); Office
+of Legal Affairs (Legal Review)
+
+GM 2.10 Use of Force; GM 2.14 Vehicle Pursuit
+Operations; GM 4.10 Critical Incident and
+Tactical Activation; GM 4.15 Hostage and
+Barricade Incidents; GM 3.05 Evidence and
+Property; GM 5.20 Records Retention; GM 5.31
+Body-Worn Camera and Digital Recording
+Systems; GM 6.02 Privacy and Civil Liberties
+Protections
+
+1. This procedure establishes the authority, requirements, and limitations governing the operation of
+Department Unmanned Aircraft Systems (UAS), commonly referred to as drones, for law enforcement
+purposes.
+
+2. The Department deploys UAS as a supplement to, and in appropriate cases a substitute for, manned
+police helicopter operations. UAS are intended to deliver rapid aerial situational awareness to officers
+responding to calls for service, particularly those involving firearms, active threats, missing persons,
+and fleeing suspects. Their purpose is to protect life, reduce risk to officers and the public, and improve
+decision-making during time-sensitive incidents.
+
+3. This procedure is intended to ensure that all UAS operations are:
+
+a. Conducted lawfully, under FAA regulations and applicable federal, state, and local law;
+
+b. Limited to legitimate public safety purposes;
+
+c. Conducted with respect for the privacy, civil rights, and civil liberties of members of the
+community; and
+
+d. Documented, supervised, and subject to independent audit.
+
+4. Nothing in this procedure expands the authority of any member to take enforcement action beyond
+what is otherwise authorized by law and Department policy.
+
+---
+
+II. POLICY
+
+1. It is the policy of the Department to use UAS only in support of authorized public safety missions, and
+only by personnel who are certified, trained, and assigned in accordance with this procedure.
+
+2. UAS shall be employed to:
+
+a. Provide early aerial visual information to responding officers and incident commanders;
+
+b. Enhance officer and public safety during high-risk and emergency incidents;
+
+c. Support the apprehension of suspects in vehicle pursuits when the use is consistent with GM
+2.14;
+
+d. Support tactical team operations under GM 4.10 and GM 4.15; and
+
+e. Assist in search and rescue, disaster response, traffic collision documentation, and crime scene
+documentation, as authorized in Section VI.
+
+3. UAS shall be operated with the principle that the dignity, privacy, and constitutional rights of all
+persons are paramount. UAS are not to be used for general surveillance, for monitoring of lawful
+political, religious, or social activity, or for any purpose based on a person&#x27;s race, ethnicity, national
+origin, religion, gender, sexual orientation, disability, or political affiliation.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+4. Members shall comply with all FAA requirements at all times. Where a conflict exists between this
+procedure and an FAA regulation or a federal or state law, the more restrictive requirement shall
+control, and the conflict shall be reported immediately to the Air Support Unit Commander and the
+Office of Legal Affairs.
+
+---
+
+III. LEGAL BASIS AND OPERATING AUTHORITY
+
+1. Federal Aviation Administration Authority.
+
+a. Department UAS operate as public aircraft when operated by a governmental entity for
+governmental function, consistent with 49 U.S.C. § 40102(a)(41) and § 40125. Public aircraft status
+does not exempt the Department from FAA safety requirements, airspace restrictions, or the
+prohibition on careless or reckless operation.
+
+b. Department UAS shall be operated under 14 CFR Part 107 where the Department elects to
+comply with Part 107 as a matter of policy, which is the Department&#x27;s default standard. Any
+operation that deviates from Part 107 requires prior written approval from the Air Support Unit
+Commander and documented authorization from the FAA (for example, a Certificate of Waiver or
+Authorization, or a waiver under 14 CFR Part 107).
+
+c. All Department UAS shall comply with 14 CFR Part 89 (Remote Identification of Unmanned
+Aircraft). Remote ID broadcast shall remain active during all flight operations unless the FAA has
+authorized an exception for a specific operation.
+
+d. Flight operations in controlled airspace shall be conducted only after authorization through
+LAANC or a direct FAA authorization, except where the FAA has granted an emergency deviation
+under 14 CFR Part 107.21 for a situation requiring immediate action to protect life or property.
+
+e. Members shall comply with all Temporary Flight Restrictions (TFRs), NOTAMs, and critical
+infrastructure restrictions, including those established under Section 2209 of the FAA
+Reauthorization Act of 2018. Any flight within a restricted area shall be made only under a written
+authorization from the FAA.
+
+2. Constitutional Standards.
+
+a. Aerial observation from lawfully navigable airspace of areas visible to the public is generally not a
+search under the Fourth Amendment (see *California v. Ciraolo*, 476 U.S. 207 (1986); *Florida v.
+Riley*, 488 U.S. 445 (1989)). However, the Department recognizes that sustained, persistent, or
+technologically enhanced aerial surveillance may raise constitutional concerns (see *Carpenter v.
+United States*, 585 U.S. 296 (2018); *Kyllo v. United States*, 533 U.S. 27 (2001); *United States v.
+Jones*, 565 U.S. 400 (2012)).
+
+b. For this reason, members shall not use UAS to conduct sustained surveillance of an individual or
+a residence for investigative purposes without first consulting the Office of Legal Affairs and
+obtaining a search warrant or other legally required authorization.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+c. Members shall not use UAS sensors, including thermal imaging, facial recognition, or other
+biometric analytics, to see into areas where a reasonable expectation of privacy exists (such as the
+interior of a home) absent a warrant or a recognized exception, such as exigent circumstances or
+consent.
+
+3. State and Local Law.
+
+a. Members shall comply with all applicable state statutes governing law enforcement use of
+unmanned aircraft, including any restrictions on warrantless aerial surveillance, data retention
+periods, notice requirements, and reporting obligations.
+
+b. The Office of Legal Affairs shall maintain a current compendium of applicable state and local
+requirements and shall review this procedure at least annually to confirm continued compliance.
+
+---
+
+IV. DEFINITIONS
+
+For the purposes of this procedure, the following terms shall have the meanings listed below:
+
+Term
+
+Definition
+
+Air Support Unit (ASU)
+
+Authorized Pilot (Remote Pilot in Command,
+RPIC)
+
+Visual Observer (VO)
+
+Drone as First Responder (DFR)
+
+Emergency Deployment
+
+The organizational component responsible for
+the Department&#x27;s aviation assets, including
+helicopters and UAS, and for program
+administration of this procedure.
+
+A Department member who holds a current FAA
+Remote Pilot Certificate under 14 CFR Part 107
+(or equivalent), has completed Department
+certification under Section IX, and is authorized
+to act as pilot in command of a Department UAS.
+
+A trained member who assists the RPIC by
+maintaining visual awareness of the UAS,
+surrounding airspace, persons, and hazards, as
+required under 14 CFR Part 107 when visual line
+of sight is not maintained by the RPIC alone.
+
+A program model in which UAS are staged at
+fixed or mobile locations and launched in
+response to calls for service to provide aerial
+visuals before ground units arrive.
+
+A UAS launch in response to an event that
+presents an imminent threat of death or serious
+bodily injury to any person, or an imminent threat
+to critical infrastructure, where delay would
+materially increase risk.
+
+(cid:127)
+(cid:127)
+(cid:127)
+Term
+
+Definition
+
+Exigent Circumstances
+
+Operational Area
+
+Public Aircraft Operation
+
+Pursuit Support
+
+Remote ID
+
+Sensitive Area
+
+Tactical Support
+
+UAS Coordinator
+
+UAS Deployment Log
+
+---
+
+Circumstances that would lead a reasonable
+officer to believe that immediate action is
+necessary to prevent imminent danger to life or
+serious damage to property, to prevent escape,
+or to prevent destruction of evidence.
+
+The geographic area within which a UAS flight is
+planned and authorized, including the flight path,
+staging location, and a buffer for emergency
+landing.
+
+An operation of a UAS by a governmental entity
+for a governmental function, as defined in 49
+U.S.C. § 40102(a)(41) and § 40125.
+
+UAS operations conducted in conjunction with a
+vehicle pursuit authorized under GM 2.14, for the
+purpose of providing aerial observation to assist
+in safe apprehension and reduce risk to the
+public.
+
+The broadcast of identification and location
+information by an unmanned aircraft, as required
+under 14 CFR Part 89.
+
+Any location where heightened privacy
+expectations exist, including residences, medical
+facilities, places of worship, schools (during
+active hours), courthouses, and locations
+associated with protected activity.
+
+UAS operations performed to support a SWAT
+or tactical team activation under GM 4.10,
+including reconnaissance, perimeter overwatch,
+and real-time intelligence.
+
+The sworn supervisor designated by the ASU
+Commander to manage day-to-day UAS
+program operations, certification records, and
+compliance inspections.
+
+The official electronic record of every UAS flight,
+as defined in Section VIII.
+
+V. AUTHORIZED USERS AND PROGRAM ROLES
+
+1. Program Administration.
+
+a. The Chief of Police shall approve the UAS program, its budget, and any expansion of mission
+authority.
+
+(cid:127)
+b. The Air Support Unit Commander shall be responsible for overall program administration, flight
+authorization standards, equipment inventory, airspace compliance, and annual reporting.
+
+c. The UAS Coordinator shall maintain certification records, conduct monthly flight audits, track
+maintenance, and report to the ASU Commander.
+
+2. Authorized Personnel.
+
+a. Only the following personnel may operate Department UAS:
+
+(1) Sworn members and civilian employees who have completed the training and certification in
+Section IX and hold current authorization from the ASU Commander;
+
+(2) Remote Pilots in Command who hold a current FAA Remote Pilot Certificate; and
+
+(3) Visual Observers who have completed Department VO training.
+
+b. Only personnel designated as RPIC may control the flight of a UAS.
+
+c. Personnel who are not certified may be permitted to observe a UAS operation only with the
+approval of the RPIC and the ASU Commander, and shall not operate any flight controls.
+
+3. Supervisory Authority.
+
+a. A Flight Supervisor shall be a sergeant or higher-ranking member assigned to the ASU or
+tactical team who has completed UAS supervisor training. The Flight Supervisor has authority to
+approve or terminate any UAS flight.
+
+b. For Emergency Deployments and Pursuit Support, the on-duty Watch Commander or Incident
+Commander may authorize a launch pending confirmation by a Flight Supervisor, as provided in
+Section VI.
+
+4. Civilian Support. Civilian technicians may perform maintenance, battery management, software
+updates, and data management under the direct supervision of the UAS Coordinator. Civilian personnel
+shall not perform operational flights unless they are also certified under Section IX.
+
+---
+
+VI. OPERATIONAL USE CASES AND AUTHORIZATION
+
+A. Primary Use Case: High-Risk Emergency Deployment
+
+1. Purpose. UAS may supplement or replace helicopter response to high-risk calls for service involving
+firearms, active threats, barricaded persons, hostage situations, armed suspects, and officer-in-danger
+incidents.
+
+2. Criteria for Deployment. A UAS may be deployed under this section when at least one of the
+following is present:
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+a. Credible reports of an armed person, active shooter, or person threatening to use a firearm or
+explosive;
+
+b. A barricade, hostage, or suicidal person with access to a firearm;
+
+c. An officer requests aerial support due to a threat to officer safety;
+
+d. A reported crime in progress involving serious violence where aerial observation is likely to
+reduce risk; or
+
+e. Other circumstances where the Incident Commander reasonably determines that aerial
+observation will materially reduce risk to life.
+
+3. Authorization.
+
+a. The Watch Commander or Incident Commander may authorize an immediate launch on the
+basis of the information then known.
+
+b. A Flight Supervisor shall be notified as soon as practicable and shall review the deployment
+within the same shift.
+
+c. The authorization, the basis for it, and the time of launch shall be recorded in the UAS
+Deployment Log.
+
+4. Operational Requirements.
+
+a. The RPIC shall maintain the UAS at an altitude and standoff distance that minimizes disruption
+to persons and property and does not interfere with officers, tactical positions, or emergency
+responders.
+
+b. The UAS shall not be used as a delivery or weapon platform, nor for any purpose that could
+reasonably be expected to cause injury.
+
+c. Live video shall be transmitted to the Incident Command Post and designated tactical personnel.
+Transmission to other parties shall be limited to those with a need to know.
+
+d. Where the subject is believed to be inside a structure, the RPIC shall not use thermal or other
+enhanced sensors to view inside the structure unless exigent circumstances exist and the Office of
+Legal Affairs has been notified as soon as practicable.
+
+5. Helicopter Coordination. When a manned helicopter and a UAS are both available, the Incident
+Commander shall determine the appropriate resource based on the nature of the call, the required flight
+duration, distance, weather, and the need for sensor payloads. The ASU shall ensure that UAS and
+helicopter operations are deconflicted at all times.
+
+B. Rapid Response and Drone as First Responder (DFR) Program
+
+1. Purpose. UAS shall be strategically staged or airborne throughout the City to obtain aerial visuals
+before ground officers arrive, reducing response uncertainty and improving officer safety.
+
+2. Staging.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+a. The ASU Commander shall maintain a staging plan identifying UAS launch sites, coverage
+zones, and response priorities based on call data, crime analysis, and population density.
+
+b. Staging locations shall be approved by the Office of Legal Affairs and reviewed annually.
+
+c. Automated or remote launch from a docking station is permitted only where the system has been
+approved by the ASU Commander, the RPIC is able to take manual control at all times, and the
+flight is performed within an authorized area.
+
+3. Dispatch Criteria. A DFR launch may be requested by the Communications Center for:
+
+a. Priority calls for service, including shots fired, armed persons, and officer-needs-assistance calls;
+
+b. Missing or endangered persons, including children, elderly persons with cognitive impairment,
+and persons at risk of harm;
+
+c. Structure fires, hazardous materials incidents, and disasters, when the Incident Commander
+requests aerial information;
+
+d. Traffic collisions with serious injury or fatality, for documentation and scene management; and
+
+e. Other calls for service approved by the ASU Commander.
+
+4. Limitations.
+
+a. A DFR flight shall not be launched to a call that is not a priority or public safety call without
+supervisor approval.
+
+b. The RPIC shall not follow or track any individual without a lawful basis, and shall not use facial
+recognition or biometric analytics except as authorized in Section X.
+
+c. Flights shall be terminated and the UAS returned to base when the Incident Commander no
+longer requires aerial support, or when weather, airspace, or safety conditions make operations
+unsafe.
+
+5. Ground Officer Responsibilities. Responding officers shall treat UAS observations as a
+supplement to, and not a replacement for, their own observations and risk assessment. Information
+obtained from a UAS shall be communicated by radio or other approved means and shall be verified by
+the officer before action is taken.
+
+C. Vehicle Pursuit Support
+
+1. Purpose. UAS may be deployed during or in anticipation of a vehicle pursuit to:
+
+a. Maintain visual contact with the suspect vehicle, reducing the need for close-following pursuits;
+
+b. Assist in the safe termination of a pursuit, including by identifying safe intercept points and
+conditions;
+
+c. Monitor traffic and pedestrians in the path of the pursuit to reduce risk to the public;
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+d. Assist in locating a suspect vehicle after the pursuit is discontinued, where authorized; and
+
+e. Provide real-time information to the Pursuit Supervisor and dispatch.
+
+2. Pursuit Policy Coordination.
+
+a. UAS support does not change or expand the authority to initiate or continue a vehicle pursuit. All
+pursuits remain governed by GM 2.14.
+
+b. A UAS may be requested by the Pursuit Supervisor or by the initiating officer. The Pursuit
+Supervisor shall make the decision to launch, subject to availability and the criteria below.
+
+c. The Pursuit Supervisor shall verify that the pursuit remains within the criteria for continuation
+under GM 2.14. The UAS shall not be used to justify continuation of a pursuit that is otherwise
+prohibited.
+
+3. Anticipatory Deployment. A UAS may be pre-positioned or launched in anticipation of a pursuit
+where:
+
+a. The Department has a known high-risk suspect or vehicle under active investigation and the
+operation is planned;
+
+b. A pre-planned arrest or vehicle stop is scheduled and has been authorized by a supervisor; or
+
+c. A high-risk vehicle stop is in progress and the supervisor anticipates the possibility of flight.
+
+4. Operational Requirements.
+
+a. The RPIC shall maintain a safe standoff distance and shall not fly in a manner that endangers
+persons, vehicles, or other aircraft.
+
+b. The RPIC shall not fly directly over a roadway at a low altitude in a manner that creates a hazard
+to traffic. Altitude shall be maintained in accordance with Part 107 and the flight plan.
+
+c. The UAS shall not be used to direct, guide, or pursue a vehicle through unsafe maneuvers or to
+interfere with traffic control devices.
+
+d. The RPIC shall terminate the flight immediately if the UAS cannot be operated safely, or if the
+continued flight would increase the risk to the public.
+
+5. Documentation. The Pursuit Supervisor shall document UAS involvement in the pursuit report
+required under GM 2.14, including the time of launch and recovery, the flight path, and any
+observations that influenced the outcome.
+
+D. Tactical Team Integration
+
+1. Purpose. This section expands upon existing UAS support for tactical operations. UAS shall be used
+to enhance situational awareness, reduce risk to tactical team members, and support critical
+decision-making during tactical activations under GM 4.10 and GM 4.15.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+2. Activation. A UAS shall be launched in support of a tactical activation only at the request of the
+Tactical Commander or Incident Commander, and with the concurrence of the Flight Supervisor.
+
+3. Roles.
+
+a. Tactical Commander: Determines the tactical objectives for the UAS and approves the flight
+plan.
+
+b. Flight Supervisor: Approves the flight, ensures compliance with airspace and FAA
+requirements, and monitors safety.
+
+c. RPIC: Operates the UAS and is responsible for its safe operation.
+
+d. Visual Observer: Maintains visual awareness and communicates hazards.
+
+e. Intelligence Officer or Designee: Receives and documents data as directed, subject to the
+retention rules in Section X.
+
+4. Permitted Uses. During tactical operations, UAS may be used to:
+
+a. Conduct reconnaissance of the target location, approaches, and exits;
+
+b. Provide overwatch of tactical personnel during movement;
+
+c. Locate and track persons of interest within the operational area, where lawful;
+
+d. Monitor crowd movement and public safety perimeters; and
+
+e. Assist in the safe evacuation or extraction of persons, officers, or civilians.
+
+5. Restrictions.
+
+a. UAS shall not be used to deliver chemical agents, explosives, or other munitions, or to conduct
+any action that constitutes the use of force.
+
+b. UAS shall not be used to see into a residence or other protected space absent a warrant or valid
+exception, except as authorized in Section VI.A.4.d.
+
+c. UAS flight shall not interfere with negotiations, crisis communication, or the operation of any
+negotiator, unless the Tactical Commander determines that the flight is necessary and the
+negotiator has been informed.
+
+6. Coordination. The Tactical Commander shall ensure that UAS operations are integrated into the
+tactical plan, including communication protocols, emergency procedures, and a plan for lost link, low
+battery, and loss of signal.
+
+E. Other Authorized Uses
+
+UAS may also be used, with approval from a Flight Supervisor, for:
+
+a. Search and rescue operations, including missing persons and lost hikers;
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+b. Disaster assessment and emergency management support, as requested by the Office of
+Emergency Management;
+
+c. Traffic collision reconstruction and roadway documentation, where it reduces the time roadways
+are closed;
+
+d. Crime scene documentation and mapping, subject to evidence handling rules in GM 3.05;
+
+e. Training, testing, and maintenance flights conducted in an approved area; and
+
+f. Public event monitoring for public safety, subject to Section VII.E.
+
+---
+
+VII. OPERATIONAL GUIDANCE
+
+A. Pre-Flight Requirements
+
+1. Before each flight, the RPIC shall:
+
+a. Verify the current FAA Remote Pilot Certificate and Department authorization;
+
+b. Confirm airspace authorization (LAANC or FAA waiver) for the planned area, and check for
+TFRs and NOTAMs;
+
+c. Inspect the UAS, batteries, propellers, controller, and payload for damage or malfunction;
+
+d. Confirm that Remote ID is active and functioning;
+
+e. Confirm weather conditions, including wind, visibility, precipitation, and temperature, are within
+the aircraft&#x27;s operating limits and Part 107 requirements;
+
+f. Identify the operational area, emergency landing zones, and nearby persons, structures, roads,
+and aircraft; and
+
+g. Complete the pre-flight checklist and record the results in the UAS Deployment Log.
+
+2. If any item cannot be verified, the flight shall not proceed unless the Flight Supervisor approves a
+deviation in writing, and the deviation is consistent with FAA rules.
+
+B. Flight Conduct
+
+1. The RPIC shall maintain visual line of sight (VLOS) with the UAS at all times, unless operating under
+a waiver or authorization that expressly permits Beyond Visual Line of Sight (BVLOS) operations, in
+which case the requirements of that waiver or authorization shall apply.
+
+2. Unless authorized by the FAA, the RPIC shall:
+
+a. Not fly above 400 feet above ground level, or as otherwise specified by FAA authorization;
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+b. Not fly over persons not participating in the operation, except as permitted by Part 107 or a
+Department-approved waiver;
+
+c. Not fly within controlled airspace without authorization;
+
+d. Not fly within 5 statute miles of an airport without prior approval from the FAA and the airport
+operator;
+
+e. Not operate within a restricted area or TFR without FAA authorization;
+
+f. Not fly in a manner that creates a collision risk with manned aircraft, and yield right of way to all
+manned aircraft;
+
+g. Not operate while impaired by alcohol, drugs, fatigue, or any medical condition that affects safe
+operation; and
+
+h. Not operate at night unless the UAS is equipped with anticollision lighting and the RPIC meets
+the requirements of Part 107 for night operations.
+
+3. The RPIC shall maintain awareness of battery level, signal strength, GPS status, and weather, and
+shall execute the lost-link procedure in the flight plan if communication is interrupted.
+
+4. The RPIC shall keep the Incident Commander or Pursuit Supervisor informed of the UAS&#x27;s status,
+limitations, and expected endurance.
+
+C. Airspace Coordination with Manned Aircraft
+
+1. When a Department helicopter or other manned aircraft is operating in the same area, the ASU shall
+coordinate operations to avoid conflict. The UAS shall yield to all manned aircraft and shall descend,
+hold, or depart as directed by the pilot of the manned aircraft or the Flight Supervisor.
+
+2. Any near-miss, loss of control, or collision between a UAS and a manned aircraft shall be reported
+immediately under Section XI.
+
+D. Privacy, Recording, and Data Handling
+
+1. Recording. UAS flights for public safety purposes shall be recorded unless recording is
+impracticable. The Department shall retain recordings as provided in Section X.
+
+2. Privacy Protections.
+
+a. Members shall minimize the collection of images, audio, and data of persons, places, and
+activities unrelated to the mission. Where practicable, the RPIC shall adjust the camera angle and
+altitude to avoid capturing identifiable images of uninvolved persons inside residences, medical
+facilities, places of worship, and similar sensitive areas.
+
+b. Sensors shall not be pointed into areas of heightened privacy expectation unless authorized
+under this procedure.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+c. Audio recording shall comply with applicable state law regarding consent and interception.
+
+3. Biometric and Analytic Tools. The use of facial recognition, license plate recognition, gait analysis,
+or other biometric or analytic tools on UAS-collected data is prohibited unless:
+
+a. The Chief of Police has approved the specific tool through a written policy amendment following
+public notice and review; and
+
+b. The use is authorized by a warrant or by an exception recognized under law, and documented in
+the case file.
+
+4. Data Security. UAS data shall be stored only on Department systems or approved cloud platforms
+that meet the Department&#x27;s data security standards and CJIS requirements, where applicable.
+Members shall not copy, share, or post UAS data to personal devices or non-Department accounts.
+
+5. Public Notice. The Department shall maintain a publicly accessible description of its UAS program,
+including authorized uses, approximate deployment locations, data retention periods, and the process
+for public comment, consistent with applicable state law and Department transparency commitments.
+
+E. Public Events and Demonstrations
+
+1. UAS shall not be used to monitor, identify, or record persons engaged in lawful assembly, protest, or
+political, religious, or other expressive activity, absent a specific, articulable, and documented threat to
+public safety or a criminal investigation based on individualized suspicion.
+
+2. Where a UAS is used to monitor a public event for crowd management, the Incident Commander
+shall document the public safety purpose, the duration of flight, and the data retention plan.
+
+3. Any UAS operation over a demonstration shall be reviewed by the Office of Legal Affairs within 24
+hours of the event, and the review shall be documented.
+
+F. Post-Flight Requirements
+
+1. After each flight, the RPIC shall:
+
+a. Safely land and power down the UAS, and inspect it for damage;
+
+b. Record flight time, duration, and any incidents in the UAS Deployment Log;
+
+c. Download and secure recorded data according to Section X;
+
+d. Report any malfunction, crash, or unplanned landing to the Flight Supervisor and UAS
+Coordinator immediately; and
+
+e. Return the UAS to its charging and storage location.
+
+2. Any UAS that is involved in a crash, loss of control, or injury event shall be removed from service
+until inspected and cleared by the UAS Coordinator.
+
+G. Evidence and Chain of Custody
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+1. Recordings that document a criminal offense, a use of force, a critical incident, or any other event
+that may be the subject of investigation or litigation shall be treated as evidence under GM 3.05, and
+shall be preserved and logged immediately.
+
+2. The RPIC or assigned member shall complete the chain-of-custody documentation and shall not
+alter, edit, or delete the original recording.
+
+---
+
+VIII. DEPLOYMENT DOCUMENTATION
+
+1. Every UAS flight shall be recorded in the UAS Deployment Log. The log shall include, at a minimum:
+
+a. Date, time, and location of launch and recovery;
+
+b. Name and certificate number of the RPIC, and the names of the VO and Flight Supervisor;
+
+c. Unit and incident or case number;
+
+d. Basis for deployment (for example, Emergency Deployment, DFR call, Pursuit Support, Tactical,
+or other authorized use);
+
+e. Airspace authorization reference;
+
+f. Flight duration, maximum altitude, and flight area;
+
+g. Pre-flight inspection results;
+
+h. Any incident, malfunction, or deviation from this procedure; and
+
+i. Data retention category and storage location.
+
+2. Each incident report that involves UAS support shall note the UAS involvement and the case or
+incident number.
+
+3. Logs shall be retained as provided in GM 5.20.
+
+---
+
+IX. TRAINING AND CERTIFICATION
+
+1. Initial Training. Before operating any Department UAS, a member shall complete:
+
+a. An FAA Part 107 Remote Pilot Certificate (or equivalent), obtained and maintained in
+accordance with federal requirements;
+
+b. Department UAS Operator Course, including:
+
+(1) Aircraft systems, limitations, and maintenance;
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(2) Airspace classification, LAANC, TFRs, and FAA waiver procedures;
+
+(3) Emergency procedures, including lost link, low battery, and manned aircraft conflict;
+
+(4) Privacy, civil liberties, and data handling requirements;
+
+(5) Evidence handling and chain of custody;
+
+(6) Coordination with tactical, patrol, and pursuit operations; and
+
+(7) Scenario-based flight evaluations.
+
+c. Successful completion of a practical flight evaluation administered by the UAS Coordinator.
+
+2. Recurrent Training. Each certified member shall complete:
+
+a. Annual recurrent training on this procedure, applicable state law, FAA changes, and Department
+updates;
+
+b. Quarterly flight proficiency requirements, as established by the ASU Commander; and
+
+c. Any additional training required by changes in equipment or by a serious incident review.
+
+3. Supervisor Training. Flight Supervisors shall complete a supervisor course covering authorization
+standards, risk assessment, incident command integration, and review of UAS data.
+
+4. Visual Observer Training. VOs shall complete a training course covering airspace awareness,
+communication with the RPIC, hazard identification, and emergency procedures.
+
+5. Decertification. A certification shall be suspended or revoked for:
+
+a. Lapse or revocation of the FAA Remote Pilot Certificate;
+
+b. Failure to complete required training;
+
+c. A serious safety violation or accident caused by the member; or
+
+d. A substantiated violation of Section XII.
+
+6. Records. The UAS Coordinator shall maintain training and certification records for each authorized
+member.
+
+---
+
+X. DATA RETENTION, RECORDS, AND PUBLIC REQUESTS
+
+1. Retention Categories. UAS recordings shall be classified and retained as follows, subject to any
+longer period required by law, by evidence rules, or by a litigation hold:
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+Category
+
+Description
+
+Retention Period
+
+Category A: Evidentiary
+
+Category B: Operational
+Incident
+
+Category C: Training and
+Maintenance
+
+Recordings related to an arrest,
+criminal investigation, use of
+force, critical incident, or
+complaint
+
+Recordings from a call for
+service or tactical operation
+with no evidentiary value
+
+Recordings made during
+training, testing, or
+maintenance flights
+
+Retained per GM 3.05 and
+applicable evidence schedules
+
+[30] days, unless extended by
+supervisor or by law
+
+[30] days, or as needed for
+training review
+
+Category D: No Recording
+
+Flights where recording was
+not made
+
+Log entry only
+
+*Note: Bracketed retention periods are subject to confirmation by the Office of Legal Affairs against
+applicable state law.*
+
+2. Access. Access to UAS recordings shall be limited to authorized personnel with a legitimate
+operational or investigative need. Each access shall be logged.
+
+3. Audit. The UAS Coordinator shall conduct monthly audits of access logs and retention compliance.
+Results shall be reported quarterly to the ASU Commander.
+
+4. Public Records Requests. Requests for UAS recordings or logs shall be processed under GM 5.20
+and applicable public records law. Recordings containing protected or private information shall be
+redacted as required by law.
+
+---
+
+XI. OVERSIGHT, REPORTING, AND ACCOUNTABILITY
+
+1. Immediate Reporting. The RPIC or Flight Supervisor shall notify the ASU Commander immediately,
+and the Watch Commander as soon as practicable, of:
+
+a. Any crash, collision, or loss of control of a UAS;
+
+b. Any injury to a person or damage to property caused by a UAS;
+
+c. Any near-miss or conflict with a manned aircraft;
+
+d. Any unauthorized flight or flight in violation of FAA rules; and
+
+e. Any use of a UAS that may have violated this procedure, the law, or an individual&#x27;s privacy rights.
+
+2. FAA Reporting. The ASU Commander shall ensure that any incident that is reportable under FAA
+rules (including accidents involving injury, property damage above applicable thresholds, or collisions
+with manned aircraft) is reported to the FAA within the required timeframe.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+3. Monthly Review. The UAS Coordinator shall prepare a monthly summary of flights, authorizations,
+incidents, and training status for the ASU Commander.
+
+4. Annual Report. The ASU Commander shall prepare an annual report to the Chief of Police,
+including:
+
+a. Total flights by use case;
+
+b. Response times and outcomes for Emergency Deployments and DFR calls;
+
+c. Pursuit Support statistics;
+
+d. Tactical operation statistics;
+
+e. Complaints, incidents, and corrective actions;
+
+f. Data retention and public records activity; and
+
+g. Recommendations for procedure revisions.
+
+5. Independent Review. The Chief of Police shall arrange for an independent audit of the UAS
+program, including privacy and civil liberties compliance, at least every two years. The audit results
+shall be made available to the public, consistent with applicable law.
+
+6. Community Engagement. The Department shall seek community input on the UAS program
+through public meetings and written comment, and shall consider such input in revisions to this
+procedure.
+
+---
+
+XII. PROHIBITED USES
+
+The following uses of Department UAS are strictly prohibited:
+
+1. Conducting surveillance based on race, ethnicity, national origin, religion, sex, gender identity,
+sexual orientation, disability, age, political affiliation, or any other protected characteristic.
+
+2. Monitoring persons engaged in lawful speech, assembly, protest, religious practice, or other
+protected activity, except as provided in Section VII.E.
+
+3. Using UAS to see into or record inside a residence, medical facility, or other location where a
+reasonable expectation of privacy exists, absent a warrant or valid exception.
+
+4. Using thermal, infrared, or other enhanced sensors to determine the contents of a private structure,
+absent a warrant or exigent circumstances, and without notice to the Office of Legal Affairs as required
+by Section VI.A.4.d.
+
+5. Using facial recognition, biometric identification, or other analytic tools on UAS data, except as
+expressly approved under Section VII.D.3.
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+6. Conducting sustained, persistent, or continuous aerial surveillance of an individual without a warrant
+or other legally required authorization.
+
+7. Using UAS for personal, private, or non-public-safety purposes, including entertainment, social
+media content, or commercial activity.
+
+8. Arming a UAS, or using it to deliver any weapon, munition, chemical agent, explosive, or other object
+capable of causing injury.
+
+9. Using a UAS to conduct a use of force or to assist in any use of force beyond what the member is
+otherwise authorized to use under GM 2.10.
+
+10. Operating a UAS while impaired by alcohol, drugs, fatigue, or any medical condition that affects
+safe operation.
+
+11. Operating a UAS in violation of FAA regulations, TFRs, or airspace restrictions, absent FAA
+authorization or an emergency deviation documented under 14 CFR Part 107.21.
+
+12. Flying a UAS over crowds of persons not participating in the operation, except as permitted by Part
+107 or FAA authorization.
+
+13. Launching a UAS to conduct a pursuit, to direct a vehicle, or to participate in the operation of a
+vehicle in a manner that creates risk to the public.
+
+14. Releasing, sharing, or posting UAS recordings outside the Department except as authorized by law,
+Department policy, or the Chief of Police.
+
+15. Altering, deleting, or tampering with UAS recordings or logs, except as authorized by the Office of
+Legal Affairs and documented under GM 3.05.
+
+16. Using personal UAS equipment for Department operations.
+
+17. Allowing a non-certified person to operate a Department UAS.
+
+---
+
+XIII. VIOLATIONS AND DISCIPLINE
+
+1. Any violation of this procedure, FAA regulations, or applicable law may result in disciplinary action,
+up to and including termination, in accordance with GM 1.40 (Discipline) and applicable collective
+bargaining agreements.
+
+2. A member who becomes aware of a violation of this procedure shall report it to a supervisor. Failure
+to report may result in discipline.
+
+3. The Department shall protect any member who reports a violation in good faith from retaliation,
+consistent with applicable law and Department policy.
+
+4. A violation involving potential criminal conduct, or a violation of an individual&#x27;s civil rights, shall be
+referred to the Internal Affairs Unit and, where appropriate, to the appropriate prosecuting authority.
+
+---
+
+XIV. IMPLEMENTATION AND REVIEW
+
+1. This procedure shall take effect on the date stated above. Within 90 days of the effective date, the
+ASU Commander shall:
+
+a. Issue a written staging plan under Section VI.B.2;
+
+b. Establish the UAS Deployment Log and access controls;
+
+c. Confirm FAA authorizations for all current operating areas; and
+
+d. Complete the initial certification of all authorized personnel.
+
+2. This procedure shall be reviewed by the Policy Development Unit and the Office of Legal Affairs at
+least annually, and whenever there is a material change in FAA rules, state law, or Department
+operations.
+
+---
+
+APPENDIX A: QUICK REFERENCE FOR OFFICERS
+
+Situation
+
+Who May Authorize
+
+Key Requirement
+
+Armed or high-risk call
+
+Watch Commander or Incident
+Commander
+
+Immediate launch permitted;
+Flight Supervisor notified same
+shift
+
+Routine priority call (DFR)
+
+Communications Center, with
+Watch Commander approval
+
+Staged UAS; standard
+pre-flight
+
+Vehicle pursuit
+
+Pursuit Supervisor
+
+Pursuit must meet GM 2.14;
+UAS does not extend pursuit
+authority
+
+Tactical activation
+
+Sensitive area or home
+
+Public demonstration
+
+Tactical Commander, with
+Flight Supervisor concurrence
+
+Integrated tactical plan; no
+munitions or force
+
+Flight Supervisor and Office of
+Legal Affairs
+
+Warrant or valid exception
+required for sensor use inside
+
+Incident Commander with legal
+review
+
+Documented public safety
+threat only
+
+Biometric or facial recognition
+
+Not authorized
+
+Requires Chief-approved policy
+amendment and legal authority
+
+---
+
+APPENDIX B: REVISION HISTORY
+
+(cid:127)
+(cid:127)
+(cid:127)
+(cid:127)
+Version
+
+1.0
+
+---
+
+Date
+
+[Date]
+
+Description
+
+Approved By
+
+Initial draft for internal
+review
+
+[Pending]
+
+Approved for Publication:
+
+_______________________________ Chief of Police
+
+Date: ________________
+
+</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;LPD_GM_Drone_UAS_Operations_Policy.pdf&quot; type=&quot;pdf&quot;&gt;
+
+# LINCOLN POLICE DEPARTMENT
+## GENERAL MANUAL
+
+**Section:** GM 4.42 Unmanned Aircraft Systems (UAS) Operations
+**Status:** DRAFT for Internal Review
+**Effective Date:** [To be set upon approval]
+**Supersedes:** None (new procedure)
+
+| Item | Detail |
+|---|---|
+| **Title** | Unmanned Aircraft Systems (UAS) Operations: Rapid Response, High-Risk Emergency Deployment, Pursuit Support, and Tactical Integration |
+| **Referenced Files** | 14 CFR Part 107 (Small Unmanned Aircraft Systems); 14 CFR Part 89 (Remote Identification); 14 CFR Part 91 (General Operating and Flight Rules, including public aircraft provisions); 49 U.S.C. § 40102(a)(41) and § 40125 (public aircraft definitions); FAA Reauthorization Act of 2018, § 2209; FAA Certificates of Waiver or Authorization and LAANC authorizations as issued; GM 2.10 (Use of Force); GM 2.14 (Pursuit Operations); GM 3.05 (Evidence and Property); GM 4.10 (Critical Incident and Tactical Team Activation); GM 5.20 (Records Retention and Public Records Requests); applicable state statutes governing law enforcement aerial surveillance and data retention (see Section III, Legal Basis) |
+| **Responsible Office** | Office of the Chief of Police, Air Support Unit (ASU) (Program Administration); Policy Development Unit (Policy Maintenance); Office of Legal Affairs (Legal Review) |
+| **Related Procedures** | GM 2.10 Use of Force; GM 2.14 Vehicle Pursuit Operations; GM 4.10 Critical Incident and Tactical Activation; GM 4.15 Hostage and Barricade Incidents; GM 3.05 Evidence and Property; GM 5.20 Records Retention; GM 5.31 Body-Worn Camera and Digital Recording Systems; GM 6.02 Privacy and Civil Liberties Protections |
+
+---
+
+## I. PURPOSE
+
+**1.** This procedure establishes the authority, requirements, and limitations governing the operation of Department Unmanned Aircraft Systems (UAS), commonly referred to as drones, for law enforcement purposes.
+
+**2.** The Department deploys UAS as a supplement to, and in appropriate cases a substitute for, manned police helicopter operations. UAS are intended to deliver rapid aerial situational awareness to officers responding to calls for service, particularly those involving firearms, active threats, missing persons, and fleeing suspects. Their purpose is to protect life, reduce risk to officers and the public, and improve decision-making during time-sensitive incidents.
+
+**3.** This procedure is intended to ensure that all UAS operations are:
+
+- a. Conducted lawfully, under FAA regulations and applicable federal, state, and local law;
+- b. Limited to legitimate public safety purposes;
+- c. Conducted with respect for the privacy, civil rights, and civil liberties of members of the community; and
+- d. Documented, supervised, and subject to independent audit.
+
+**4.** Nothing in this procedure expands the authority of any member to take enforcement action beyond what is otherwise authorized by law and Department policy.
+
+---
+
+## II. POLICY
+
+**1.** It is the policy of the Department to use UAS only in support of authorized public safety missions, and only by personnel who are certified, trained, and assigned in accordance with this procedure.
+
+**2.** UAS shall be employed to:
+
+- a. Provide early aerial visual information to responding officers and incident commanders;
+- b. Enhance officer and public safety during high-risk and emergency incidents;
+- c. Support the apprehension of suspects in vehicle pursuits when the use is consistent with GM 2.14;
+- d. Support tactical team operations under GM 4.10 and GM 4.15; and
+- e. Assist in search and rescue, disaster response, traffic collision documentation, and crime scene documentation, as authorized in Section VI.
+
+**3.** UAS shall be operated with the principle that the dignity, privacy, and constitutional rights of all persons are paramount. UAS are not to be used for general surveillance, for monitoring of lawful political, religious, or social activity, or for any purpose based on a person&#x27;s race, ethnicity, national origin, religion, gender, sexual orientation, disability, or political affiliation.
+
+**4.** Members shall comply with all FAA requirements at all times. Where a conflict exists between this procedure and an FAA regulation or a federal or state law, the more restrictive requirement shall control, and the conflict shall be reported immediately to the Air Support Unit Commander and the Office of Legal Affairs.
+
+---
+
+## III. LEGAL BASIS AND OPERATING AUTHORITY
+
+**1. Federal Aviation Administration Authority.**
+
+- a. Department UAS operate as **public aircraft** when operated by a governmental entity for governmental function, consistent with 49 U.S.C. § 40102(a)(41) and § 40125. Public aircraft status does not exempt the Department from FAA safety requirements, airspace restrictions, or the prohibition on careless or reckless operation.
+- b. Department UAS shall be operated under **14 CFR Part 107** where the Department elects to comply with Part 107 as a matter of policy, which is the Department&#x27;s default standard. Any operation that deviates from Part 107 requires prior written approval from the Air Support Unit Commander and documented authorization from the FAA (for example, a Certificate of Waiver or Authorization, or a waiver under 14 CFR Part 107).
+- c. All Department UAS shall comply with **14 CFR Part 89** (Remote Identification of Unmanned Aircraft). Remote ID broadcast shall remain active during all flight operations unless the FAA has authorized an exception for a specific operation.
+- d. Flight operations in controlled airspace shall be conducted only after authorization through LAANC or a direct FAA authorization, except where the FAA has granted an emergency deviation under 14 CFR Part 107.21 for a situation requiring immediate action to protect life or property.
+- e. Members shall comply with all Temporary Flight Restrictions (TFRs), NOTAMs, and critical infrastructure restrictions, including those established under Section 2209 of the FAA Reauthorization Act of 2018. Any flight within a restricted area shall be made only under a written authorization from the FAA.
+
+**2. Constitutional Standards.**
+
+- a. Aerial observation from lawfully navigable airspace of areas visible to the public is generally not a search under the Fourth Amendment (see *California v. Ciraolo*, 476 U.S. 207 (1986); *Florida v. Riley*, 488 U.S. 445 (1989)). However, the Department recognizes that sustained, persistent, or technologically enhanced aerial surveillance may raise constitutional concerns (see *Carpenter v. United States*, 585 U.S. 296 (2018); *Kyllo v. United States*, 533 U.S. 27 (2001); *United States v. Jones*, 565 U.S. 400 (2012)).
+- b. For this reason, members shall not use UAS to conduct sustained surveillance of an individual or a residence for investigative purposes without first consulting the Office of Legal Affairs and obtaining a search warrant or other legally required authorization.
+- c. Members shall not use UAS sensors, including thermal imaging, facial recognition, or other biometric analytics, to see into areas where a reasonable expectation of privacy exists (such as the interior of a home) absent a warrant or a recognized exception, such as exigent circumstances or consent.
+
+**3. State and Local Law.**
+
+- a. Members shall comply with all applicable state statutes governing law enforcement use of unmanned aircraft, including any restrictions on warrantless aerial surveillance, data retention periods, notice requirements, and reporting obligations.
+- b. The Office of Legal Affairs shall maintain a current compendium of applicable state and local requirements and shall review this procedure at least annually to confirm continued compliance.
+
+---
+
+## IV. DEFINITIONS
+
+For the purposes of this procedure, the following terms shall have the meanings listed below:
+
+| Term | Definition |
+|---|---|
+| **Air Support Unit (ASU)** | The organizational component responsible for the Department&#x27;s aviation assets, including helicopters and UAS, and for program administration of this procedure. |
+| **Authorized Pilot (Remote Pilot in Command, RPIC)** | A Department member who holds a current FAA Remote Pilot Certificate under 14 CFR Part 107 (or equivalent), has completed Department certification under Section IX, and is authorized to act as pilot in command of a Department UAS. |
+| **Visual Observer (VO)** | A trained member who assists the RPIC by maintaining visual awareness of the UAS, surrounding airspace, persons, and hazards, as required under 14 CFR Part 107 when visual line of sight is not maintained by the RPIC alone. |
+| **Drone as First Responder (DFR)** | A program model in which UAS are staged at fixed or mobile locations and launched in response to calls for service to provide aerial visuals before ground units arrive. |
+| **Emergency Deployment** | A UAS launch in response to an event that presents an imminent threat of death or serious bodily injury to any person, or an imminent threat to critical infrastructure, where delay would materially increase risk. |
+| **Exigent Circumstances** | Circumstances that would lead a reasonable officer to believe that immediate action is necessary to prevent imminent danger to life or serious damage to property, to prevent escape, or to prevent destruction of evidence. |
+| **Operational Area** | The geographic area within which a UAS flight is planned and authorized, including the flight path, staging location, and a buffer for emergency landing. |
+| **Public Aircraft Operation** | An operation of a UAS by a governmental entity for a governmental function, as defined in 49 U.S.C. § 40102(a)(41) and § 40125. |
+| **Pursuit Support** | UAS operations conducted in conjunction with a vehicle pursuit authorized under GM 2.14, for the purpose of providing aerial observation to assist in safe apprehension and reduce risk to the public. |
+| **Remote ID** | The broadcast of identification and location information by an unmanned aircraft, as required under 14 CFR Part 89. |
+| **Sensitive Area** | Any location where heightened privacy expectations exist, including residences, medical facilities, places of worship, schools (during active hours), courthouses, and locations associated with protected activity. |
+| **Tactical Support** | UAS operations performed to support a SWAT or tactical team activation under GM 4.10, including reconnaissance, perimeter overwatch, and real-time intelligence. |
+| **UAS Coordinator** | The sworn supervisor designated by the ASU Commander to manage day-to-day UAS program operations, certification records, and compliance inspections. |
+| **UAS Deployment Log** | The official electronic record of every UAS flight, as defined in Section VIII. |
+
+---
+
+## V. AUTHORIZED USERS AND PROGRAM ROLES
+
+**1. Program Administration.**
+
+- a. The **Chief of Police** shall approve the UAS program, its budget, and any expansion of mission authority.
+- b. The **Air Support Unit Commander** shall be responsible for overall program administration, flight authorization standards, equipment inventory, airspace compliance, and annual reporting.
+- c. The **UAS Coordinator** shall maintain certification records, conduct monthly flight audits, track maintenance, and report to the ASU Commander.
+
+**2. Authorized Personnel.**
+
+- a. Only the following personnel may operate Department UAS:
+  - (1) Sworn members and civilian employees who have completed the training and certification in Section IX and hold current authorization from the ASU Commander;
+  - (2) Remote Pilots in Command who hold a current FAA Remote Pilot Certificate; and
+  - (3) Visual Observers who have completed Department VO training.
+- b. Only personnel designated as RPIC may control the flight of a UAS.
+- c. Personnel who are not certified may be permitted to observe a UAS operation only with the approval of the RPIC and the ASU Commander, and shall not operate any flight controls.
+
+**3. Supervisory Authority.**
+
+- a. A **Flight Supervisor** shall be a sergeant or higher-ranking member assigned to the ASU or tactical team who has completed UAS supervisor training. The Flight Supervisor has authority to approve or terminate any UAS flight.
+- b. For Emergency Deployments and Pursuit Support, the on-duty Watch Commander or Incident Commander may authorize a launch pending confirmation by a Flight Supervisor, as provided in Section VI.
+
+**4. Civilian Support.** Civilian technicians may perform maintenance, battery management, software updates, and data management under the direct supervision of the UAS Coordinator. Civilian personnel shall not perform operational flights unless they are also certified under Section IX.
+
+---
+
+## VI. OPERATIONAL USE CASES AND AUTHORIZATION
+
+### A. Primary Use Case: High-Risk Emergency Deployment
+
+**1. Purpose.** UAS may supplement or replace helicopter response to high-risk calls for service involving firearms, active threats, barricaded persons, hostage situations, armed suspects, and officer-in-danger incidents.
+
+**2. Criteria for Deployment.** A UAS may be deployed under this section when at least one of the following is present:
+
+- a. Credible reports of an armed person, active shooter, or person threatening to use a firearm or explosive;
+- b. A barricade, hostage, or suicidal person with access to a firearm;
+- c. An officer requests aerial support due to a threat to officer safety;
+- d. A reported crime in progress involving serious violence where aerial observation is likely to reduce risk; or
+- e. Other circumstances where the Incident Commander reasonably determines that aerial observation will materially reduce risk to life.
+
+**3. Authorization.**
+
+- a. The Watch Commander or Incident Commander may authorize an immediate launch on the basis of the information then known.
+- b. A Flight Supervisor shall be notified as soon as practicable and shall review the deployment within the same shift.
+- c. The authorization, the basis for it, and the time of launch shall be recorded in the UAS Deployment Log.
+
+**4. Operational Requirements.**
+
+- a. The RPIC shall maintain the UAS at an altitude and standoff distance that minimizes disruption to persons and property and does not interfere with officers, tactical positions, or emergency responders.
+- b. The UAS shall not be used as a delivery or weapon platform, nor for any purpose that could reasonably be expected to cause injury.
+- c. Live video shall be transmitted to the Incident Command Post and designated tactical personnel. Transmission to other parties shall be limited to those with a need to know.
+- d. Where the subject is believed to be inside a structure, the RPIC shall not use thermal or other enhanced sensors to view inside the structure unless exigent circumstances exist and the Office of Legal Affairs has been notified as soon as practicable.
+
+**5. Helicopter Coordination.** When a manned helicopter and a UAS are both available, the Incident Commander shall determine the appropriate resource based on the nature of the call, the required flight duration, distance, weather, and the need for sensor payloads. The ASU shall ensure that UAS and helicopter operations are deconflicted at all times.
+
+### B. Rapid Response and Drone as First Responder (DFR) Program
+
+**1. Purpose.** UAS shall be strategically staged or airborne throughout the City to obtain aerial visuals before ground officers arrive, reducing response uncertainty and improving officer safety.
+
+**2. Staging.**
+
+- a. The ASU Commander shall maintain a staging plan identifying UAS launch sites, coverage zones, and response priorities based on call data, crime analysis, and population density.
+- b. Staging locations shall be approved by the Office of Legal Affairs and reviewed annually.
+- c. Automated or remote launch from a docking station is permitted only where the system has been approved by the ASU Commander, the RPIC is able to take manual control at all times, and the flight is performed within an authorized area.
+
+**3. Dispatch Criteria.** A DFR launch may be requested by the Communications Center for:
+
+- a. Priority calls for service, including shots fired, armed persons, and officer-needs-assistance calls;
+- b. Missing or endangered persons, including children, elderly persons with cognitive impairment, and persons at risk of harm;
+- c. Structure fires, hazardous materials incidents, and disasters, when the Incident Commander requests aerial information;
+- d. Traffic collisions with serious injury or fatality, for documentation and scene management; and
+- e. Other calls for service approved by the ASU Commander.
+
+**4. Limitations.**
+
+- a. A DFR flight shall not be launched to a call that is not a priority or public safety call without supervisor approval.
+- b. The RPIC shall not follow or track any individual without a lawful basis, and shall not use facial recognition or biometric analytics except as authorized in Section X.
+- c. Flights shall be terminated and the UAS returned to base when the Incident Commander no longer requires aerial support, or when weather, airspace, or safety conditions make operations unsafe.
+
+**5. Ground Officer Responsibilities.** Responding officers shall treat UAS observations as a supplement to, and not a replacement for, their own observations and risk assessment. Information obtained from a UAS shall be communicated by radio or other approved means and shall be verified by the officer before action is taken.
+
+### C. Vehicle Pursuit Support
+
+**1. Purpose.** UAS may be deployed during or in anticipation of a vehicle pursuit to:
+
+- a. Maintain visual contact with the suspect vehicle, reducing the need for close-following pursuits;
+- b. Assist in the safe termination of a pursuit, including by identifying safe intercept points and conditions;
+- c. Monitor traffic and pedestrians in the path of the pursuit to reduce risk to the public;
+- d. Assist in locating a suspect vehicle after the pursuit is discontinued, where authorized; and
+- e. Provide real-time information to the Pursuit Supervisor and dispatch.
+
+**2. Pursuit Policy Coordination.**
+
+- a. UAS support does not change or expand the authority to initiate or continue a vehicle pursuit. All pursuits remain governed by GM 2.14.
+- b. A UAS may be requested by the Pursuit Supervisor or by the initiating officer. The Pursuit Supervisor shall make the decision to launch, subject to availability and the criteria below.
+- c. The Pursuit Supervisor shall verify that the pursuit remains within the criteria for continuation under GM 2.14. The UAS shall not be used to justify continuation of a pursuit that is otherwise prohibited.
+
+**3. Anticipatory Deployment.** A UAS may be pre-positioned or launched in anticipation of a pursuit where:
+
+- a. The Department has a known high-risk suspect or vehicle under active investigation and the operation is planned;
+- b. A pre-planned arrest or vehicle stop is scheduled and has been authorized by a supervisor; or
+- c. A high-risk vehicle stop is in progress and the supervisor anticipates the possibility of flight.
+
+**4. Operational Requirements.**
+
+- a. The RPIC shall maintain a safe standoff distance and shall not fly in a manner that endangers persons, vehicles, or other aircraft.
+- b. The RPIC shall not fly directly over a roadway at a low altitude in a manner that creates a hazard to traffic. Altitude shall be maintained in accordance with Part 107 and the flight plan.
+- c. The UAS shall not be used to direct, guide, or pursue a vehicle through unsafe maneuvers or to interfere with traffic control devices.
+- d. The RPIC shall terminate the flight immediately if the UAS cannot be operated safely, or if the continued flight would increase the risk to the public.
+
+**5. Documentation.** The Pursuit Supervisor shall document UAS involvement in the pursuit report required under GM 2.14, including the time of launch and recovery, the flight path, and any observations that influenced the outcome.
+
+### D. Tactical Team Integration
+
+**1. Purpose.** This section expands upon existing UAS support for tactical operations. UAS shall be used to enhance situational awareness, reduce risk to tactical team members, and support critical decision-making during tactical activations under GM 4.10 and GM 4.15.
+
+**2. Activation.** A UAS shall be launched in support of a tactical activation only at the request of the Tactical Commander or Incident Commander, and with the concurrence of the Flight Supervisor.
+
+**3. Roles.**
+
+- a. **Tactical Commander:** Determines the tactical objectives for the UAS and approves the flight plan.
+- b. **Flight Supervisor:** Approves the flight, ensures compliance with airspace and FAA requirements, and monitors safety.
+- c. **RPIC:** Operates the UAS and is responsible for its safe operation.
+- d. **Visual Observer:** Maintains visual awareness and communicates hazards.
+- e. **Intelligence Officer or Designee:** Receives and documents data as directed, subject to the retention rules in Section X.
+
+**4. Permitted Uses.** During tactical operations, UAS may be used to:
+
+- a. Conduct reconnaissance of the target location, approaches, and exits;
+- b. Provide overwatch of tactical personnel during movement;
+- c. Locate and track persons of interest within the operational area, where lawful;
+- d. Monitor crowd movement and public safety perimeters; and
+- e. Assist in the safe evacuation or extraction of persons, officers, or civilians.
+
+**5. Restrictions.**
+
+- a. UAS shall not be used to deliver chemical agents, explosives, or other munitions, or to conduct any action that constitutes the use of force.
+- b. UAS shall not be used to see into a residence or other protected space absent a warrant or valid exception, except as authorized in Section VI.A.4.d.
+- c. UAS flight shall not interfere with negotiations, crisis communication, or the operation of any negotiator, unless the Tactical Commander determines that the flight is necessary and the negotiator has been informed.
+
+**6. Coordination.** The Tactical Commander shall ensure that UAS operations are integrated into the tactical plan, including communication protocols, emergency procedures, and a plan for lost link, low battery, and loss of signal.
+
+### E. Other Authorized Uses
+
+UAS may also be used, with approval from a Flight Supervisor, for:
+
+- a. Search and rescue operations, including missing persons and lost hikers;
+- b. Disaster assessment and emergency management support, as requested by the Office of Emergency Management;
+- c. Traffic collision reconstruction and roadway documentation, where it reduces the time roadways are closed;
+- d. Crime scene documentation and mapping, subject to evidence handling rules in GM 3.05;
+- e. Training, testing, and maintenance flights conducted in an approved area; and
+- f. Public event monitoring for public safety, subject to Section VII.E.
+
+---
+
+## VII. OPERATIONAL GUIDANCE
+
+### A. Pre-Flight Requirements
+
+**1.** Before each flight, the RPIC shall:
+
+- a. Verify the current FAA Remote Pilot Certificate and Department authorization;
+- b. Confirm airspace authorization (LAANC or FAA waiver) for the planned area, and check for TFRs and NOTAMs;
+- c. Inspect the UAS, batteries, propellers, controller, and payload for damage or malfunction;
+- d. Confirm that Remote ID is active and functioning;
+- e. Confirm weather conditions, including wind, visibility, precipitation, and temperature, are within the aircraft&#x27;s operating limits and Part 107 requirements;
+- f. Identify the operational area, emergency landing zones, and nearby persons, structures, roads, and aircraft; and
+- g. Complete the pre-flight checklist and record the results in the UAS Deployment Log.
+
+**2.** If any item cannot be verified, the flight shall not proceed unless the Flight Supervisor approves a deviation in writing, and the deviation is consistent with FAA rules.
+
+### B. Flight Conduct
+
+**1.** The RPIC shall maintain visual line of sight (VLOS) with the UAS at all times, unless operating under a waiver or authorization that expressly permits Beyond Visual Line of Sight (BVLOS) operations, in which case the requirements of that waiver or authorization shall apply.
+
+**2.** Unless authorized by the FAA, the RPIC shall:
+
+- a. Not fly above 400 feet above ground level, or as otherwise specified by FAA authorization;
+- b. Not fly over persons not participating in the operation, except as permitted by Part 107 or a Department-approved waiver;
+- c. Not fly within controlled airspace without authorization;
+- d. Not fly within 5 statute miles of an airport without prior approval from the FAA and the airport operator;
+- e. Not operate within a restricted area or TFR without FAA authorization;
+- f. Not fly in a manner that creates a collision risk with manned aircraft, and yield right of way to all manned aircraft;
+- g. Not operate while impaired by alcohol, drugs, fatigue, or any medical condition that affects safe operation; and
+- h. Not operate at night unless the UAS is equipped with anticollision lighting and the RPIC meets the requirements of Part 107 for night operations.
+
+**3.** The RPIC shall maintain awareness of battery level, signal strength, GPS status, and weather, and shall execute the lost-link procedure in the flight plan if communication is interrupted.
+
+**4.** The RPIC shall keep the Incident Commander or Pursuit Supervisor informed of the UAS&#x27;s status, limitations, and expected endurance.
+
+### C. Airspace Coordination with Manned Aircraft
+
+**1.** When a Department helicopter or other manned aircraft is operating in the same area, the ASU shall coordinate operations to avoid conflict. The UAS shall yield to all manned aircraft and shall descend, hold, or depart as directed by the pilot of the manned aircraft or the Flight Supervisor.
+
+**2.** Any near-miss, loss of control, or collision between a UAS and a manned aircraft shall be reported immediately under Section XI.
+
+### D. Privacy, Recording, and Data Handling
+
+**1. Recording.** UAS flights for public safety purposes shall be recorded unless recording is impracticable. The Department shall retain recordings as provided in Section X.
+
+**2. Privacy Protections.**
+
+- a. Members shall minimize the collection of images, audio, and data of persons, places, and activities unrelated to the mission. Where practicable, the RPIC shall adjust the camera angle and altitude to avoid capturing identifiable images of uninvolved persons inside residences, medical facilities, places of worship, and similar sensitive areas.
+- b. Sensors shall not be pointed into areas of heightened privacy expectation unless authorized under this procedure.
+- c. Audio recording shall comply with applicable state law regarding consent and interception.
+
+**3. Biometric and Analytic Tools.** The use of facial recognition, license plate recognition, gait analysis, or other biometric or analytic tools on UAS-collected data is prohibited unless:
+
+- a. The Chief of Police has approved the specific tool through a written policy amendment following public notice and review; and
+- b. The use is authorized by a warrant or by an exception recognized under law, and documented in the case file.
+
+**4. Data Security.** UAS data shall be stored only on Department systems or approved cloud platforms that meet the Department&#x27;s data security standards and CJIS requirements, where applicable. Members shall not copy, share, or post UAS data to personal devices or non-Department accounts.
+
+**5. Public Notice.** The Department shall maintain a publicly accessible description of its UAS program, including authorized uses, approximate deployment locations, data retention periods, and the process for public comment, consistent with applicable state law and Department transparency commitments.
+
+### E. Public Events and Demonstrations
+
+**1.** UAS shall not be used to monitor, identify, or record persons engaged in lawful assembly, protest, or political, religious, or other expressive activity, absent a specific, articulable, and documented threat to public safety or a criminal investigation based on individualized suspicion.
+
+**2.** Where a UAS is used to monitor a public event for crowd management, the Incident Commander shall document the public safety purpose, the duration of flight, and the data retention plan.
+
+**3.** Any UAS operation over a demonstration shall be reviewed by the Office of Legal Affairs within 24 hours of the event, and the review shall be documented.
+
+### F. Post-Flight Requirements
+
+**1.** After each flight, the RPIC shall:
+
+- a. Safely land and power down the UAS, and inspect it for damage;
+- b. Record flight time, duration, and any incidents in the UAS Deployment Log;
+- c. Download and secure recorded data according to Section X;
+- d. Report any malfunction, crash, or unplanned landing to the Flight Supervisor and UAS Coordinator immediately; and
+- e. Return the UAS to its charging and storage location.
+
+**2.** Any UAS that is involved in a crash, loss of control, or injury event shall be removed from service until inspected and cleared by the UAS Coordinator.
+
+### G. Evidence and Chain of Custody
+
+**1.** Recordings that document a criminal offense, a use of force, a critical incident, or any other event that may be the subject of investigation or litigation shall be treated as evidence under GM 3.05, and shall be preserved and logged immediately.
+
+**2.** The RPIC or assigned member shall complete the chain-of-custody documentation and shall not alter, edit, or delete the original recording.
+
+---
+
+## VIII. DEPLOYMENT DOCUMENTATION
+
+**1.** Every UAS flight shall be recorded in the UAS Deployment Log. The log shall include, at a minimum:
+
+- a. Date, time, and location of launch and recovery;
+- b. Name and certificate number of the RPIC, and the names of the VO and Flight Supervisor;
+- c. Unit and incident or case number;
+- d. Basis for deployment (for example, Emergency Deployment, DFR call, Pursuit Support, Tactical, or other authorized use);
+- e. Airspace authorization reference;
+- f. Flight duration, maximum altitude, and flight area;
+- g. Pre-flight inspection results;
+- h. Any incident, malfunction, or deviation from this procedure; and
+- i. Data retention category and storage location.
+
+**2.** Each incident report that involves UAS support shall note the UAS involvement and the case or incident number.
+
+**3.** Logs shall be retained as provided in GM 5.20.
+
+---
+
+## IX. TRAINING AND CERTIFICATION
+
+**1. Initial Training.** Before operating any Department UAS, a member shall complete:
+
+- a. An FAA Part 107 Remote Pilot Certificate (or equivalent), obtained and maintained in accordance with federal requirements;
+- b. Department UAS Operator Course, including:
+  - (1) Aircraft systems, limitations, and maintenance;
+  - (2) Airspace classification, LAANC, TFRs, and FAA waiver procedures;
+  - (3) Emergency procedures, including lost link, low battery, and manned aircraft conflict;
+  - (4) Privacy, civil liberties, and data handling requirements;
+  - (5) Evidence handling and chain of custody;
+  - (6) Coordination with tactical, patrol, and pursuit operations; and
+  - (7) Scenario-based flight evaluations.
+- c. Successful completion of a practical flight evaluation administered by the UAS Coordinator.
+
+**2. Recurrent Training.** Each certified member shall complete:
+
+- a. Annual recurrent training on this procedure, applicable state law, FAA changes, and Department updates;
+- b. Quarterly flight proficiency requirements, as established by the ASU Commander; and
+- c. Any additional training required by changes in equipment or by a serious incident review.
+
+**3. Supervisor Training.** Flight Supervisors shall complete a supervisor course covering authorization standards, risk assessment, incident command integration, and review of UAS data.
+
+**4. Visual Observer Training.** VOs shall complete a training course covering airspace awareness, communication with the RPIC, hazard identification, and emergency procedures.
+
+**5. Decertification.** A certification shall be suspended or revoked for:
+
+- a. Lapse or revocation of the FAA Remote Pilot Certificate;
+- b. Failure to complete required training;
+- c. A serious safety violation or accident caused by the member; or
+- d. A substantiated violation of Section XII.
+
+**6. Records.** The UAS Coordinator shall maintain training and certification records for each authorized member.
+
+---
+
+## X. DATA RETENTION, RECORDS, AND PUBLIC REQUESTS
+
+**1. Retention Categories.** UAS recordings shall be classified and retained as follows, subject to any longer period required by law, by evidence rules, or by a litigation hold:
+
+| Category | Description | Retention Period |
+|---|---|---|
+| Category A: Evidentiary | Recordings related to an arrest, criminal investigation, use of force, critical incident, or complaint | Retained per GM 3.05 and applicable evidence schedules |
+| Category B: Operational Incident | Recordings from a call for service or tactical operation with no evidentiary value | [30] days, unless extended by supervisor or by law |
+| Category C: Training and Maintenance | Recordings made during training, testing, or maintenance flights | [30] days, or as needed for training review |
+| Category D: No Recording | Flights where recording was not made | Log entry only |
+
+*Note: Bracketed retention periods are subject to confirmation by the Office of Legal Affairs against applicable state law.*
+
+**2. Access.** Access to UAS recordings shall be limited to authorized personnel with a legitimate operational or investigative need. Each access shall be logged.
+
+**3. Audit.** The UAS Coordinator shall conduct monthly audits of access logs and retention compliance. Results shall be reported quarterly to the ASU Commander.
+
+**4. Public Records Requests.** Requests for UAS recordings or logs shall be processed under GM 5.20 and applicable public records law. Recordings containing protected or private information shall be redacted as required by law.
+
+---
+
+## XI. OVERSIGHT, REPORTING, AND ACCOUNTABILITY
+
+**1. Immediate Reporting.** The RPIC or Flight Supervisor shall notify the ASU Commander immediately, and the Watch Commander as soon as practicable, of:
+
+- a. Any crash, collision, or loss of control of a UAS;
+- b. Any injury to a person or damage to property caused by a UAS;
+- c. Any near-miss or conflict with a manned aircraft;
+- d. Any unauthorized flight or flight in violation of FAA rules; and
+- e. Any use of a UAS that may have violated this procedure, the law, or an individual&#x27;s privacy rights.
+
+**2. FAA Reporting.** The ASU Commander shall ensure that any incident that is reportable under FAA rules (including accidents involving injury, property damage above applicable thresholds, or collisions with manned aircraft) is reported to the FAA within the required timeframe.
+
+**3. Monthly Review.** The UAS Coordinator shall prepare a monthly summary of flights, authorizations, incidents, and training status for the ASU Commander.
+
+**4. Annual Report.** The ASU Commander shall prepare an annual report to the Chief of Police, including:
+
+- a. Total flights by use case;
+- b. Response times and outcomes for Emergency Deployments and DFR calls;
+- c. Pursuit Support statistics;
+- d. Tactical operation statistics;
+- e. Complaints, incidents, and corrective actions;
+- f. Data retention and public records activity; and
+- g. Recommendations for procedure revisions.
+
+**5. Independent Review.** The Chief of Police shall arrange for an independent audit of the UAS program, including privacy and civil liberties compliance, at least every two years. The audit results shall be made available to the public, consistent with applicable law.
+
+**6. Community Engagement.** The Department shall seek community input on the UAS program through public meetings and written comment, and shall consider such input in revisions to this procedure.
+
+---
+
+## XII. PROHIBITED USES
+
+The following uses of Department UAS are **strictly prohibited**:
+
+**1.** Conducting surveillance based on race, ethnicity, national origin, religion, sex, gender identity, sexual orientation, disability, age, political affiliation, or any other protected characteristic.
+
+**2.** Monitoring persons engaged in lawful speech, assembly, protest, religious practice, or other protected activity, except as provided in Section VII.E.
+
+**3.** Using UAS to see into or record inside a residence, medical facility, or other location where a reasonable expectation of privacy exists, absent a warrant or valid exception.
+
+**4.** Using thermal, infrared, or other enhanced sensors to determine the contents of a private structure, absent a warrant or exigent circumstances, and without notice to the Office of Legal Affairs as required by Section VI.A.4.d.
+
+**5.** Using facial recognition, biometric identification, or other analytic tools on UAS data, except as expressly approved under Section VII.D.3.
+
+**6.** Conducting sustained, persistent, or continuous aerial surveillance of an individual without a warrant or other legally required authorization.
+
+**7.** Using UAS for personal, private, or non-public-safety purposes, including entertainment, social media content, or commercial activity.
+
+**8.** Arming a UAS, or using it to deliver any weapon, munition, chemical agent, explosive, or other object capable of causing injury.
+
+**9.** Using a UAS to conduct a use of force or to assist in any use of force beyond what the member is otherwise authorized to use under GM 2.10.
+
+**10.** Operating a UAS while impaired by alcohol, drugs, fatigue, or any medical condition that affects safe operation.
+
+**11.** Operating a UAS in violation of FAA regulations, TFRs, or airspace restrictions, absent FAA authorization or an emergency deviation documented under 14 CFR Part 107.21.
+
+**12.** Flying a UAS over crowds of persons not participating in the operation, except as permitted by Part 107 or FAA authorization.
+
+**13.** Launching a UAS to conduct a pursuit, to direct a vehicle, or to participate in the operation of a vehicle in a manner that creates risk to the public.
+
+**14.** Releasing, sharing, or posting UAS recordings outside the Department except as authorized by law, Department policy, or the Chief of Police.
+
+**15.** Altering, deleting, or tampering with UAS recordings or logs, except as authorized by the Office of Legal Affairs and documented under GM 3.05.
+
+**16.** Using personal UAS equipment for Department operations.
+
+**17.** Allowing a non-certified person to operate a Department UAS.
+
+---
+
+## XIII. VIOLATIONS AND DISCIPLINE
+
+**1.** Any violation of this procedure, FAA regulations, or applicable law may result in disciplinary action, up to and including termination, in accordance with GM 1.40 (Discipline) and applicable collective bargaining agreements.
+
+**2.** A member who becomes aware of a violation of this procedure shall report it to a supervisor. Failure to report may result in discipline.
+
+**3.** The Department shall protect any member who reports a violation in good faith from retaliation, consistent with applicable law and Department policy.
+
+**4.** A violation involving potential criminal conduct, or a violation of an individual&#x27;s civil rights, shall be referred to the Internal Affairs Unit and, where appropriate, to the appropriate prosecuting authority.
+
+---
+
+## XIV. IMPLEMENTATION AND REVIEW
+
+**1.** This procedure shall take effect on the date stated above. Within 90 days of the effective date, the ASU Commander shall:
+
+- a. Issue a written staging plan under Section VI.B.2;
+- b. Establish the UAS Deployment Log and access controls;
+- c. Confirm FAA authorizations for all current operating areas; and
+- d. Complete the initial certification of all authorized personnel.
+
+**2.** This procedure shall be reviewed by the Policy Development Unit and the Office of Legal Affairs at least annually, and whenever there is a material change in FAA rules, state law, or Department operations.
+
+---
+
+## APPENDIX A: QUICK REFERENCE FOR OFFICERS
+
+| Situation | Who May Authorize | Key Requirement |
+|---|---|---|
+| Armed or high-risk call | Watch Commander or Incident Commander | Immediate launch permitted; Flight Supervisor notified same shift |
+| Routine priority call (DFR) | Communications Center, with Watch Commander approval | Staged UAS; standard pre-flight |
+| Vehicle pursuit | Pursuit Supervisor | Pursuit must meet GM 2.14; UAS does not extend pursuit authority |
+| Tactical activation | Tactical Commander, with Flight Supervisor concurrence | Integrated tactical plan; no munitions or force |
+| Sensitive area or home | Flight Supervisor and Office of Legal Affairs | Warrant or valid exception required for sensor use inside |
+| Public demonstration | Incident Commander with legal review | Documented public safety threat only |
+| Biometric or facial recognition | Not authorized | Requires Chief-approved policy amendment and legal authority |
+
+---
+
+## APPENDIX B: REVISION HISTORY
+
+| Version | Date | Description | Approved By |
+|---|---|---|---|
+| 1.0 | [Date] | Initial draft for internal review | [Pending] |
+
+---
+
+**Approved for Publication:**
+
+_______________________________
+Chief of Police
+
+Date: ________________
+
+&lt;/deliverable&gt;
+
+&lt;notes&gt;
+Assumptions to verify before submission: (1) &quot;LPD&quot; is assumed to be Lincoln Police Department; substitute the correct agency name and GM numbering if different. (2) Bracketed retention periods in Section X and state-specific requirements in Section III.3 must be confirmed by the Office of Legal Affairs against the applicable state statutes. (3) FAA rules, including the proposed Part 108 BVLOS framework, change frequently; the cited Part 107 provisions and the Section 2209 reference should be checked against current FAA guidance at the time of approval. (4) Cross-referenced GM numbers (GM 1.40, 2.10, 2.14, 3.05, 4.10, 4.15, 5.20, 5.31, 6.02) are placeholders aligned to the existing manual structure and must be matched to the actual manual.
+&lt;/notes&gt;</pre></body></html>

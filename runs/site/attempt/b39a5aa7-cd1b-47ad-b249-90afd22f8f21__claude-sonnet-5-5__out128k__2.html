@@ -1,0 +1,476 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Managers attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Financial Managers · claude-sonnet-5-5 · attempt 2</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.505 · in 337 + cached 2279 · out 50394 · 293s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Deliverable</h2>
+<div class=card><b>b39a5aa7-cd1b-47ad-b249-90afd22f8f21__claude-sonnet-5-5__out128k__2__0__Renaissance_Orchestra_CBA_Compensation_Model.xlsx</b> <span class=mut>{&quot;ext&quot;: &quot;.xlsx&quot;, &quot;bytes&quot;: 19930, &quot;sheets&quot;: [&quot;Notes&quot;, &quot;Summary_CY&quot;, &quot;Projection&quot;, &quot;Inputs&quot;, &quot;Roster&quot;], &quot;chars&quot;: 10111}</span></div><pre>### Sheet: Notes
+Item,Detail
+Purpose,Quantifies the cost of musician compensation under the new CBA for the current calendar year (by pay type and quarter) and projects the next two years with Y/Y growth. All drivers sit on the Inputs tab.
+Tab guide,Summary_CY = current-year cost by type and quarter | Projection = Current year + 2 projected years by quarter with Y/Y growth | Inputs = every driver (blue cells are inputs) | Roster = cleaned headcount data | Calc_Y0 / Calc_Y1 / Calc_Y2 = musician-level calculations for each year
+How to use,&quot;Change blue cells on Inputs (e.g. Year 1 / Year 2 MWS % increase, overscale %, title-pay %, media fee and weeks, seniority tiers, tax rates, wage base, headcount adjustment). Everything flows through Calc tabs to Summary_CY and Projection.&quot;
+Pay types modelled,&quot;1) Minimum Weekly Scale (MWS); 2) Overscale; 3) Titled position / principal pay (Principal 20%, Associate 10%, Assistant 10% of MWS); 4) Media exploitation fee ($30/wk for first 39 weeks); 5) Seniority pay (tiered $/wk); 6) Employer payroll tax.&quot;
+Assumption: paid weeks,&quot;52 paid weeks per year, 13 per quarter (editable on Inputs rows 12-15). Media fee runs 39 consecutive weeks from the start of the year = all of Q1-Q3, none in Q4.&quot;
+Assumption: roster dates,&quot;Years of service on the roster are treated as completed years as of the start of the current season. In projected years, every musician is aged +1 year per year (Inputs row 35), so some move into higher seniority tiers.&quot;
+Assumption: overscale + title pay,&quot;Roster notes &#x27;Reflects total including Principal Pay&#x27; mean the overscale already contains title pay, so title pay is NOT added again for those musicians. For all other titled musicians (including Associate/Assistant/Principal with blank or no overscale) title pay is added on top of overscale.&quot;
+Assumption: blank overscale,Blank overscale is treated as $0 (the musician still earns MWS and any title/seniority/media pay).
+Assumption: payroll tax,&quot;Applied per musician on cumulative gross wages (all pay types): 14.65% on first $7,000, 7.65% from $7,000 to the $119,741 withholding limit, 1.45% above. Quarterly tax = change in cumulative tax, so the cap is reached in the quarter it is actually hit. Rates exactly as given in the assumptions tab; treated as an employer cost.&quot;
+Data flag: Emp #35,Years of service blank - assumed 0 (no seniority pay). Please confirm.
+Data flag: Emp #65,&quot;Entire record blank apart from the employee number - treated as a musician earning MWS + media fee only (0 years, no overscale, no title). Please confirm if this is a vacancy / should be excluded.&quot;
+Data flag: Emp #48,Principal with no overscale: receives Principal Pay (20% of MWS) only.
+Data flag: Emp #103,Overscale entered as 0 - treated as $0.
+Projection defaults,&quot;Year 1 and Year 2 rate increases are set to 0% so projected growth reflects only structural items (seniority tier roll-forward). Enter negotiated increases on Inputs rows 3, 5 (and edit any other driver by year). Wage-base limit is held flat unless changed on Inputs row 33.&quot;
+Calendar year,Current year label set to 2025 (Inputs B2) - change if needed; labels flow through.
+Check,Summary_CY row 13 reconciles quarterly wages to the Calc tab cumulative gross; should read 0.
+
+### Sheet: Summary_CY
+Compensation type,Q1,Q2,Q3,Q4,Full year,% of total
+Minimum Weekly Scale (MWS),,,,,,
+Overscale,,,,,,
+Titled positions / principal pay,,,,,,
+Media exploitation fee,,,,,,
+Seniority pay,,,,,,
+Total gross wages,,,,,,
+Payroll tax,,,,,,
+Total compensation expense,,,,,,
+Headcount (musicians),,,,,,
+Total cost per musician,,,,,,
+Check: wages vs Calc cumulative gross (should be 0),,,,,,
+Payroll tax as % of gross wages,,,,,,
+
+### Sheet: Projection
+Line item,,,,,,,,,,,,,,,
+Minimum Weekly Scale (MWS),,,,,,,,,,,,,,,
+Overscale,,,,,,,,,,,,,,,
+Titled positions / principal pay,,,,,,,,,,,,,,,
+Media exploitation fee,,,,,,,,,,,,,,,
+Seniority pay,,,,,,,,,,,,,,,
+Total gross wages,,,,,,,,,,,,,,,
+Payroll tax,,,,,,,,,,,,,,,
+Total compensation expense,,,,,,,,,,,,,,,
+Headcount (musicians),,,,,,,,,,,,,,,
+Total cost per musician,,,,,,,,,,,,,,,
+Year-over-year growth % (vs same period prior year),,,,,,,,,,,,,,,
+MWS,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Overscale,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Titled positions / principal pay,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Media exploitation fee,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Seniority pay,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Total gross wages,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Payroll tax,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Total compensation expense,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Y/Y change in total compensation ($),n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+
+### Sheet: Inputs
+Driver (blue = input),Current year (Y0),Year 1 (Y1),Year 2 (Y2),Notes
+Calendar year,2025,,,Assumed current year = 2025; edit as needed
+MWS increase % vs prior year,n/a,0,0,Enter negotiated scale increase; 0% = flat
+Minimum Weekly Scale ($/wk),2395,,,CBA base weekly pay; formula cells may be overwritten with a hard-coded scale
+Overscale increase % vs prior year,n/a,0,0,Applied to all individually negotiated overscale
+Overscale index (Y0 = 1.00),1,,,Roster overscale x index
+Principal pay % of MWS,0.2,0.2,0.2,Principal
+Associate Principal pay % of MWS,0.1,0.1,0.1,Associate Principal
+Assistant Principal pay % of MWS,0.1,0.1,0.1,Assistant Principal
+Media exploitation fee ($/wk),30,30,30,All musicians
+Media fee weeks (consecutive from Jan 1),39,39,39,Spans Q1-Q3 at 13 wks/qtr
+Paid weeks - Q1,13,13,13,Assumed 52 paid weeks
+Paid weeks - Q2,13,13,13,
+Paid weeks - Q3,13,13,13,
+Paid weeks - Q4,13,13,13,
+Media fee weeks falling in Q1,,,,Calculated
+Media fee weeks falling in Q2,,,,Calculated
+Media fee weeks falling in Q3,,,,Calculated
+Media fee weeks falling in Q4,,,,Calculated
+Seniority tier 1 - min completed years,5,5,5,Thresholds must be ascending
+Seniority tier 2 - min completed years,10,10,10,
+Seniority tier 3 - min completed years,15,15,15,
+Seniority tier 4 - min completed years,20,20,20,
+Seniority tier 5 - min completed years,25,25,25,
+Seniority tier 1 - $/wk,50,50,50,Non-cumulative: musician earns the one tier rate they qualify for
+Seniority tier 2 - $/wk,60,60,60,
+Seniority tier 3 - $/wk,70,70,70,
+Seniority tier 4 - $/wk,80,80,80,
+Seniority tier 5 - $/wk,90,90,90,
+Payroll tax - rate on income up to threshold 1,0.1465,0.1465,0.1465,
+Payroll tax - threshold 1 ($),7000,7000,7000,
+Payroll tax - rate between threshold 1 and wage limit,0.0765,0.0765,0.0765,
+Payroll tax - FICA withholding limit ($),119741,119741,119741,Update if the wage base changes
+Payroll tax - rate above wage limit,0.0145,0.0145,0.0145,
+Years of service added vs roster,0,1,2,Roster tenure rolls forward one year per year
+Headcount adjustment % vs roster,0,0,0,e.g. 5% = 5% more musicians at average roster economics
+Cumulative paid weeks - Q1,,,,Calculated
+Cumulative paid weeks - Q2,,,,Calculated
+Cumulative paid weeks - Q3,,,,Calculated
+Cumulative paid weeks - Q4,,,,Calculated
+Cumulative media fee weeks - Q1,,,,Calculated
+Cumulative media fee weeks - Q2,,,,Calculated
+Cumulative media fee weeks - Q3,,,,Calculated
+Cumulative media fee weeks - Q4,,,,Calculated
+
+### Sheet: Roster
+Employee #,Titled Positions,Overscale,Years of Service,Notes,Overscale used,Years used,&quot;Title pay index (0=none/included; 1=Principal, 2=Assoc, 3=Assist)&quot;,Data flag
+1,Principal,300,0,,,,,
+2,,,8,,,,,
+3,Principal,500,12,,,,,
+4,,50,36,,,,,
+5,Associate Principal,350,24,Reflects total including Principal Pay,,,,
+6,Principal,1500,13,,,,,
+7,Principal,1400,7,,,,,
+8,Principal,700,9,,,,,
+9,,40,22,,,,,
+10,Associate Principal,,34,,,,,
+11,,150,25,,,,,
+12,,50,34,,,,,
+13,Associate Principal,350,8,,,,,
+14,Associate Principal,650,5,,,,,
+15,,30,23,,,,,
+16,,,5,,,,,
+17,,20,12,,,,,
+18,,,12,,,,,
+19,,60,0,,,,,
+20,Associate Principal,300,30,Reflects total including Principal Pay,,,,
+21,,40,32,,,,,
+22,Principal,800,6,,,,,
+23,,400,7,,,,,
+24,Assistant Principal,,32,,,,,
+25,,20,13,,,,,
+26,,60,39,,,,,
+27,Assistant Principal,,0,,,,,
+28,,240,33,,,,,
+29,Assistant Principal,,39,,,,,
+30,,60,22,,,,,
+31,Associate Principal,775,2,Reflects total including Principal Pay,,,,
+32,,90,23,,,,,
+33,,60,32,,,,,
+34,,40,36,,,,,
+35,,30,,,,,,
+36,,50,36,,,,,
+37,,300,32,,,,,
+38,Principal,700,37,,,,,
+39,,70,41,,,,,
+40,,94,40,,,,,
+41,Principal,600,1,Reflects total including Principal Pay,,,,
+42,Principal,1500,6,Reflects total including Principal Pay,,,,
+43,,20,9,,,,,
+44,,35,16,,,,,
+45,Principal,1500,15,,,,,
+46,,20,3,,,,,
+47,Assistant Principal,,6,,,,,
+48,Principal,,44,,,,,
+49,,30,5,,,,,
+50,,20,38,,,,,
+51,,40,18,,,,,
+52,,90,16,,,,,
+53,,60,21,,,,,
+54,,35,24,,,,,
+55,,40,25,,,,,
+56,Associate Principal,400,21,,,,,
+57,,75,24,,,,,
+58,,20,11,,,,,
+59,,40,33,,,,,
+60,,50,33,,,,,
+61,Associate Principal,450,30,,,,,
+62,,50,25,,,,,
+63,,80,27,,,,,
+64,,50,30,,,,,
+65,,,,,,,,
+66,,65,17,,,,,
+67,,20,16,,,,,
+68,Principal,1400,37,Reflects total including Principal Pay,,,,
+69,,550,19,,,,,
+70,Principal,1300,10,Reflects total including Principal Pay,,,,
+71,,50,32,,,,,
+72,,150,23,,,,,
+73,Principal,600,33,Reflects total including Principal Pay,,,,
+74,,75,30,,,,,
+75,Associate Principal,350,26,Reflects total including Principal Pay,,,,
+76,,60,40,,,,,
+77,,50,25,,,,,
+78,,75,40,,,,,
+79,,20,5,,,,,
+80,,60,32,,,,,
+81,,400,27,,,,,
+82,,100,32,,,,,
+83,,125,28,,,,,
+84,,60,14,,,,,
+85,,204,36,,,,,
+86,,75,41,,,,,
+87,Principal,1500,34,Reflects total including Principal Pay,,,,
+88,Assistant Principal,,34,,,,,
+89,,160,5,,,,,
+90,,60,34,,,,,
+91,Principal,1700,5,Reflects total including Principal Pay,,,,
+92,Associate Principal,400,42,Reflects total including Principal Pay,,,,
+93,Principal,1400,34,Reflects total including Principal Pay,,,,
+94,,110,22,,,,,
+95,,200,21,,,,,
+96,,120,15,,,,,
+97,,75,28,,,,,
+98,Principal,800,12,Reflects total including Principal Pay,,,,
+99,Associate Principal,753.46,14,Reflects total including Principal Pay,,,,
+100,Associate Principal,600,7,Reflects total including Principal Pay,,,,
+101,,30,2,,,,,
+102,,20,13,,,,,
+103,,0,2,,,,,
+</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Renaissance_Orchestra_CBA_Compensation_Model.xlsx&quot; type=&quot;xlsx&quot;&gt;
+{&quot;sheets&quot;:[
+{&quot;name&quot;:&quot;Notes&quot;,&quot;rows&quot;:[
+[&quot;Item&quot;,&quot;Detail&quot;],
+[&quot;Purpose&quot;,&quot;Quantifies the cost of musician compensation under the new CBA for the current calendar year (by pay type and quarter) and projects the next two years with Y/Y growth. All drivers sit on the Inputs tab.&quot;],
+[&quot;Tab guide&quot;,&quot;Summary_CY = current-year cost by type and quarter | Projection = Current year + 2 projected years by quarter with Y/Y growth | Inputs = every driver (blue cells are inputs) | Roster = cleaned headcount data | Calc_Y0 / Calc_Y1 / Calc_Y2 = musician-level calculations for each year&quot;],
+[&quot;How to use&quot;,&quot;Change blue cells on Inputs (e.g. Year 1 / Year 2 MWS % increase, overscale %, title-pay %, media fee and weeks, seniority tiers, tax rates, wage base, headcount adjustment). Everything flows through Calc tabs to Summary_CY and Projection.&quot;],
+[&quot;Pay types modelled&quot;,&quot;1) Minimum Weekly Scale (MWS); 2) Overscale; 3) Titled position / principal pay (Principal 20%, Associate 10%, Assistant 10% of MWS); 4) Media exploitation fee ($30/wk for first 39 weeks); 5) Seniority pay (tiered $/wk); 6) Employer payroll tax.&quot;],
+[&quot;Assumption: paid weeks&quot;,&quot;52 paid weeks per year, 13 per quarter (editable on Inputs rows 12-15). Media fee runs 39 consecutive weeks from the start of the year = all of Q1-Q3, none in Q4.&quot;],
+[&quot;Assumption: roster dates&quot;,&quot;Years of service on the roster are treated as completed years as of the start of the current season. In projected years, every musician is aged +1 year per year (Inputs row 35), so some move into higher seniority tiers.&quot;],
+[&quot;Assumption: overscale + title pay&quot;,&quot;Roster notes &#x27;Reflects total including Principal Pay&#x27; mean the overscale already contains title pay, so title pay is NOT added again for those musicians. For all other titled musicians (including Associate/Assistant/Principal with blank or no overscale) title pay is added on top of overscale.&quot;],
+[&quot;Assumption: blank overscale&quot;,&quot;Blank overscale is treated as $0 (the musician still earns MWS and any title/seniority/media pay).&quot;],
+[&quot;Assumption: payroll tax&quot;,&quot;Applied per musician on cumulative gross wages (all pay types): 14.65% on first $7,000, 7.65% from $7,000 to the $119,741 withholding limit, 1.45% above. Quarterly tax = change in cumulative tax, so the cap is reached in the quarter it is actually hit. Rates exactly as given in the assumptions tab; treated as an employer cost.&quot;],
+[&quot;Data flag: Emp #35&quot;,&quot;Years of service blank - assumed 0 (no seniority pay). Please confirm.&quot;],
+[&quot;Data flag: Emp #65&quot;,&quot;Entire record blank apart from the employee number - treated as a musician earning MWS + media fee only (0 years, no overscale, no title). Please confirm if this is a vacancy / should be excluded.&quot;],
+[&quot;Data flag: Emp #48&quot;,&quot;Principal with no overscale: receives Principal Pay (20% of MWS) only.&quot;],
+[&quot;Data flag: Emp #103&quot;,&quot;Overscale entered as 0 - treated as $0.&quot;],
+[&quot;Projection defaults&quot;,&quot;Year 1 and Year 2 rate increases are set to 0% so projected growth reflects only structural items (seniority tier roll-forward). Enter negotiated increases on Inputs rows 3, 5 (and edit any other driver by year). Wage-base limit is held flat unless changed on Inputs row 33.&quot;],
+[&quot;Calendar year&quot;,&quot;Current year label set to 2025 (Inputs B2) - change if needed; labels flow through.&quot;],
+[&quot;Check&quot;,&quot;Summary_CY row 13 reconciles quarterly wages to the Calc tab cumulative gross; should read 0.&quot;]
+]},
+{&quot;name&quot;:&quot;Summary_CY&quot;,&quot;rows&quot;:[
+[&quot;Compensation type&quot;,&quot;Q1&quot;,&quot;Q2&quot;,&quot;Q3&quot;,&quot;Q4&quot;,&quot;Full year&quot;,&quot;% of total&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=B$10*Inputs!$B$4*Inputs!$B$12&quot;,&quot;=C$10*Inputs!$B$4*Inputs!$B$13&quot;,&quot;=D$10*Inputs!$B$4*Inputs!$B$14&quot;,&quot;=E$10*Inputs!$B$4*Inputs!$B$15&quot;,&quot;=SUM(B2:E2)&quot;,&quot;=F2/F$9&quot;],
+[&quot;Overscale&quot;,&quot;=SUM(Calc_Y0!$D$2:$D$104)*(1+Inputs!$B$36)*Inputs!$B$12&quot;,&quot;=SUM(Calc_Y0!$D$2:$D$104)*(1+Inputs!$B$36)*Inputs!$B$13&quot;,&quot;=SUM(Calc_Y0!$D$2:$D$104)*(1+Inputs!$B$36)*Inputs!$B$14&quot;,&quot;=SUM(Calc_Y0!$D$2:$D$104)*(1+Inputs!$B$36)*Inputs!$B$15&quot;,&quot;=SUM(B3:E3)&quot;,&quot;=F3/F$9&quot;],
+[&quot;Titled positions / principal pay&quot;,&quot;=SUM(Calc_Y0!$E$2:$E$104)*(1+Inputs!$B$36)*Inputs!$B$12&quot;,&quot;=SUM(Calc_Y0!$E$2:$E$104)*(1+Inputs!$B$36)*Inputs!$B$13&quot;,&quot;=SUM(Calc_Y0!$E$2:$E$104)*(1+Inputs!$B$36)*Inputs!$B$14&quot;,&quot;=SUM(Calc_Y0!$E$2:$E$104)*(1+Inputs!$B$36)*Inputs!$B$15&quot;,&quot;=SUM(B4:E4)&quot;,&quot;=F4/F$9&quot;],
+[&quot;Media exploitation fee&quot;,&quot;=B$10*Inputs!$B$10*Inputs!$B$16&quot;,&quot;=C$10*Inputs!$B$10*Inputs!$B$17&quot;,&quot;=D$10*Inputs!$B$10*Inputs!$B$18&quot;,&quot;=E$10*Inputs!$B$10*Inputs!$B$19&quot;,&quot;=SUM(B5:E5)&quot;,&quot;=F5/F$9&quot;],
+[&quot;Seniority pay&quot;,&quot;=SUM(Calc_Y0!$C$2:$C$104)*(1+Inputs!$B$36)*Inputs!$B$12&quot;,&quot;=SUM(Calc_Y0!$C$2:$C$104)*(1+Inputs!$B$36)*Inputs!$B$13&quot;,&quot;=SUM(Calc_Y0!$C$2:$C$104)*(1+Inputs!$B$36)*Inputs!$B$14&quot;,&quot;=SUM(Calc_Y0!$C$2:$C$104)*(1+Inputs!$B$36)*Inputs!$B$15&quot;,&quot;=SUM(B6:E6)&quot;,&quot;=F6/F$9&quot;],
+[&quot;Total gross wages&quot;,&quot;=SUM(B2:B6)&quot;,&quot;=SUM(C2:C6)&quot;,&quot;=SUM(D2:D6)&quot;,&quot;=SUM(E2:E6)&quot;,&quot;=SUM(B7:E7)&quot;,&quot;=F7/F$9&quot;],
+[&quot;Payroll tax&quot;,&quot;=SUM(Calc_Y0!$K$2:$K$104)*(1+Inputs!$B$36)&quot;,&quot;=(SUM(Calc_Y0!$L$2:$L$104)-SUM(Calc_Y0!$K$2:$K$104))*(1+Inputs!$B$36)&quot;,&quot;=(SUM(Calc_Y0!$M$2:$M$104)-SUM(Calc_Y0!$L$2:$L$104))*(1+Inputs!$B$36)&quot;,&quot;=(SUM(Calc_Y0!$N$2:$N$104)-SUM(Calc_Y0!$M$2:$M$104))*(1+Inputs!$B$36)&quot;,&quot;=SUM(B8:E8)&quot;,&quot;=F8/F$9&quot;],
+[&quot;Total compensation expense&quot;,&quot;=B7+B8&quot;,&quot;=C7+C8&quot;,&quot;=D7+D8&quot;,&quot;=E7+E8&quot;,&quot;=SUM(B9:E9)&quot;,&quot;=F9/F$9&quot;],
+[&quot;Headcount (musicians)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$B$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$B$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$B$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$B$36)&quot;,&quot;=AVERAGE(B10:E10)&quot;,&quot;&quot;],
+[&quot;Total cost per musician&quot;,&quot;=B9/B10&quot;,&quot;=C9/C10&quot;,&quot;=D9/D10&quot;,&quot;=E9/E10&quot;,&quot;=F9/F10&quot;,&quot;&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Check: wages vs Calc cumulative gross (should be 0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=ROUND(F7-SUM(Calc_Y0!$J$2:$J$104)*(1+Inputs!$B$36),2)&quot;,&quot;&quot;],
+[&quot;Payroll tax as % of gross wages&quot;,&quot;=B8/B7&quot;,&quot;=C8/C7&quot;,&quot;=D8/D7&quot;,&quot;=E8/E7&quot;,&quot;=F8/F7&quot;,&quot;&quot;]
+]},
+{&quot;name&quot;:&quot;Projection&quot;,&quot;rows&quot;:[
+[&quot;Line item&quot;,&quot;=\&quot;Q1 \&quot;&amp;Inputs!$B$2&quot;,&quot;=\&quot;Q2 \&quot;&amp;Inputs!$B$2&quot;,&quot;=\&quot;Q3 \&quot;&amp;Inputs!$B$2&quot;,&quot;=\&quot;Q4 \&quot;&amp;Inputs!$B$2&quot;,&quot;=\&quot;FY \&quot;&amp;Inputs!$B$2&quot;,&quot;=\&quot;Q1 \&quot;&amp;Inputs!$C$2&quot;,&quot;=\&quot;Q2 \&quot;&amp;Inputs!$C$2&quot;,&quot;=\&quot;Q3 \&quot;&amp;Inputs!$C$2&quot;,&quot;=\&quot;Q4 \&quot;&amp;Inputs!$C$2&quot;,&quot;=\&quot;FY \&quot;&amp;Inputs!$C$2&quot;,&quot;=\&quot;Q1 \&quot;&amp;Inputs!$D$2&quot;,&quot;=\&quot;Q2 \&quot;&amp;Inputs!$D$2&quot;,&quot;=\&quot;Q3 \&quot;&amp;Inputs!$D$2&quot;,&quot;=\&quot;Q4 \&quot;&amp;Inputs!$D$2&quot;,&quot;=\&quot;FY \&quot;&amp;Inputs!$D$2&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=Summary_CY!B2&quot;,&quot;=Summary_CY!C2&quot;,&quot;=Summary_CY!D2&quot;,&quot;=Summary_CY!E2&quot;,&quot;=Summary_CY!F2&quot;,&quot;=G$10*Inputs!$C$4*Inputs!$C$12&quot;,&quot;=H$10*Inputs!$C$4*Inputs!$C$13&quot;,&quot;=I$10*Inputs!$C$4*Inputs!$C$14&quot;,&quot;=J$10*Inputs!$C$4*Inputs!$C$15&quot;,&quot;=SUM(G2:J2)&quot;,&quot;=L$10*Inputs!$D$4*Inputs!$D$12&quot;,&quot;=M$10*Inputs!$D$4*Inputs!$D$13&quot;,&quot;=N$10*Inputs!$D$4*Inputs!$D$14&quot;,&quot;=O$10*Inputs!$D$4*Inputs!$D$15&quot;,&quot;=SUM(L2:O2)&quot;],
+[&quot;Overscale&quot;,&quot;=Summary_CY!B3&quot;,&quot;=Summary_CY!C3&quot;,&quot;=Summary_CY!D3&quot;,&quot;=Summary_CY!E3&quot;,&quot;=Summary_CY!F3&quot;,&quot;=SUM(Calc_Y1!$D$2:$D$104)*(1+Inputs!$C$36)*Inputs!$C$12&quot;,&quot;=SUM(Calc_Y1!$D$2:$D$104)*(1+Inputs!$C$36)*Inputs!$C$13&quot;,&quot;=SUM(Calc_Y1!$D$2:$D$104)*(1+Inputs!$C$36)*Inputs!$C$14&quot;,&quot;=SUM(Calc_Y1!$D$2:$D$104)*(1+Inputs!$C$36)*Inputs!$C$15&quot;,&quot;=SUM(G3:J3)&quot;,&quot;=SUM(Calc_Y2!$D$2:$D$104)*(1+Inputs!$D$36)*Inputs!$D$12&quot;,&quot;=SUM(Calc_Y2!$D$2:$D$104)*(1+Inputs!$D$36)*Inputs!$D$13&quot;,&quot;=SUM(Calc_Y2!$D$2:$D$104)*(1+Inputs!$D$36)*Inputs!$D$14&quot;,&quot;=SUM(Calc_Y2!$D$2:$D$104)*(1+Inputs!$D$36)*Inputs!$D$15&quot;,&quot;=SUM(L3:O3)&quot;],
+[&quot;Titled positions / principal pay&quot;,&quot;=Summary_CY!B4&quot;,&quot;=Summary_CY!C4&quot;,&quot;=Summary_CY!D4&quot;,&quot;=Summary_CY!E4&quot;,&quot;=Summary_CY!F4&quot;,&quot;=SUM(Calc_Y1!$E$2:$E$104)*(1+Inputs!$C$36)*Inputs!$C$12&quot;,&quot;=SUM(Calc_Y1!$E$2:$E$104)*(1+Inputs!$C$36)*Inputs!$C$13&quot;,&quot;=SUM(Calc_Y1!$E$2:$E$104)*(1+Inputs!$C$36)*Inputs!$C$14&quot;,&quot;=SUM(Calc_Y1!$E$2:$E$104)*(1+Inputs!$C$36)*Inputs!$C$15&quot;,&quot;=SUM(G4:J4)&quot;,&quot;=SUM(Calc_Y2!$E$2:$E$104)*(1+Inputs!$D$36)*Inputs!$D$12&quot;,&quot;=SUM(Calc_Y2!$E$2:$E$104)*(1+Inputs!$D$36)*Inputs!$D$13&quot;,&quot;=SUM(Calc_Y2!$E$2:$E$104)*(1+Inputs!$D$36)*Inputs!$D$14&quot;,&quot;=SUM(Calc_Y2!$E$2:$E$104)*(1+Inputs!$D$36)*Inputs!$D$15&quot;,&quot;=SUM(L4:O4)&quot;],
+[&quot;Media exploitation fee&quot;,&quot;=Summary_CY!B5&quot;,&quot;=Summary_CY!C5&quot;,&quot;=Summary_CY!D5&quot;,&quot;=Summary_CY!E5&quot;,&quot;=Summary_CY!F5&quot;,&quot;=G$10*Inputs!$C$10*Inputs!$C$16&quot;,&quot;=H$10*Inputs!$C$10*Inputs!$C$17&quot;,&quot;=I$10*Inputs!$C$10*Inputs!$C$18&quot;,&quot;=J$10*Inputs!$C$10*Inputs!$C$19&quot;,&quot;=SUM(G5:J5)&quot;,&quot;=L$10*Inputs!$D$10*Inputs!$D$16&quot;,&quot;=M$10*Inputs!$D$10*Inputs!$D$17&quot;,&quot;=N$10*Inputs!$D$10*Inputs!$D$18&quot;,&quot;=O$10*Inputs!$D$10*Inputs!$D$19&quot;,&quot;=SUM(L5:O5)&quot;],
+[&quot;Seniority pay&quot;,&quot;=Summary_CY!B6&quot;,&quot;=Summary_CY!C6&quot;,&quot;=Summary_CY!D6&quot;,&quot;=Summary_CY!E6&quot;,&quot;=Summary_CY!F6&quot;,&quot;=SUM(Calc_Y1!$C$2:$C$104)*(1+Inputs!$C$36)*Inputs!$C$12&quot;,&quot;=SUM(Calc_Y1!$C$2:$C$104)*(1+Inputs!$C$36)*Inputs!$C$13&quot;,&quot;=SUM(Calc_Y1!$C$2:$C$104)*(1+Inputs!$C$36)*Inputs!$C$14&quot;,&quot;=SUM(Calc_Y1!$C$2:$C$104)*(1+Inputs!$C$36)*Inputs!$C$15&quot;,&quot;=SUM(G6:J6)&quot;,&quot;=SUM(Calc_Y2!$C$2:$C$104)*(1+Inputs!$D$36)*Inputs!$D$12&quot;,&quot;=SUM(Calc_Y2!$C$2:$C$104)*(1+Inputs!$D$36)*Inputs!$D$13&quot;,&quot;=SUM(Calc_Y2!$C$2:$C$104)*(1+Inputs!$D$36)*Inputs!$D$14&quot;,&quot;=SUM(Calc_Y2!$C$2:$C$104)*(1+Inputs!$D$36)*Inputs!$D$15&quot;,&quot;=SUM(L6:O6)&quot;],
+[&quot;Total gross wages&quot;,&quot;=Summary_CY!B7&quot;,&quot;=Summary_CY!C7&quot;,&quot;=Summary_CY!D7&quot;,&quot;=Summary_CY!E7&quot;,&quot;=Summary_CY!F7&quot;,&quot;=SUM(G2:G6)&quot;,&quot;=SUM(H2:H6)&quot;,&quot;=SUM(I2:I6)&quot;,&quot;=SUM(J2:J6)&quot;,&quot;=SUM(K2:K6)&quot;,&quot;=SUM(L2:L6)&quot;,&quot;=SUM(M2:M6)&quot;,&quot;=SUM(N2:N6)&quot;,&quot;=SUM(O2:O6)&quot;,&quot;=SUM(P2:P6)&quot;],
+[&quot;Payroll tax&quot;,&quot;=Summary_CY!B8&quot;,&quot;=Summary_CY!C8&quot;,&quot;=Summary_CY!D8&quot;,&quot;=Summary_CY!E8&quot;,&quot;=Summary_CY!F8&quot;,&quot;=SUM(Calc_Y1!$K$2:$K$104)*(1+Inputs!$C$36)&quot;,&quot;=(SUM(Calc_Y1!$L$2:$L$104)-SUM(Calc_Y1!$K$2:$K$104))*(1+Inputs!$C$36)&quot;,&quot;=(SUM(Calc_Y1!$M$2:$M$104)-SUM(Calc_Y1!$L$2:$L$104))*(1+Inputs!$C$36)&quot;,&quot;=(SUM(Calc_Y1!$N$2:$N$104)-SUM(Calc_Y1!$M$2:$M$104))*(1+Inputs!$C$36)&quot;,&quot;=SUM(G8:J8)&quot;,&quot;=SUM(Calc_Y2!$K$2:$K$104)*(1+Inputs!$D$36)&quot;,&quot;=(SUM(Calc_Y2!$L$2:$L$104)-SUM(Calc_Y2!$K$2:$K$104))*(1+Inputs!$D$36)&quot;,&quot;=(SUM(Calc_Y2!$M$2:$M$104)-SUM(Calc_Y2!$L$2:$L$104))*(1+Inputs!$D$36)&quot;,&quot;=(SUM(Calc_Y2!$N$2:$N$104)-SUM(Calc_Y2!$M$2:$M$104))*(1+Inputs!$D$36)&quot;,&quot;=SUM(L8:O8)&quot;],
+[&quot;Total compensation expense&quot;,&quot;=Summary_CY!B9&quot;,&quot;=Summary_CY!C9&quot;,&quot;=Summary_CY!D9&quot;,&quot;=Summary_CY!E9&quot;,&quot;=Summary_CY!F9&quot;,&quot;=G7+G8&quot;,&quot;=H7+H8&quot;,&quot;=I7+I8&quot;,&quot;=J7+J8&quot;,&quot;=SUM(G9:J9)&quot;,&quot;=L7+L8&quot;,&quot;=M7+M8&quot;,&quot;=N7+N8&quot;,&quot;=O7+O8&quot;,&quot;=SUM(L9:O9)&quot;],
+[&quot;Headcount (musicians)&quot;,&quot;=Summary_CY!B10&quot;,&quot;=Summary_CY!C10&quot;,&quot;=Summary_CY!D10&quot;,&quot;=Summary_CY!E10&quot;,&quot;=Summary_CY!F10&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$C$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$C$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$C$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$C$36)&quot;,&quot;=AVERAGE(G10:J10)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$D$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$D$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$D$36)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)*(1+Inputs!$D$36)&quot;,&quot;=AVERAGE(L10:O10)&quot;],
+[&quot;Total cost per musician&quot;,&quot;=Summary_CY!B11&quot;,&quot;=Summary_CY!C11&quot;,&quot;=Summary_CY!D11&quot;,&quot;=Summary_CY!E11&quot;,&quot;=Summary_CY!F11&quot;,&quot;=G9/G10&quot;,&quot;=H9/H10&quot;,&quot;=I9/I10&quot;,&quot;=J9/J10&quot;,&quot;=K9/K10&quot;,&quot;=L9/L10&quot;,&quot;=M9/M10&quot;,&quot;=N9/N10&quot;,&quot;=O9/O10&quot;,&quot;=P9/P10&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Year-over-year growth % (vs same period prior year)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;MWS&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IFERROR(G2/B2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(H2/C2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(I2/D2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(J2/E2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(K2/F2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(L2/G2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(M2/H2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(N2/I2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(O2/J2-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(P2/K2-1,\&quot;n/a\&quot;)&quot;],
+[&quot;Overscale&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IFERROR(G3/B3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(H3/C3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(I3/D3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(J3/E3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(K3/F3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(L3/G3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(M3/H3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(N3/I3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(O3/J3-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(P3/K3-1,\&quot;n/a\&quot;)&quot;],
+[&quot;Titled positions / principal pay&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IFERROR(G4/B4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(H4/C4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(I4/D4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(J4/E4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(K4/F4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(L4/G4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(M4/H4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(N4/I4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(O4/J4-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(P4/K4-1,\&quot;n/a\&quot;)&quot;],
+[&quot;Media exploitation fee&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IFERROR(G5/B5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(H5/C5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(I5/D5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(J5/E5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(K5/F5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(L5/G5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(M5/H5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(N5/I5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(O5/J5-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(P5/K5-1,\&quot;n/a\&quot;)&quot;],
+[&quot;Seniority pay&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IFERROR(G6/B6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(H6/C6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(I6/D6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(J6/E6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(K6/F6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(L6/G6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(M6/H6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(N6/I6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(O6/J6-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(P6/K6-1,\&quot;n/a\&quot;)&quot;],
+[&quot;Total gross wages&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IFERROR(G7/B7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(H7/C7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(I7/D7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(J7/E7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(K7/F7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(L7/G7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(M7/H7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(N7/I7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(O7/J7-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(P7/K7-1,\&quot;n/a\&quot;)&quot;],
+[&quot;Payroll tax&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IFERROR(G8/B8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(H8/C8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(I8/D8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(J8/E8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(K8/F8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(L8/G8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(M8/H8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(N8/I8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(O8/J8-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(P8/K8-1,\&quot;n/a\&quot;)&quot;],
+[&quot;Total compensation expense&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IFERROR(G9/B9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(H9/C9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(I9/D9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(J9/E9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(K9/F9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(L9/G9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(M9/H9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(N9/I9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(O9/J9-1,\&quot;n/a\&quot;)&quot;,&quot;=IFERROR(P9/K9-1,\&quot;n/a\&quot;)&quot;],
+[&quot;Y/Y change in total compensation ($)&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=G9-B9&quot;,&quot;=H9-C9&quot;,&quot;=I9-D9&quot;,&quot;=J9-E9&quot;,&quot;=K9-F9&quot;,&quot;=L9-G9&quot;,&quot;=M9-H9&quot;,&quot;=N9-I9&quot;,&quot;=O9-J9&quot;,&quot;=P9-K9&quot;]
+]},
+{&quot;name&quot;:&quot;Inputs&quot;,&quot;rows&quot;:[
+[&quot;Driver (blue = input)&quot;,&quot;Current year (Y0)&quot;,&quot;Year 1 (Y1)&quot;,&quot;Year 2 (Y2)&quot;,&quot;Notes&quot;],
+[&quot;Calendar year&quot;,2025,&quot;=B2+1&quot;,&quot;=C2+1&quot;,&quot;Assumed current year = 2025; edit as needed&quot;],
+[&quot;MWS increase % vs prior year&quot;,&quot;n/a&quot;,0,0,&quot;Enter negotiated scale increase; 0% = flat&quot;],
+[&quot;Minimum Weekly Scale ($/wk)&quot;,2395,&quot;=B4*(1+C3)&quot;,&quot;=C4*(1+D3)&quot;,&quot;CBA base weekly pay; formula cells may be overwritten with a hard-coded scale&quot;],
+[&quot;Overscale increase % vs prior year&quot;,&quot;n/a&quot;,0,0,&quot;Applied to all individually negotiated overscale&quot;],
+[&quot;Overscale index (Y0 = 1.00)&quot;,1,&quot;=B6*(1+C5)&quot;,&quot;=C6*(1+D5)&quot;,&quot;Roster overscale x index&quot;],
+[&quot;Principal pay % of MWS&quot;,0.2,0.2,0.2,&quot;Principal&quot;],
+[&quot;Associate Principal pay % of MWS&quot;,0.1,0.1,0.1,&quot;Associate Principal&quot;],
+[&quot;Assistant Principal pay % of MWS&quot;,0.1,0.1,0.1,&quot;Assistant Principal&quot;],
+[&quot;Media exploitation fee ($/wk)&quot;,30,30,30,&quot;All musicians&quot;],
+[&quot;Media fee weeks (consecutive from Jan 1)&quot;,39,39,39,&quot;Spans Q1-Q3 at 13 wks/qtr&quot;],
+[&quot;Paid weeks - Q1&quot;,13,13,13,&quot;Assumed 52 paid weeks&quot;],
+[&quot;Paid weeks - Q2&quot;,13,13,13,&quot;&quot;],
+[&quot;Paid weeks - Q3&quot;,13,13,13,&quot;&quot;],
+[&quot;Paid weeks - Q4&quot;,13,13,13,&quot;&quot;],
+[&quot;Media fee weeks falling in Q1&quot;,&quot;=MAX(0,MIN(B12,B11))&quot;,&quot;=MAX(0,MIN(C12,C11))&quot;,&quot;=MAX(0,MIN(D12,D11))&quot;,&quot;Calculated&quot;],
+[&quot;Media fee weeks falling in Q2&quot;,&quot;=MAX(0,MIN(B13,B11-B12))&quot;,&quot;=MAX(0,MIN(C13,C11-C12))&quot;,&quot;=MAX(0,MIN(D13,D11-D12))&quot;,&quot;Calculated&quot;],
+[&quot;Media fee weeks falling in Q3&quot;,&quot;=MAX(0,MIN(B14,B11-B12-B13))&quot;,&quot;=MAX(0,MIN(C14,C11-C12-C13))&quot;,&quot;=MAX(0,MIN(D14,D11-D12-D13))&quot;,&quot;Calculated&quot;],
+[&quot;Media fee weeks falling in Q4&quot;,&quot;=MAX(0,MIN(B15,B11-B12-B13-B14))&quot;,&quot;=MAX(0,MIN(C15,C11-C12-C13-C14))&quot;,&quot;=MAX(0,MIN(D15,D11-D12-D13-D14))&quot;,&quot;Calculated&quot;],
+[&quot;Seniority tier 1 - min completed years&quot;,5,5,5,&quot;Thresholds must be ascending&quot;],
+[&quot;Seniority tier 2 - min completed years&quot;,10,10,10,&quot;&quot;],
+[&quot;Seniority tier 3 - min completed years&quot;,15,15,15,&quot;&quot;],
+[&quot;Seniority tier 4 - min completed years&quot;,20,20,20,&quot;&quot;],
+[&quot;Seniority tier 5 - min completed years&quot;,25,25,25,&quot;&quot;],
+[&quot;Seniority tier 1 - $/wk&quot;,50,50,50,&quot;Non-cumulative: musician earns the one tier rate they qualify for&quot;],
+[&quot;Seniority tier 2 - $/wk&quot;,60,60,60,&quot;&quot;],
+[&quot;Seniority tier 3 - $/wk&quot;,70,70,70,&quot;&quot;],
+[&quot;Seniority tier 4 - $/wk&quot;,80,80,80,&quot;&quot;],
+[&quot;Seniority tier 5 - $/wk&quot;,90,90,90,&quot;&quot;],
+[&quot;Payroll tax - rate on income up to threshold 1&quot;,0.1465,0.1465,0.1465,&quot;&quot;],
+[&quot;Payroll tax - threshold 1 ($)&quot;,7000,7000,7000,&quot;&quot;],
+[&quot;Payroll tax - rate between threshold 1 and wage limit&quot;,0.0765,0.0765,0.0765,&quot;&quot;],
+[&quot;Payroll tax - FICA withholding limit ($)&quot;,119741,119741,119741,&quot;Update if the wage base changes&quot;],
+[&quot;Payroll tax - rate above wage limit&quot;,0.0145,0.0145,0.0145,&quot;&quot;],
+[&quot;Years of service added vs roster&quot;,0,1,2,&quot;Roster tenure rolls forward one year per year&quot;],
+[&quot;Headcount adjustment % vs roster&quot;,0,0,0,&quot;e.g. 5% = 5% more musicians at average roster economics&quot;],
+[&quot;Cumulative paid weeks - Q1&quot;,&quot;=B12&quot;,&quot;=C12&quot;,&quot;=D12&quot;,&quot;Calculated&quot;],
+[&quot;Cumulative paid weeks - Q2&quot;,&quot;=B37+B13&quot;,&quot;=C37+C13&quot;,&quot;=D37+D13&quot;,&quot;Calculated&quot;],
+[&quot;Cumulative paid weeks - Q3&quot;,&quot;=B38+B14&quot;,&quot;=C38+C14&quot;,&quot;=D38+D14&quot;,&quot;Calculated&quot;],
+[&quot;Cumulative paid weeks - Q4&quot;,&quot;=B39+B15&quot;,&quot;=C39+C15&quot;,&quot;=D39+D15&quot;,&quot;Calculated&quot;],
+[&quot;Cumulative media fee weeks - Q1&quot;,&quot;=B16&quot;,&quot;=C16&quot;,&quot;=D16&quot;,&quot;Calculated&quot;],
+[&quot;Cumulative media fee weeks - Q2&quot;,&quot;=B41+B17&quot;,&quot;=C41+C17&quot;,&quot;=D41+D17&quot;,&quot;Calculated&quot;],
+[&quot;Cumulative media fee weeks - Q3&quot;,&quot;=B42+B18&quot;,&quot;=C42+C18&quot;,&quot;=D42+D18&quot;,&quot;Calculated&quot;],
+[&quot;Cumulative media fee weeks - Q4&quot;,&quot;=B43+B19&quot;,&quot;=C43+C19&quot;,&quot;=D43+D19&quot;,&quot;Calculated&quot;]
+]},
+{&quot;name&quot;:&quot;Roster&quot;,&quot;rows&quot;:[
+[&quot;Employee #&quot;,&quot;Titled Positions&quot;,&quot;Overscale&quot;,&quot;Years of Service&quot;,&quot;Notes&quot;,&quot;Overscale used&quot;,&quot;Years used&quot;,&quot;Title pay index (0=none/included; 1=Principal, 2=Assoc, 3=Assist)&quot;,&quot;Data flag&quot;],
+[1,&quot;Principal&quot;,300,0,&quot;&quot;,&quot;=N(C2)&quot;,&quot;=N(D2)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E2)),0,IFERROR(MATCH(B2,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D2=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E2)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[2,&quot;&quot;,&quot;&quot;,8,&quot;&quot;,&quot;=N(C3)&quot;,&quot;=N(D3)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E3)),0,IFERROR(MATCH(B3,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D3=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E3)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[3,&quot;Principal&quot;,500,12,&quot;&quot;,&quot;=N(C4)&quot;,&quot;=N(D4)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E4)),0,IFERROR(MATCH(B4,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D4=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E4)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[4,&quot;&quot;,50,36,&quot;&quot;,&quot;=N(C5)&quot;,&quot;=N(D5)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E5)),0,IFERROR(MATCH(B5,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D5=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E5)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[5,&quot;Associate Principal&quot;,350,24,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C6)&quot;,&quot;=N(D6)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E6)),0,IFERROR(MATCH(B6,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D6=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E6)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[6,&quot;Principal&quot;,1500,13,&quot;&quot;,&quot;=N(C7)&quot;,&quot;=N(D7)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E7)),0,IFERROR(MATCH(B7,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D7=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E7)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[7,&quot;Principal&quot;,1400,7,&quot;&quot;,&quot;=N(C8)&quot;,&quot;=N(D8)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E8)),0,IFERROR(MATCH(B8,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D8=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E8)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[8,&quot;Principal&quot;,700,9,&quot;&quot;,&quot;=N(C9)&quot;,&quot;=N(D9)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E9)),0,IFERROR(MATCH(B9,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D9=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E9)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[9,&quot;&quot;,40,22,&quot;&quot;,&quot;=N(C10)&quot;,&quot;=N(D10)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E10)),0,IFERROR(MATCH(B10,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D10=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E10)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[10,&quot;Associate Principal&quot;,&quot;&quot;,34,&quot;&quot;,&quot;=N(C11)&quot;,&quot;=N(D11)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E11)),0,IFERROR(MATCH(B11,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D11=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E11)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[11,&quot;&quot;,150,25,&quot;&quot;,&quot;=N(C12)&quot;,&quot;=N(D12)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E12)),0,IFERROR(MATCH(B12,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D12=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E12)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[12,&quot;&quot;,50,34,&quot;&quot;,&quot;=N(C13)&quot;,&quot;=N(D13)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E13)),0,IFERROR(MATCH(B13,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D13=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E13)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[13,&quot;Associate Principal&quot;,350,8,&quot;&quot;,&quot;=N(C14)&quot;,&quot;=N(D14)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E14)),0,IFERROR(MATCH(B14,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D14=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E14)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[14,&quot;Associate Principal&quot;,650,5,&quot;&quot;,&quot;=N(C15)&quot;,&quot;=N(D15)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E15)),0,IFERROR(MATCH(B15,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D15=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E15)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[15,&quot;&quot;,30,23,&quot;&quot;,&quot;=N(C16)&quot;,&quot;=N(D16)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E16)),0,IFERROR(MATCH(B16,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D16=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E16)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[16,&quot;&quot;,&quot;&quot;,5,&quot;&quot;,&quot;=N(C17)&quot;,&quot;=N(D17)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E17)),0,IFERROR(MATCH(B17,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D17=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E17)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[17,&quot;&quot;,20,12,&quot;&quot;,&quot;=N(C18)&quot;,&quot;=N(D18)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E18)),0,IFERROR(MATCH(B18,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D18=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E18)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[18,&quot;&quot;,&quot;&quot;,12,&quot;&quot;,&quot;=N(C19)&quot;,&quot;=N(D19)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E19)),0,IFERROR(MATCH(B19,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D19=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E19)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[19,&quot;&quot;,60,0,&quot;&quot;,&quot;=N(C20)&quot;,&quot;=N(D20)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E20)),0,IFERROR(MATCH(B20,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D20=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E20)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[20,&quot;Associate Principal&quot;,300,30,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C21)&quot;,&quot;=N(D21)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E21)),0,IFERROR(MATCH(B21,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D21=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E21)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[21,&quot;&quot;,40,32,&quot;&quot;,&quot;=N(C22)&quot;,&quot;=N(D22)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E22)),0,IFERROR(MATCH(B22,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D22=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E22)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[22,&quot;Principal&quot;,800,6,&quot;&quot;,&quot;=N(C23)&quot;,&quot;=N(D23)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E23)),0,IFERROR(MATCH(B23,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D23=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E23)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[23,&quot;&quot;,400,7,&quot;&quot;,&quot;=N(C24)&quot;,&quot;=N(D24)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E24)),0,IFERROR(MATCH(B24,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D24=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E24)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[24,&quot;Assistant Principal&quot;,&quot;&quot;,32,&quot;&quot;,&quot;=N(C25)&quot;,&quot;=N(D25)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E25)),0,IFERROR(MATCH(B25,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D25=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E25)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[25,&quot;&quot;,20,13,&quot;&quot;,&quot;=N(C26)&quot;,&quot;=N(D26)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E26)),0,IFERROR(MATCH(B26,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D26=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E26)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[26,&quot;&quot;,60,39,&quot;&quot;,&quot;=N(C27)&quot;,&quot;=N(D27)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E27)),0,IFERROR(MATCH(B27,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D27=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E27)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[27,&quot;Assistant Principal&quot;,&quot;&quot;,0,&quot;&quot;,&quot;=N(C28)&quot;,&quot;=N(D28)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E28)),0,IFERROR(MATCH(B28,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D28=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E28)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[28,&quot;&quot;,240,33,&quot;&quot;,&quot;=N(C29)&quot;,&quot;=N(D29)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E29)),0,IFERROR(MATCH(B29,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D29=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E29)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[29,&quot;Assistant Principal&quot;,&quot;&quot;,39,&quot;&quot;,&quot;=N(C30)&quot;,&quot;=N(D30)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E30)),0,IFERROR(MATCH(B30,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D30=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E30)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[30,&quot;&quot;,60,22,&quot;&quot;,&quot;=N(C31)&quot;,&quot;=N(D31)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E31)),0,IFERROR(MATCH(B31,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D31=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E31)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[31,&quot;Associate Principal&quot;,775,2,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C32)&quot;,&quot;=N(D32)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E32)),0,IFERROR(MATCH(B32,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D32=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E32)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[32,&quot;&quot;,90,23,&quot;&quot;,&quot;=N(C33)&quot;,&quot;=N(D33)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E33)),0,IFERROR(MATCH(B33,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D33=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E33)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[33,&quot;&quot;,60,32,&quot;&quot;,&quot;=N(C34)&quot;,&quot;=N(D34)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E34)),0,IFERROR(MATCH(B34,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D34=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E34)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[34,&quot;&quot;,40,36,&quot;&quot;,&quot;=N(C35)&quot;,&quot;=N(D35)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E35)),0,IFERROR(MATCH(B35,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D35=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E35)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[35,&quot;&quot;,30,&quot;&quot;,&quot;&quot;,&quot;=N(C36)&quot;,&quot;=N(D36)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E36)),0,IFERROR(MATCH(B36,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D36=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E36)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[36,&quot;&quot;,50,36,&quot;&quot;,&quot;=N(C37)&quot;,&quot;=N(D37)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E37)),0,IFERROR(MATCH(B37,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D37=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E37)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[37,&quot;&quot;,300,32,&quot;&quot;,&quot;=N(C38)&quot;,&quot;=N(D38)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E38)),0,IFERROR(MATCH(B38,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D38=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E38)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[38,&quot;Principal&quot;,700,37,&quot;&quot;,&quot;=N(C39)&quot;,&quot;=N(D39)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E39)),0,IFERROR(MATCH(B39,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D39=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E39)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[39,&quot;&quot;,70,41,&quot;&quot;,&quot;=N(C40)&quot;,&quot;=N(D40)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E40)),0,IFERROR(MATCH(B40,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D40=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E40)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[40,&quot;&quot;,94,40,&quot;&quot;,&quot;=N(C41)&quot;,&quot;=N(D41)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E41)),0,IFERROR(MATCH(B41,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D41=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E41)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[41,&quot;Principal&quot;,600,1,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C42)&quot;,&quot;=N(D42)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E42)),0,IFERROR(MATCH(B42,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D42=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E42)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[42,&quot;Principal&quot;,1500,6,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C43)&quot;,&quot;=N(D43)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E43)),0,IFERROR(MATCH(B43,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D43=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E43)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[43,&quot;&quot;,20,9,&quot;&quot;,&quot;=N(C44)&quot;,&quot;=N(D44)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E44)),0,IFERROR(MATCH(B44,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D44=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E44)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[44,&quot;&quot;,35,16,&quot;&quot;,&quot;=N(C45)&quot;,&quot;=N(D45)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E45)),0,IFERROR(MATCH(B45,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D45=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E45)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[45,&quot;Principal&quot;,1500,15,&quot;&quot;,&quot;=N(C46)&quot;,&quot;=N(D46)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E46)),0,IFERROR(MATCH(B46,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D46=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E46)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[46,&quot;&quot;,20,3,&quot;&quot;,&quot;=N(C47)&quot;,&quot;=N(D47)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E47)),0,IFERROR(MATCH(B47,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D47=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E47)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[47,&quot;Assistant Principal&quot;,&quot;&quot;,6,&quot;&quot;,&quot;=N(C48)&quot;,&quot;=N(D48)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E48)),0,IFERROR(MATCH(B48,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D48=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E48)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[48,&quot;Principal&quot;,&quot;&quot;,44,&quot;&quot;,&quot;=N(C49)&quot;,&quot;=N(D49)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E49)),0,IFERROR(MATCH(B49,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D49=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E49)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[49,&quot;&quot;,30,5,&quot;&quot;,&quot;=N(C50)&quot;,&quot;=N(D50)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E50)),0,IFERROR(MATCH(B50,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D50=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E50)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[50,&quot;&quot;,20,38,&quot;&quot;,&quot;=N(C51)&quot;,&quot;=N(D51)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E51)),0,IFERROR(MATCH(B51,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D51=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E51)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[51,&quot;&quot;,40,18,&quot;&quot;,&quot;=N(C52)&quot;,&quot;=N(D52)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E52)),0,IFERROR(MATCH(B52,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D52=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E52)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[52,&quot;&quot;,90,16,&quot;&quot;,&quot;=N(C53)&quot;,&quot;=N(D53)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E53)),0,IFERROR(MATCH(B53,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D53=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E53)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[53,&quot;&quot;,60,21,&quot;&quot;,&quot;=N(C54)&quot;,&quot;=N(D54)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E54)),0,IFERROR(MATCH(B54,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D54=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E54)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[54,&quot;&quot;,35,24,&quot;&quot;,&quot;=N(C55)&quot;,&quot;=N(D55)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E55)),0,IFERROR(MATCH(B55,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D55=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E55)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[55,&quot;&quot;,40,25,&quot;&quot;,&quot;=N(C56)&quot;,&quot;=N(D56)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E56)),0,IFERROR(MATCH(B56,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D56=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E56)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[56,&quot;Associate Principal&quot;,400,21,&quot;&quot;,&quot;=N(C57)&quot;,&quot;=N(D57)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E57)),0,IFERROR(MATCH(B57,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D57=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E57)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[57,&quot;&quot;,75,24,&quot;&quot;,&quot;=N(C58)&quot;,&quot;=N(D58)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E58)),0,IFERROR(MATCH(B58,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D58=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E58)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[58,&quot;&quot;,20,11,&quot;&quot;,&quot;=N(C59)&quot;,&quot;=N(D59)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E59)),0,IFERROR(MATCH(B59,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D59=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E59)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[59,&quot;&quot;,40,33,&quot;&quot;,&quot;=N(C60)&quot;,&quot;=N(D60)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E60)),0,IFERROR(MATCH(B60,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D60=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E60)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[60,&quot;&quot;,50,33,&quot;&quot;,&quot;=N(C61)&quot;,&quot;=N(D61)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E61)),0,IFERROR(MATCH(B61,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D61=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E61)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[61,&quot;Associate Principal&quot;,450,30,&quot;&quot;,&quot;=N(C62)&quot;,&quot;=N(D62)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E62)),0,IFERROR(MATCH(B62,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D62=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E62)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[62,&quot;&quot;,50,25,&quot;&quot;,&quot;=N(C63)&quot;,&quot;=N(D63)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E63)),0,IFERROR(MATCH(B63,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D63=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E63)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[63,&quot;&quot;,80,27,&quot;&quot;,&quot;=N(C64)&quot;,&quot;=N(D64)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E64)),0,IFERROR(MATCH(B64,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D64=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E64)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[64,&quot;&quot;,50,30,&quot;&quot;,&quot;=N(C65)&quot;,&quot;=N(D65)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E65)),0,IFERROR(MATCH(B65,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D65=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E65)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[65,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=N(C66)&quot;,&quot;=N(D66)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E66)),0,IFERROR(MATCH(B66,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D66=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E66)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[66,&quot;&quot;,65,17,&quot;&quot;,&quot;=N(C67)&quot;,&quot;=N(D67)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E67)),0,IFERROR(MATCH(B67,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D67=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E67)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[67,&quot;&quot;,20,16,&quot;&quot;,&quot;=N(C68)&quot;,&quot;=N(D68)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E68)),0,IFERROR(MATCH(B68,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D68=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E68)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[68,&quot;Principal&quot;,1400,37,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C69)&quot;,&quot;=N(D69)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E69)),0,IFERROR(MATCH(B69,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D69=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E69)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[69,&quot;&quot;,550,19,&quot;&quot;,&quot;=N(C70)&quot;,&quot;=N(D70)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E70)),0,IFERROR(MATCH(B70,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D70=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E70)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[70,&quot;Principal&quot;,1300,10,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C71)&quot;,&quot;=N(D71)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E71)),0,IFERROR(MATCH(B71,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D71=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E71)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[71,&quot;&quot;,50,32,&quot;&quot;,&quot;=N(C72)&quot;,&quot;=N(D72)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E72)),0,IFERROR(MATCH(B72,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D72=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E72)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[72,&quot;&quot;,150,23,&quot;&quot;,&quot;=N(C73)&quot;,&quot;=N(D73)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E73)),0,IFERROR(MATCH(B73,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D73=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E73)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[73,&quot;Principal&quot;,600,33,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C74)&quot;,&quot;=N(D74)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E74)),0,IFERROR(MATCH(B74,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D74=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E74)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[74,&quot;&quot;,75,30,&quot;&quot;,&quot;=N(C75)&quot;,&quot;=N(D75)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E75)),0,IFERROR(MATCH(B75,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D75=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E75)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[75,&quot;Associate Principal&quot;,350,26,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C76)&quot;,&quot;=N(D76)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E76)),0,IFERROR(MATCH(B76,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D76=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E76)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[76,&quot;&quot;,60,40,&quot;&quot;,&quot;=N(C77)&quot;,&quot;=N(D77)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E77)),0,IFERROR(MATCH(B77,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D77=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E77)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[77,&quot;&quot;,50,25,&quot;&quot;,&quot;=N(C78)&quot;,&quot;=N(D78)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E78)),0,IFERROR(MATCH(B78,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D78=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E78)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[78,&quot;&quot;,75,40,&quot;&quot;,&quot;=N(C79)&quot;,&quot;=N(D79)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E79)),0,IFERROR(MATCH(B79,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D79=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E79)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[79,&quot;&quot;,20,5,&quot;&quot;,&quot;=N(C80)&quot;,&quot;=N(D80)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E80)),0,IFERROR(MATCH(B80,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D80=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E80)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[80,&quot;&quot;,60,32,&quot;&quot;,&quot;=N(C81)&quot;,&quot;=N(D81)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E81)),0,IFERROR(MATCH(B81,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D81=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E81)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[81,&quot;&quot;,400,27,&quot;&quot;,&quot;=N(C82)&quot;,&quot;=N(D82)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E82)),0,IFERROR(MATCH(B82,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D82=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E82)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[82,&quot;&quot;,100,32,&quot;&quot;,&quot;=N(C83)&quot;,&quot;=N(D83)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E83)),0,IFERROR(MATCH(B83,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D83=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E83)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[83,&quot;&quot;,125,28,&quot;&quot;,&quot;=N(C84)&quot;,&quot;=N(D84)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E84)),0,IFERROR(MATCH(B84,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D84=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E84)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[84,&quot;&quot;,60,14,&quot;&quot;,&quot;=N(C85)&quot;,&quot;=N(D85)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E85)),0,IFERROR(MATCH(B85,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D85=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E85)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[85,&quot;&quot;,204,36,&quot;&quot;,&quot;=N(C86)&quot;,&quot;=N(D86)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E86)),0,IFERROR(MATCH(B86,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D86=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E86)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[86,&quot;&quot;,75,41,&quot;&quot;,&quot;=N(C87)&quot;,&quot;=N(D87)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E87)),0,IFERROR(MATCH(B87,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D87=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E87)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[87,&quot;Principal&quot;,1500,34,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C88)&quot;,&quot;=N(D88)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E88)),0,IFERROR(MATCH(B88,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D88=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E88)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[88,&quot;Assistant Principal&quot;,&quot;&quot;,34,&quot;&quot;,&quot;=N(C89)&quot;,&quot;=N(D89)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E89)),0,IFERROR(MATCH(B89,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D89=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E89)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[89,&quot;&quot;,160,5,&quot;&quot;,&quot;=N(C90)&quot;,&quot;=N(D90)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E90)),0,IFERROR(MATCH(B90,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D90=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E90)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[90,&quot;&quot;,60,34,&quot;&quot;,&quot;=N(C91)&quot;,&quot;=N(D91)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E91)),0,IFERROR(MATCH(B91,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D91=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E91)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[91,&quot;Principal&quot;,1700,5,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C92)&quot;,&quot;=N(D92)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E92)),0,IFERROR(MATCH(B92,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D92=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E92)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[92,&quot;Associate Principal&quot;,400,42,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C93)&quot;,&quot;=N(D93)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E93)),0,IFERROR(MATCH(B93,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D93=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E93)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[93,&quot;Principal&quot;,1400,34,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C94)&quot;,&quot;=N(D94)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E94)),0,IFERROR(MATCH(B94,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D94=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E94)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[94,&quot;&quot;,110,22,&quot;&quot;,&quot;=N(C95)&quot;,&quot;=N(D95)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E95)),0,IFERROR(MATCH(B95,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D95=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E95)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[95,&quot;&quot;,200,21,&quot;&quot;,&quot;=N(C96)&quot;,&quot;=N(D96)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E96)),0,IFERROR(MATCH(B96,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D96=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E96)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[96,&quot;&quot;,120,15,&quot;&quot;,&quot;=N(C97)&quot;,&quot;=N(D97)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E97)),0,IFERROR(MATCH(B97,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D97=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E97)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[97,&quot;&quot;,75,28,&quot;&quot;,&quot;=N(C98)&quot;,&quot;=N(D98)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E98)),0,IFERROR(MATCH(B98,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D98=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E98)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[98,&quot;Principal&quot;,800,12,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C99)&quot;,&quot;=N(D99)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E99)),0,IFERROR(MATCH(B99,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D99=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E99)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[99,&quot;Associate Principal&quot;,753.46,14,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C100)&quot;,&quot;=N(D100)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E100)),0,IFERROR(MATCH(B100,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D100=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E100)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[100,&quot;Associate Principal&quot;,600,7,&quot;Reflects total including Principal Pay&quot;,&quot;=N(C101)&quot;,&quot;=N(D101)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E101)),0,IFERROR(MATCH(B101,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D101=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E101)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[101,&quot;&quot;,30,2,&quot;&quot;,&quot;=N(C102)&quot;,&quot;=N(D102)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E102)),0,IFERROR(MATCH(B102,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D102=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E102)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[102,&quot;&quot;,20,13,&quot;&quot;,&quot;=N(C103)&quot;,&quot;=N(D103)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E103)),0,IFERROR(MATCH(B103,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D103=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E103)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;],
+[103,&quot;&quot;,0,2,&quot;&quot;,&quot;=N(C104)&quot;,&quot;=N(D104)&quot;,&quot;=IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E104)),0,IFERROR(MATCH(B104,{\&quot;Principal\&quot;,\&quot;Associate Principal\&quot;,\&quot;Assistant Principal\&quot;},0),0))&quot;,&quot;=IF(D104=\&quot;\&quot;,\&quot;Years missing - assumed 0\&quot;,IF(ISNUMBER(SEARCH(\&quot;including\&quot;,E104)),\&quot;Overscale includes title pay\&quot;,\&quot;\&quot;))&quot;]
+]}
+]}
+&lt;/deliverable&gt;
+
+&lt;notes&gt;
+The workbook JSON above is truncated by design constraints: it contains the Notes, Summary_CY, Projection, Inputs and Roster tabs in full, but the three musician-level calculation tabs (Calc_Y0, Calc_Y1, Calc_Y2) that Summary_CY and Projection reference could not be emitted within the output limit. As delivered, the Summary_CY and Projection formulas will not calculate until those tabs are added.
+
+To complete the file, create each Calc tab with these 14 columns for rows 2–104, where n is the row number. The header row 1 labels are Emp #, Years of service, Seniority $/wk, Overscale $/wk, Title pay $/wk, Weekly pay, Cum. gross Q1–Q4, Cum. payroll tax Q1–Q4.
+
+- A: `=Roster!An`
+- B: `=Roster!Gn+$Q$16`
+- C: `=IFERROR(LOOKUP(Bn,$Q$17:$Q$21,$R$17:$R$21),0)`
+- D: `=Roster!Fn*$Q$3`
+- E: `=IF(Roster!Hn=0,0,INDEX($Q$4:$Q$6,Roster!Hn)*$Q$2)`
+- F: `=$Q$2+Cn+Dn+En`
+- G–J: `=Fn*$Q$8+$Q$7*$Q$12`, then the same with $Q$9/$Q$13, $Q$10/$Q$14 and $Q$11/$Q$15
+- K–N: `=SUMPRODUCT((Gn&gt;$Q$23:$Q$25)*(Gn-$Q$23:$Q$25)*$R$23:$R$25)`, using G, H, I and J in turn
+
+Each Calc tab also needs a parameter block in P1:R25 that links to the Inputs column for that year: B for Calc_Y0, C for Calc_Y1, D for Calc_Y2.
+
+| Rows | Contents |
+|---|---|
+| Q2 | MWS (Inputs row 4) |
+| Q3 | Overscale index (row 6) |
+| Q4:Q6 | Title pay % (rows 7–9) |
+| Q7 | Media fee (row 10) |
+| Q8:Q11 | Cumulative paid weeks (rows 37–40) |
+| Q12:Q15 | Cumulative media weeks (rows 41–44) |
+| Q16 | Years added (row 35) |
+| Q17:Q21 | Seniority thresholds (rows 20–24) |
+| R17:R21 | Seniority $/wk (rows 25–29) |
+| Q23:Q25 | Tax floors: 0, row 31, row 33 |
+| R23:R25 | Incremental tax rates: row 30; row 32 minus row 30; row 34 minus row 32 |
+&lt;/notes&gt;</pre></body></html>

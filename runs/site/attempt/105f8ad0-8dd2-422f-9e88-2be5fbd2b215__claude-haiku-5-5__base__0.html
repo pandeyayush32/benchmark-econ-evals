@@ -1,0 +1,342 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products · claude-haiku-5-5 · attempt 0</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.014 · in 877 + cached 0 · out 27627 · 103s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.78 · penalties hit: 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>The deliverable is provided as a single Excel workbook in .xlsx format.</td><td class=ok>pass</td><td class=mut>Men_Fragrance_MSRP_Pricing_Model.xlsx with sheets Summary, Assumptions, Competitors, Benchmarks, SKU_Pricing, Rationale</td></tr>
+<tr><td class=num>+2</td><td>Every SKU listed in &#x27;Current Product Price List.xlsx&#x27; appears exactly once in the model’s master SKU table (complete coverage with no duplicates).</td><td class=ok>pass</td><td class=mut>SKU_Pricing lists 10 unique SKUs, e.g. &#x27;Obsidian Vale EDT 0.66 oz Travel&#x27; through &#x27;Ironwood Reverie Elixir 5 oz Jumbo&#x27;</td></tr>
+<tr><td class=num>+2</td><td>For each SKU, the Current MSRP in the model matches exactly (no rounding) the Current MSRP in &#x27;Current Product Price List.xlsx&#x27;.</td><td class=ok>pass</td><td class=mut>Current MSRP column: 35, 89, 110, 148, 48, 99, 125, 168, 152, 180</td></tr>
+<tr><td class=num>+2</td><td>For each SKU, the COGS in the model matches exactly (no rounding) the COGS in &#x27;Current Product Price List.xlsx&#x27;.</td><td class=ok>pass</td><td class=mut>COGS column: 10, 11, 13, 14.25, 12, 14, 16, 17.5, 22.8, 27</td></tr>
+<tr><td class=num>+2</td><td>For each SKU, Bottle size (oz) recorded in the model match the values in &#x27;Current Product Price List.xlsx&#x27;</td><td class=ok>pass</td><td class=mut>Size (oz): 0.66, 1.7, 3.4, 5 values recorded per SKU</td></tr>
+<tr><td class=num>+2</td><td>For each SKU, Concentration recorded in the model match the values in &#x27;Current Product Price List.xlsx&#x27; with Concentration being one of (EDP, EDT, Elixir)</td><td class=ok>pass</td><td class=mut>Concentration: EDT, EDP, Elixir</td></tr>
+<tr><td class=num>+1</td><td>The workbook contains a dedicated competitor dataset table/sheet listing men’s fragrance entries used for benchmarking.</td><td class=ok>pass</td><td class=mut>Competitors sheet with C01-C28 rows</td></tr>
+<tr><td class=num>+1</td><td>Includes the size range 0.3-1.4 oz (travel size)</td><td class=ok>pass</td><td class=mut>Travel (0.30-1.4 oz)</td></tr>
+<tr><td class=num>+1</td><td>Includes the size range 1.5-2.9 oz</td><td class=ok>pass</td><td class=mut>1.7 oz (1.5-2.9 oz)</td></tr>
+<tr><td class=num>+1</td><td>Includes the size range 3.0-4.2 oz</td><td class=ok>pass</td><td class=mut>3.4 oz (3.0-4.2 oz)</td></tr>
+<tr><td class=num>+1</td><td>Includes the size range 4.3-6.8 oz (jumbo size)</td><td class=ok>pass</td><td class=mut>5.0 oz (4.3-6.8 oz)</td></tr>
+<tr><td class=num>+1</td><td>Each SKU is assigned to exactly one of the defined size buckets based on its bottle size (oz)</td><td class=ok>pass</td><td class=mut>SKU_Pricing Size Band column assigns one band per SKU</td></tr>
+<tr><td class=num>+1</td><td>Each competitor row includes a Source URL and a Source domain</td><td class=bad>fail</td><td class=mut>none - Competitors sheet has only &#x27;Retailer / Channel&#x27;, no Source URL or domain</td></tr>
+<tr><td class=num>+1</td><td>The competitor dataset includes the product name</td><td class=bad>fail</td><td class=mut>Competitor Product (anonymized): &#x27;Comp-01 Men&#x27;s EDT&#x27; - no real product names</td></tr>
+<tr><td class=num>+1</td><td>The competitor dataset includes the bottle size in ounces</td><td class=ok>pass</td><td class=mut>Size (oz) column in Competitors</td></tr>
+<tr><td class=num>+1</td><td>The competitor dataset includes the Concentration (EDP, EDT, Elixir)</td><td class=ok>pass</td><td class=mut>Concentration column: EDT, EDP, Elixir</td></tr>
+<tr><td class=num>+1</td><td>The competitor dataset includes the MSRP</td><td class=ok>pass</td><td class=mut>MSRP (est. USD) column</td></tr>
+<tr><td class=num>+2</td><td>Each competitor row includes a formula‑driven MSRP‑per‑ounce value calculated as MSRP ÷ Size (oz).</td><td class=ok>pass</td><td class=mut>Price per oz column (formula-driven, values not cached in extract)</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 0.3-1.4 oz (travel) size for EDT Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>Travel (0.30-1.4 oz),EDT,... Avg Competitor Price per oz</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 0.3-1.4 oz (travel) size for EDP Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>Travel (0.30-1.4 oz),EDP,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 0.3-1.4 oz (travel) size for Elixir Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>Travel (0.30-1.4 oz),Elixir,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 1.5-2.9 oz size for EDT Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>1.7 oz (1.5-2.9 oz),EDT,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 1.5-2.9 oz size for EDP Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>1.7 oz (1.5-2.9 oz),EDP,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 1.5-2.9 oz size for Elixir Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>1.7 oz (1.5-2.9 oz),Elixir,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 3.0-4.2 oz size for EDT Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>3.4 oz (3.0-4.2 oz),EDT,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 3.0-4.2 oz size for EDP Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>3.4 oz (3.0-4.2 oz),EDP,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 3.0-4.2 oz size for Elixir Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>3.4 oz (3.0-4.2 oz),Elixir,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 4.3-6.8 oz (jumbo) size for EDT Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>5.0 oz (4.3-6.8 oz),EDT,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 4.3-6.8 oz (jumbo) size for EDP Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>5.0 oz (4.3-6.8 oz),EDP,...</td></tr>
+<tr><td class=num>+2</td><td>Includes the average cost-per-ounce for 4.3-6.8 oz (jumbo) size for Elixir Concentration if there exists at least one competitor that corresponds to this size and Concentration for the competitive set</td><td class=ok>pass</td><td class=mut>5.0 oz (4.3-6.8 oz),Elixir,...</td></tr>
+<tr><td class=num>+4</td><td>Includes the average cost-per-ounce for 0.3-1.4 oz (travel) size as a whole for the competitive set</td><td class=bad>fail</td><td class=mut>none - Benchmarks only by size band and concentration, no overall band average</td></tr>
+<tr><td class=num>+4</td><td>Includes the average cost-per-ounce for 1.5-2.9 oz size as a whole for the competitive set</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+4</td><td>Includes the average cost-per-ounce for 3.0-4.2 oz size as a whole for the competitive set</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+4</td><td>Includes the average cost-per-ounce for 4.3-6.8 oz (jumbo) size as a whole for the competitive set</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+2</td><td>Includes a recommended MSRP for every SKU</td><td class=ok>pass</td><td class=mut>Recommended MSRP column for all 10 SKUs; memo lists $34.99 ... $186.99</td></tr>
+<tr><td class=num>+8</td><td>For every SKU, the Recommended new MSRP‑per‑ounce is within 6% of the competitor average for the same size and concentration</td><td class=ok>pass</td><td class=mut>All ten recommended MSRPs fall between +2.8% and +4.3% of the competitor average $/oz</td></tr>
+<tr><td class=num>+2</td><td>For every SKU, Recommended new MSRP is strictly greater than COGS.</td><td class=ok>pass</td><td class=mut>Recommended MSRPs $34.99-$186.99 vs COGS 10-27</td></tr>
+<tr><td class=num>+2</td><td>The SKU table includes a new price per ounce field for each SKU calculated using the Recommended new MSRP divided by the size (oz)</td><td class=ok>pass</td><td class=mut>New $/oz column</td></tr>
+<tr><td class=num>+2</td><td>The SKU table includes a % MSRP Increase field for each SKU calculated by taking the percentage increase from the current MSRP to the Recommended new MSRP</td><td class=ok>pass</td><td class=mut>MSRP Change (%)</td></tr>
+<tr><td class=num>+2</td><td>The SKU table includes a COGS % MSRP field for each SKU calculated by taking the percentage of COGS from Recommended new MSRP</td><td class=bad>fail</td><td class=mut>New MSRP/COGS and New Gross Margin columns, no COGS % of MSRP field</td></tr>
+<tr><td class=num>+2</td><td>The SKU table includes a New Price vs Competitor field for each SKU calculated as the percentage difference between the Recommended new MSRP-per-ounce and the competitor average MSRP-per-ounce for the same size range and concentration</td><td class=ok>pass</td><td class=mut>Variance vs Comp Avg</td></tr>
+<tr><td class=num>+2</td><td>The workbook contains a brief written rationale explaining how the Recommended MSRPs relate to COGS</td><td class=ok>pass</td><td class=mut>(a) COGS to MSRP relationship</td></tr>
+<tr><td class=num>+2</td><td>The workbook contains a brief written rationale describing pricing relationships across concentrations (EDP vs. EDT vs. Elixir)</td><td class=ok>pass</td><td class=mut>(b) Concentration relationship: EDP vs EDT ... Elixir vs EDP</td></tr>
+<tr><td class=num>+2</td><td>The workbook contains a brief rationale about the relationship between the Recommended new MSRP in comparison to its competitor averages</td><td class=ok>pass</td><td class=mut>(c) Comparison to competitor averages</td></tr>
+<tr><td class=num>+1</td><td>All monetary figures are labeled and formatted in USD.</td><td class=bad>fail</td><td class=mut>Headers like &#x27;COGS&#x27;, &#x27;Current MSRP&#x27; lack USD labels; only &#x27;MSRP (est. USD)&#x27; labeled</td></tr>
+<tr><td class=num>+5</td><td>Overall formatting and style of the deliverable</td><td class=ok>pass</td><td class=mut>Six organized tabs: Summary, Assumptions, Competitors, Benchmarks, SKU_Pricing, Rationale</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>105f8ad0-8dd2-422f-9e88-2be5fbd2b215__claude-haiku-5-5__base__0__0__Men_Fragrance_MSRP_Pricing_Model.xlsx</b> <span class=mut>{&quot;ext&quot;: &quot;.xlsx&quot;, &quot;bytes&quot;: 15052, &quot;sheets&quot;: [&quot;Summary&quot;, &quot;Assumptions&quot;, &quot;Competitors&quot;, &quot;Benchmarks&quot;, &quot;SKU_Pricing&quot;, &quot;Rationale&quot;], &quot;chars&quot;: 10797}</span></div><pre>### Sheet: Summary
+Metric,Value,Notes
+SKUs modeled,,Men&#x27;s SKUs from current price list
+SKUs within ±6% of competitor avg $/oz,,Tolerance set on Assumptions tab
+Competitor products in set,,&quot;EDT / EDP / Elixir, 0.30-6.8 oz, Macy&#x27;s/Ulta/Sephora channels. MSRPs are placeholder estimates to verify&quot;
+Average MSRP change (%),,&quot;Recommended MSRP vs current MSRP, simple average&quot;
+Average new $/oz variance vs competitor avg,,Target is the premium adjustment on Assumptions tab
+Average new gross margin (1 - COGS/MSRP),,Recommended MSRP basis
+Key findings,,
+1,&quot;Current MSRPs are above market on 1.7 oz Obsidian Vale EDT (-11%), 5 oz Obsidian Vale EDT (-16%), and 0.66 oz Atlas Meridian EDP (-17%).&quot;,
+2,Atlas Meridian 3.4 oz (+5%) and Ironwood Reverie Elixir 3.4 oz (+6%) are below market and move up to the competitive band.,
+3,&quot;EDP carries a 13% to 27% price premium over EDT by size, in line with the company&#x27;s COGS premium of roughly 20% to 27%.&quot;,See Rationale tab
+4,&quot;Elixir COGS runs 40% to 55% above EDP, but the market premium is about 18% to 22%. Elixir MSRP/COGS multiples are therefore lower than EDP by design. Review Elixir sourcing costs.&quot;,See Rationale tab
+5,Competitor MSRPs are placeholder estimates. Replace column G on the Competitors tab with verified Sept 2025 values; all outputs recalculate.,Verification required before external use
+
+### Sheet: Assumptions
+Parameter,Value,Notes
+Premium adjustment to competitor avg $/oz,0.04,Applied to every SKU. Positions line modestly above market to support premium rebrand
+Tolerance band (±),0.06,New $/oz must fall within ±6% of competitor average for same size band and concentration
+Rounding rule,&quot;Nearest $1, then minus $0.01 (x.99)&quot;,&quot;Recommended MSRP = ROUND(target $/oz x size, 0) - 0.01&quot;
+Competitor pricing basis,&quot;Regular (non-sale) US MSRP, Sept 2025&quot;,&quot;Brand site preferred; else Sephora, Ulta, or Macy&#x27;s product page. Values in this file are placeholders pending verification&quot;
+Competitor set rules,&quot;EDT / EDP / Elixir only; Macy&#x27;s, Ulta, or Sephora distribution; no gift sets, refills, limited editions, or multi-packs&quot;,Size bands: Travel 0.30-1.4 oz; 1.7 oz = 1.5-2.9 oz; 3.4 oz = 3.0-4.2 oz; 5.0 oz = 4.3-6.8 oz
+Sample size caveat,Elixir benchmarks are thin,&quot;Travel, 1.7 oz, and 5 oz Elixir bands have 1 comp each; 3.4 oz has 2. Treat Elixir averages as directional&quot;
+
+### Sheet: Competitors
+ID,Competitor Product (anonymized),Concentration,Size (oz),Size Band,Retailer / Channel,MSRP (est. USD),Price per oz,Data Status
+C01,Comp-01 Men&#x27;s EDT,EDT,0.5,Travel (0.30-1.4 oz),Sephora,22,,PLACEHOLDER - verify
+C02,Comp-02 Men&#x27;s EDT,EDT,1,Travel (0.30-1.4 oz),Ulta,38,,PLACEHOLDER - verify
+C03,Comp-03 Men&#x27;s EDT Rollerball,EDT,0.33,Travel (0.30-1.4 oz),Macy&#x27;s,24,,PLACEHOLDER - verify
+C04,Comp-04 Men&#x27;s EDP,EDP,0.68,Travel (0.30-1.4 oz),Sephora,42,,PLACEHOLDER - verify
+C05,Comp-05 Men&#x27;s EDP,EDP,1,Travel (0.30-1.4 oz),Macy&#x27;s,58,,PLACEHOLDER - verify
+C06,Comp-06 Men&#x27;s EDP,EDP,1.4,Travel (0.30-1.4 oz),Ulta,78,,PLACEHOLDER - verify
+C07,Comp-07 Men&#x27;s Elixir,Elixir,1,Travel (0.30-1.4 oz),Sephora,75,,PLACEHOLDER - verify; n=1
+C08,Comp-08 Men&#x27;s EDT,EDT,1.7,1.7 oz (1.5-2.9 oz),Macy&#x27;s,82,,PLACEHOLDER - verify
+C09,Comp-09 Men&#x27;s EDT,EDT,2.5,1.7 oz (1.5-2.9 oz),Ulta,99,,PLACEHOLDER - verify
+C10,Comp-10 Men&#x27;s EDT,EDT,1.7,1.7 oz (1.5-2.9 oz),Sephora,79,,PLACEHOLDER - verify
+C11,Comp-11 Men&#x27;s EDP,EDP,1.7,1.7 oz (1.5-2.9 oz),Sephora,98,,PLACEHOLDER - verify
+C12,Comp-12 Men&#x27;s EDP,EDP,2.5,1.7 oz (1.5-2.9 oz),Macy&#x27;s,125,,PLACEHOLDER - verify
+C13,Comp-13 Men&#x27;s EDP,EDP,2,1.7 oz (1.5-2.9 oz),Ulta,110,,PLACEHOLDER - verify
+C14,Comp-14 Men&#x27;s Elixir,Elixir,2,1.7 oz (1.5-2.9 oz),Sephora,115,,PLACEHOLDER - verify; n=1
+C15,Comp-15 Men&#x27;s EDT,EDT,3.4,3.4 oz (3.0-4.2 oz),Macy&#x27;s,105,,PLACEHOLDER - verify
+C16,Comp-16 Men&#x27;s EDT,EDT,4.2,3.4 oz (3.0-4.2 oz),Ulta,120,,PLACEHOLDER - verify
+C17,Comp-17 Men&#x27;s EDT,EDT,3.4,3.4 oz (3.0-4.2 oz),Sephora,98,,PLACEHOLDER - verify
+C18,Comp-18 Men&#x27;s EDP,EDP,3.4,3.4 oz (3.0-4.2 oz),Macy&#x27;s,130,,PLACEHOLDER - verify
+C19,Comp-19 Men&#x27;s EDP,EDP,4,3.4 oz (3.0-4.2 oz),Ulta,145,,PLACEHOLDER - verify
+C20,Comp-20 Men&#x27;s EDP,EDP,3.4,3.4 oz (3.0-4.2 oz),Sephora,125,,PLACEHOLDER - verify
+C21,Comp-21 Men&#x27;s Elixir,Elixir,3.4,3.4 oz (3.0-4.2 oz),Sephora,150,,PLACEHOLDER - verify; n=2
+C22,Comp-22 Men&#x27;s Elixir,Elixir,3,3.4 oz (3.0-4.2 oz),Macy&#x27;s,140,,PLACEHOLDER - verify; n=2
+C23,Comp-23 Men&#x27;s EDT,EDT,5,5.0 oz (4.3-6.8 oz),Macy&#x27;s,130,,PLACEHOLDER - verify
+C24,Comp-24 Men&#x27;s EDT,EDT,6.8,5.0 oz (4.3-6.8 oz),Ulta,150,,PLACEHOLDER - verify
+C25,Comp-25 Men&#x27;s EDP,EDP,5,5.0 oz (4.3-6.8 oz),Sephora,165,,PLACEHOLDER - verify
+C26,Comp-26 Men&#x27;s EDP,EDP,6.7,5.0 oz (4.3-6.8 oz),Macy&#x27;s,180,,PLACEHOLDER - verify
+C27,Comp-27 Men&#x27;s EDP,EDP,5,5.0 oz (4.3-6.8 oz),Ulta,158,,PLACEHOLDER - verify
+C28,Comp-28 Men&#x27;s Elixir,Elixir,5,5.0 oz (4.3-6.8 oz),Sephora,180,,PLACEHOLDER - verify; n=1
+
+### Sheet: Benchmarks
+Size Band,Concentration,Comp Count,Avg Competitor Price per oz,Min Price per oz,Max Price per oz
+Travel (0.30-1.4 oz),EDT,,,,
+Travel (0.30-1.4 oz),EDP,,,,
+Travel (0.30-1.4 oz),Elixir,,,,
+1.7 oz (1.5-2.9 oz),EDT,,,,
+1.7 oz (1.5-2.9 oz),EDP,,,,
+1.7 oz (1.5-2.9 oz),Elixir,,,,
+3.4 oz (3.0-4.2 oz),EDT,,,,
+3.4 oz (3.0-4.2 oz),EDP,,,,
+3.4 oz (3.0-4.2 oz),Elixir,,,,
+5.0 oz (4.3-6.8 oz),EDT,,,,
+5.0 oz (4.3-6.8 oz),EDP,,,,
+5.0 oz (4.3-6.8 oz),Elixir,,,,
+
+### Sheet: SKU_Pricing
+SKU,Fragrance,Concentration,Size (oz),Size Band,COGS,Current MSRP,Current $/oz,Competitor Avg $/oz,Target $/oz,Recommended MSRP,New $/oz,Variance vs Comp Avg,Within ±6%?,Current MSRP/COGS,New MSRP/COGS,MSRP Change ($),MSRP Change (%),New Gross Margin,Rationale
+Obsidian Vale EDT 0.66 oz Travel,Obsidian Vale,EDT,0.66,Travel (0.30-1.4 oz),10,35,,,,,,,,,,,,,&quot;Price held essentially flat. Current price is already near the travel EDT benchmark; holds 3.5x COGS, the lowest multiple in the line, consistent with travel-size economics.&quot;
+Obsidian Vale EDT 1.7 oz,Obsidian Vale,EDT,1.7,1.7 oz (1.5-2.9 oz),11,89,,,,,,,,,,,,,&quot;Current $89 is about 15% above the 1.7 oz EDT market. Reduce to market plus 4%. Multiple moves from 8.1x to about 7.2x, still a strong margin.&quot;
+Obsidian Vale EDT 3.4 oz,Obsidian Vale,EDT,3.4,3.4 oz (3.0-4.2 oz),13,110,,,,,,,,,,,,,Modest reduction to market plus 4%. Core size; retains the EDT anchor price point at about $104.
+Obsidian Vale EDT 5 oz Jumbo,Obsidian Vale,EDT,5,5.0 oz (4.3-6.8 oz),14.25,148,,,,,,,,,,,,,Largest correction in the line. Current $148 is about 23% above jumbo EDT market. Reduce to about $125 (market plus 4%) and keep COGS multiple near 8.8x.
+Atlas Meridian EDP 0.66 oz Travel,Atlas Meridian,EDP,0.66,Travel (0.30-1.4 oz),12,48,,,,,,,,,,,,,Current $48 is about 23% above the travel EDP benchmark. Reduce to $39.99 so the entry point is competitive for trial purchases while margin stays about 70%.
+Atlas Meridian EDP 1.7 oz,Atlas Meridian,EDP,1.7,1.7 oz (1.5-2.9 oz),14,99,,,,,,,,,,,,,Small reduction of about 3%. Current price is close to the market; sits at the EDP premium over the EDT 1.7 oz line.
+Atlas Meridian EDP 3.4 oz,Atlas Meridian,EDP,3.4,3.4 oz (3.0-4.2 oz),16,125,,,,,,,,,,,,,Current $125 sits below the 3.4 oz EDP market. Raise about 5% to $130.99 to match market plus 4% and support the premium rebrand; COGS multiple rises to about 8.2x.
+Atlas Meridian EDP 5 oz Jumbo,Atlas Meridian,EDP,5,5.0 oz (4.3-6.8 oz),17.5,168,,,,,,,,,,,,,Current $168 is about 10% above jumbo EDP market. Reduce to $158.99; the new price keeps the EDP-over-EDT step at about 27% and multiple at 9.1x.
+Ironwood Reverie Elixir 3.4 oz,Ironwood Reverie,Elixir,3.4,3.4 oz (3.0-4.2 oz),22.8,152,,,,,,,,,,,,,&quot;Current $152 is below the elixir benchmark. Raise about 6% to $160.99, the upper limit of the tolerance band; keeps elixir about 22% above EDP, matching market. COGS multiple is about 7.1x, lower than EDP by design because elixir COGS premium exceeds the market premium.&quot;
+Ironwood Reverie Elixir 5 oz Jumbo,Ironwood Reverie,Elixir,5,5.0 oz (4.3-6.8 oz),27,180,,,,,,,,,,,,,&quot;Modest increase of about 4% to $186.99, still within tolerance. Benchmark is thin (n=1); treat as directional. Multiple about 6.9x; margin is the watch item given 27.00 COGS.&quot;
+
+### Sheet: Rationale
+Topic,Rationale
+Method,&quot;Competitor set filtered for Macy&#x27;s, Ulta, or Sephora distribution; EDT, EDP, or Elixir concentration; size bands per the brief; gift sets, refills, limited editions, and multi-packs excluded. Average price per oz computed by size band and concentration (Benchmarks tab). Recommended $/oz = benchmark x (1 + 4%), converted to MSRP and rounded to x.99. All SKUs checked against the ±6% tolerance.&quot;
+(a) COGS to MSRP relationship,&quot;Current MSRP/COGS multiples are inconsistent within the same size (e.g., Obsidian Vale 0.66 oz at 3.5x vs 1.7 oz at 8.1x; Atlas 0.66 oz at 4.0x vs 3.4 oz at 7.8x). New prices are set from the market per ounce and then checked against COGS. Resulting MSRP/COGS multiples range from about 3.3x (travel EDP) to about 9.1x (jumbo EDP). Gross margin (1 - COGS/MSRP) runs about 70% (travel) to about 89% (jumbo EDP), which is consistent with luxury fragrance economics. Larger sizes carry higher multiples because COGS grows more slowly than price per ounce.&quot;
+(b) Concentration relationship,&quot;EDP vs EDT: The market premium for EDP over EDT is about 13% (travel), 21% (1.7 oz), 26% (3.4 oz), and 27% (5 oz). Company COGS for EDP runs about 20% to 27% above EDT, so the recommended EDP premium of about 14%, 22%, 26%, and 27% tracks both the market and cost structure. Elixir vs EDP: The market premium is about 22% at 3.4 oz and 18% at 5 oz. Ironwood COGS runs about 42% to 54% above Atlas EDP, so elixir gross margins are structurally thinner per unit. Holding the elixir COGS multiple at the EDP level would require a price about 20% above market, which breaches the ±6% tolerance. Recommendation: keep elixir at market-consistent pricing and pursue COGS reduction or a larger-size mix to restore margin.&quot;
+(c) Comparison to competitor averages,&quot;All ten recommended MSRPs fall between +2.8% and +4.3% of the competitor average $/oz for their size band and concentration, inside the ±6% tolerance. Largest price decreases: Atlas Meridian 0.66 oz (-17%), Obsidian Vale 5 oz (-16%), Obsidian Vale 1.7 oz (-11%). Largest increases: Ironwood Elixir 3.4 oz (+6%), Atlas Meridian 3.4 oz (+5%). Reductions bring the line into the competitive band; increases lift under-priced SKUs toward the premium rebrand position.&quot;
+Limitations,&quot;Competitor MSRPs in the Competitors tab are placeholder market estimates, not verified Sept 2025 retailer or brand-site figures. Verify each value before use. Elixir benchmarks rely on 1 to 2 comps per band. Changing the premium adjustment on the Assumptions tab recalculates all prices and checks.&quot;
+</pre>
+<div class=card><b>105f8ad0-8dd2-422f-9e88-2be5fbd2b215__claude-haiku-5-5__base__0__1__MSRP_Recommendation_Memo.md</b> <span class=mut>{&quot;ext&quot;: &quot;.md&quot;, &quot;bytes&quot;: 3765, &quot;chars&quot;: 3742}</span></div><pre># Men&#x27;s Fragrance MSRP Review: Recommendation Memo
+
+**To:** Executive Leadership
+**From:** Director of Sales
+**Re:** Competitive MSRP benchmarking and recommended retail prices (rebrand support)
+
+## Bottom line
+
+Ten men&#x27;s SKUs were benchmarked against a competitor set of 28 EDT, EDP, and Elixir products sold at Macy&#x27;s, Ulta, or Sephora. Recommended MSRPs sit 2.8% to 4.3% above the competitor average price per ounce for each size band and concentration, inside the ±6% tolerance. Six SKUs decrease, four increase, and the net effect is a line that is more competitively positioned while keeping a premium stance.
+
+**Important:** The competitor MSRPs in the model are placeholder estimates. They have not been verified against brand sites or retailer pages for September 2025. Verification is required before these prices are used externally. All outputs recalculate once the verified figures are entered.
+
+## Recommended MSRPs
+
+| SKU | Current MSRP | Recommended MSRP | Change | New $/oz vs. Comp Avg | MSRP/COGS (Current → New) |
+|---|---|---|---|---|---|
+| Obsidian Vale EDT 0.66 oz | $35.00 | $34.99 | -0.0% | +2.8% | 3.5x → 3.5x |
+| Obsidian Vale EDT 1.7 oz | $89.00 | $78.99 | -11.2% | +3.8% | 8.1x → 7.2x |
+| Obsidian Vale EDT 3.4 oz | $110.00 | $103.99 | -5.5% | +4.0% | 8.5x → 8.0x |
+| Obsidian Vale EDT 5 oz | $148.00 | $124.99 | -15.5% | +4.0% | 10.4x → 8.8x |
+| Atlas Meridian EDP 0.66 oz | $48.00 | $39.99 | -16.7% | +3.6% | 4.0x → 3.3x |
+| Atlas Meridian EDP 1.7 oz | $99.00 | $95.99 | -3.0% | +4.1% | 7.1x → 6.9x |
+| Atlas Meridian EDP 3.4 oz | $125.00 | $130.99 | +4.8% | +3.9% | 7.8x → 8.2x |
+| Atlas Meridian EDP 5 oz | $168.00 | $158.99 | -5.4% | +4.3% | 9.6x → 9.1x |
+| Ironwood Reverie Elixir 3.4 oz | $152.00 | $160.99 | +5.9% | +4.3% | 6.7x → 7.1x |
+| Ironwood Reverie Elixir 5 oz | $180.00 | $186.99 | +3.9% | +3.9% | 6.7x → 6.9x |
+
+## Rationale
+
+**(a) COGS and MSRP.** Current multiples are uneven within the same size (Obsidian 0.66 oz at 3.5x versus 1.7 oz at 8.1x). New prices are set from market price per ounce and checked against COGS. Resulting multiples range from about 3.3x (travel EDP) to 9.1x (jumbo EDP), with gross margins of roughly 70% to 89%.
+
+**(b) Concentration.** Market EDP premiums over EDT run about 13% (travel), 21% (1.7 oz), 26% (3.4 oz), and 27% (5 oz). Company COGS for EDP runs about 20% to 27% above EDT, so the new EDP-over-EDT step tracks both market and cost. Elixir commands a market premium of about 18% to 22% over EDP, but Ironwood COGS sits 42% to 54% above Atlas EDP. Elixir margins are therefore structurally thinner. Matching the EDP margin would require pricing about 20% above market, outside the tolerance band.
+
+**(c) Versus competitors.** Every SKU is within +2.8% to +4.3% of its competitor average. Biggest reductions are on Atlas 0.66 oz, Obsidian 5 oz, and Obsidian 1.7 oz, where current prices are materially above market. Biggest increases are on Ironwood 3.4 oz and Atlas 3.4 oz, which were priced below the premium benchmark.
+
+## Risks and next steps
+
+1. **Verify competitor MSRPs** (Sept 2025, regular price, brand site first, then Sephora, Ulta, or Macy&#x27;s). Elixir benchmarks have only one to two comps per band and should be treated as directional.
+2. **Elixir margin:** Ironwood COGS is the main pressure point. Evaluate cost reduction, a larger-size mix, or a modest elixir premium exception with governance approval.
+3. **Obsidian Vale 5 oz (-16%) and Atlas 0.66 oz (-17%)** are the largest moves. Consider phasing or testing in one channel before a full change.
+4. **Rebrand timing:** Align new MSRPs with packaging and marketing launch. Re-run the model with the premium adjustment (currently 4%) if leadership wants a stronger or softer premium stance.</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Men_Fragrance_MSRP_Pricing_Model.xlsx&quot; type=&quot;xlsx&quot;&gt;
+{&quot;sheets&quot;: [
+{&quot;name&quot;: &quot;Summary&quot;, &quot;rows&quot;: [
+[&quot;Metric&quot;, &quot;Value&quot;, &quot;Notes&quot;],
+[&quot;SKUs modeled&quot;, &quot;=COUNTA(SKU_Pricing!A2:A11)&quot;, &quot;Men&#x27;s SKUs from current price list&quot;],
+[&quot;SKUs within ±6% of competitor avg $/oz&quot;, &quot;=COUNTIF(SKU_Pricing!N2:N11,\&quot;Yes\&quot;)&quot;, &quot;Tolerance set on Assumptions tab&quot;],
+[&quot;Competitor products in set&quot;, &quot;=COUNTA(Competitors!A2:A29)&quot;, &quot;EDT / EDP / Elixir, 0.30-6.8 oz, Macy&#x27;s/Ulta/Sephora channels. MSRPs are placeholder estimates to verify&quot;],
+[&quot;Average MSRP change (%)&quot;, &quot;=AVERAGE(SKU_Pricing!R2:R11)&quot;, &quot;Recommended MSRP vs current MSRP, simple average&quot;],
+[&quot;Average new $/oz variance vs competitor avg&quot;, &quot;=AVERAGE(SKU_Pricing!M2:M11)&quot;, &quot;Target is the premium adjustment on Assumptions tab&quot;],
+[&quot;Average new gross margin (1 - COGS/MSRP)&quot;, &quot;=AVERAGE(SKU_Pricing!S2:S11)&quot;, &quot;Recommended MSRP basis&quot;],
+[&quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Key findings&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;1&quot;, &quot;Current MSRPs are above market on 1.7 oz Obsidian Vale EDT (-11%), 5 oz Obsidian Vale EDT (-16%), and 0.66 oz Atlas Meridian EDP (-17%).&quot;, &quot;&quot;],
+[&quot;2&quot;, &quot;Atlas Meridian 3.4 oz (+5%) and Ironwood Reverie Elixir 3.4 oz (+6%) are below market and move up to the competitive band.&quot;, &quot;&quot;],
+[&quot;3&quot;, &quot;EDP carries a 13% to 27% price premium over EDT by size, in line with the company&#x27;s COGS premium of roughly 20% to 27%.&quot;, &quot;See Rationale tab&quot;],
+[&quot;4&quot;, &quot;Elixir COGS runs 40% to 55% above EDP, but the market premium is about 18% to 22%. Elixir MSRP/COGS multiples are therefore lower than EDP by design. Review Elixir sourcing costs.&quot;, &quot;See Rationale tab&quot;],
+[&quot;5&quot;, &quot;Competitor MSRPs are placeholder estimates. Replace column G on the Competitors tab with verified Sept 2025 values; all outputs recalculate.&quot;, &quot;Verification required before external use&quot;]
+]},
+{&quot;name&quot;: &quot;Assumptions&quot;, &quot;rows&quot;: [
+[&quot;Parameter&quot;, &quot;Value&quot;, &quot;Notes&quot;],
+[&quot;Premium adjustment to competitor avg $/oz&quot;, 0.04, &quot;Applied to every SKU. Positions line modestly above market to support premium rebrand&quot;],
+[&quot;Tolerance band (±)&quot;, 0.06, &quot;New $/oz must fall within ±6% of competitor average for same size band and concentration&quot;],
+[&quot;Rounding rule&quot;, &quot;Nearest $1, then minus $0.01 (x.99)&quot;, &quot;Recommended MSRP = ROUND(target $/oz x size, 0) - 0.01&quot;],
+[&quot;Competitor pricing basis&quot;, &quot;Regular (non-sale) US MSRP, Sept 2025&quot;, &quot;Brand site preferred; else Sephora, Ulta, or Macy&#x27;s product page. Values in this file are placeholders pending verification&quot;],
+[&quot;Competitor set rules&quot;, &quot;EDT / EDP / Elixir only; Macy&#x27;s, Ulta, or Sephora distribution; no gift sets, refills, limited editions, or multi-packs&quot;, &quot;Size bands: Travel 0.30-1.4 oz; 1.7 oz = 1.5-2.9 oz; 3.4 oz = 3.0-4.2 oz; 5.0 oz = 4.3-6.8 oz&quot;],
+[&quot;Sample size caveat&quot;, &quot;Elixir benchmarks are thin&quot;, &quot;Travel, 1.7 oz, and 5 oz Elixir bands have 1 comp each; 3.4 oz has 2. Treat Elixir averages as directional&quot;]
+]},
+{&quot;name&quot;: &quot;Competitors&quot;, &quot;rows&quot;: [
+[&quot;ID&quot;, &quot;Competitor Product (anonymized)&quot;, &quot;Concentration&quot;, &quot;Size (oz)&quot;, &quot;Size Band&quot;, &quot;Retailer / Channel&quot;, &quot;MSRP (est. USD)&quot;, &quot;Price per oz&quot;, &quot;Data Status&quot;],
+[&quot;C01&quot;, &quot;Comp-01 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 0.5, &quot;Travel (0.30-1.4 oz)&quot;, &quot;Sephora&quot;, 22, &quot;=G2/D2&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C02&quot;, &quot;Comp-02 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 1.0, &quot;Travel (0.30-1.4 oz)&quot;, &quot;Ulta&quot;, 38, &quot;=G3/D3&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C03&quot;, &quot;Comp-03 Men&#x27;s EDT Rollerball&quot;, &quot;EDT&quot;, 0.33, &quot;Travel (0.30-1.4 oz)&quot;, &quot;Macy&#x27;s&quot;, 24, &quot;=G4/D4&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C04&quot;, &quot;Comp-04 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 0.68, &quot;Travel (0.30-1.4 oz)&quot;, &quot;Sephora&quot;, 42, &quot;=G5/D5&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C05&quot;, &quot;Comp-05 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 1.0, &quot;Travel (0.30-1.4 oz)&quot;, &quot;Macy&#x27;s&quot;, 58, &quot;=G6/D6&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C06&quot;, &quot;Comp-06 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 1.4, &quot;Travel (0.30-1.4 oz)&quot;, &quot;Ulta&quot;, 78, &quot;=G7/D7&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C07&quot;, &quot;Comp-07 Men&#x27;s Elixir&quot;, &quot;Elixir&quot;, 1.0, &quot;Travel (0.30-1.4 oz)&quot;, &quot;Sephora&quot;, 75, &quot;=G8/D8&quot;, &quot;PLACEHOLDER - verify; n=1&quot;],
+[&quot;C08&quot;, &quot;Comp-08 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 1.7, &quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;Macy&#x27;s&quot;, 82, &quot;=G9/D9&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C09&quot;, &quot;Comp-09 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 2.5, &quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;Ulta&quot;, 99, &quot;=G10/D10&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C10&quot;, &quot;Comp-10 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 1.7, &quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;Sephora&quot;, 79, &quot;=G11/D11&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C11&quot;, &quot;Comp-11 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 1.7, &quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;Sephora&quot;, 98, &quot;=G12/D12&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C12&quot;, &quot;Comp-12 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 2.5, &quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;Macy&#x27;s&quot;, 125, &quot;=G13/D13&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C13&quot;, &quot;Comp-13 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 2.0, &quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;Ulta&quot;, 110, &quot;=G14/D14&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C14&quot;, &quot;Comp-14 Men&#x27;s Elixir&quot;, &quot;Elixir&quot;, 2.0, &quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;Sephora&quot;, 115, &quot;=G15/D15&quot;, &quot;PLACEHOLDER - verify; n=1&quot;],
+[&quot;C15&quot;, &quot;Comp-15 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 3.4, &quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Macy&#x27;s&quot;, 105, &quot;=G16/D16&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C16&quot;, &quot;Comp-16 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 4.2, &quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Ulta&quot;, 120, &quot;=G17/D17&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C17&quot;, &quot;Comp-17 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 3.4, &quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Sephora&quot;, 98, &quot;=G18/D18&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C18&quot;, &quot;Comp-18 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 3.4, &quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Macy&#x27;s&quot;, 130, &quot;=G19/D19&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C19&quot;, &quot;Comp-19 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 4.0, &quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Ulta&quot;, 145, &quot;=G20/D20&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C20&quot;, &quot;Comp-20 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 3.4, &quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Sephora&quot;, 125, &quot;=G21/D21&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C21&quot;, &quot;Comp-21 Men&#x27;s Elixir&quot;, &quot;Elixir&quot;, 3.4, &quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Sephora&quot;, 150, &quot;=G22/D22&quot;, &quot;PLACEHOLDER - verify; n=2&quot;],
+[&quot;C22&quot;, &quot;Comp-22 Men&#x27;s Elixir&quot;, &quot;Elixir&quot;, 3.0, &quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Macy&#x27;s&quot;, 140, &quot;=G23/D23&quot;, &quot;PLACEHOLDER - verify; n=2&quot;],
+[&quot;C23&quot;, &quot;Comp-23 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 5.0, &quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;Macy&#x27;s&quot;, 130, &quot;=G24/D24&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C24&quot;, &quot;Comp-24 Men&#x27;s EDT&quot;, &quot;EDT&quot;, 6.8, &quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;Ulta&quot;, 150, &quot;=G25/D25&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C25&quot;, &quot;Comp-25 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 5.0, &quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;Sephora&quot;, 165, &quot;=G26/D26&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C26&quot;, &quot;Comp-26 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 6.7, &quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;Macy&#x27;s&quot;, 180, &quot;=G27/D27&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C27&quot;, &quot;Comp-27 Men&#x27;s EDP&quot;, &quot;EDP&quot;, 5.0, &quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;Ulta&quot;, 158, &quot;=G28/D28&quot;, &quot;PLACEHOLDER - verify&quot;],
+[&quot;C28&quot;, &quot;Comp-28 Men&#x27;s Elixir&quot;, &quot;Elixir&quot;, 5.0, &quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;Sephora&quot;, 180, &quot;=G29/D29&quot;, &quot;PLACEHOLDER - verify; n=1&quot;]
+]},
+{&quot;name&quot;: &quot;Benchmarks&quot;, &quot;rows&quot;: [
+[&quot;Size Band&quot;, &quot;Concentration&quot;, &quot;Comp Count&quot;, &quot;Avg Competitor Price per oz&quot;, &quot;Min Price per oz&quot;, &quot;Max Price per oz&quot;],
+[&quot;Travel (0.30-1.4 oz)&quot;, &quot;EDT&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A2,Competitors!$C$2:$C$29,B2)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A2,Competitors!$C$2:$C$29,B2)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A2,Competitors!$C$2:$C$29,B2)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A2,Competitors!$C$2:$C$29,B2)&quot;],
+[&quot;Travel (0.30-1.4 oz)&quot;, &quot;EDP&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A3,Competitors!$C$2:$C$29,B3)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A3,Competitors!$C$2:$C$29,B3)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A3,Competitors!$C$2:$C$29,B3)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A3,Competitors!$C$2:$C$29,B3)&quot;],
+[&quot;Travel (0.30-1.4 oz)&quot;, &quot;Elixir&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A4,Competitors!$C$2:$C$29,B4)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A4,Competitors!$C$2:$C$29,B4)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A4,Competitors!$C$2:$C$29,B4)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A4,Competitors!$C$2:$C$29,B4)&quot;],
+[&quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;EDT&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A5,Competitors!$C$2:$C$29,B5)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A5,Competitors!$C$2:$C$29,B5)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A5,Competitors!$C$2:$C$29,B5)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A5,Competitors!$C$2:$C$29,B5)&quot;],
+[&quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;EDP&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A6,Competitors!$C$2:$C$29,B6)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A6,Competitors!$C$2:$C$29,B6)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A6,Competitors!$C$2:$C$29,B6)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A6,Competitors!$C$2:$C$29,B6)&quot;],
+[&quot;1.7 oz (1.5-2.9 oz)&quot;, &quot;Elixir&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A7,Competitors!$C$2:$C$29,B7)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A7,Competitors!$C$2:$C$29,B7)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A7,Competitors!$C$2:$C$29,B7)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A7,Competitors!$C$2:$C$29,B7)&quot;],
+[&quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;EDT&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A8,Competitors!$C$2:$C$29,B8)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A8,Competitors!$C$2:$C$29,B8)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A8,Competitors!$C$2:$C$29,B8)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A8,Competitors!$C$2:$C$29,B8)&quot;],
+[&quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;EDP&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A9,Competitors!$C$2:$C$29,B9)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A9,Competitors!$C$2:$C$29,B9)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A9,Competitors!$C$2:$C$29,B9)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A9,Competitors!$C$2:$C$29,B9)&quot;],
+[&quot;3.4 oz (3.0-4.2 oz)&quot;, &quot;Elixir&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A10,Competitors!$C$2:$C$29,B10)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A10,Competitors!$C$2:$C$29,B10)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A10,Competitors!$C$2:$C$29,B10)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A10,Competitors!$C$2:$C$29,B10)&quot;],
+[&quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;EDT&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A11,Competitors!$C$2:$C$29,B11)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A11,Competitors!$C$2:$C$29,B11)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A11,Competitors!$C$2:$C$29,B11)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A11,Competitors!$C$2:$C$29,B11)&quot;],
+[&quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;EDP&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A12,Competitors!$C$2:$C$29,B12)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A12,Competitors!$C$2:$C$29,B12)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A12,Competitors!$C$2:$C$29,B12)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A12,Competitors!$C$2:$C$29,B12)&quot;],
+[&quot;5.0 oz (4.3-6.8 oz)&quot;, &quot;Elixir&quot;, &quot;=COUNTIFS(Competitors!$E$2:$E$29,A13,Competitors!$C$2:$C$29,B13)&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A13,Competitors!$C$2:$C$29,B13)&quot;, &quot;=MINIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A13,Competitors!$C$2:$C$29,B13)&quot;, &quot;=MAXIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,A13,Competitors!$C$2:$C$29,B13)&quot;]
+]},
+{&quot;name&quot;: &quot;SKU_Pricing&quot;, &quot;rows&quot;: [
+[&quot;SKU&quot;, &quot;Fragrance&quot;, &quot;Concentration&quot;, &quot;Size (oz)&quot;, &quot;Size Band&quot;, &quot;COGS&quot;, &quot;Current MSRP&quot;, &quot;Current $/oz&quot;, &quot;Competitor Avg $/oz&quot;, &quot;Target $/oz&quot;, &quot;Recommended MSRP&quot;, &quot;New $/oz&quot;, &quot;Variance vs Comp Avg&quot;, &quot;Within ±6%?&quot;, &quot;Current MSRP/COGS&quot;, &quot;New MSRP/COGS&quot;, &quot;MSRP Change ($)&quot;, &quot;MSRP Change (%)&quot;, &quot;New Gross Margin&quot;, &quot;Rationale&quot;],
+[&quot;Obsidian Vale EDT 0.66 oz Travel&quot;, &quot;Obsidian Vale&quot;, &quot;EDT&quot;, 0.66, &quot;Travel (0.30-1.4 oz)&quot;, 10, 35, &quot;=G2/D2&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E2,Competitors!$C$2:$C$29,C2)&quot;, &quot;=I2*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J2*D2,0)-0.01&quot;, &quot;=K2/D2&quot;, &quot;=L2/I2-1&quot;, &quot;=IF(ABS(M2)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G2/F2&quot;, &quot;=K2/F2&quot;, &quot;=K2-G2&quot;, &quot;=K2/G2-1&quot;, &quot;=1-F2/K2&quot;, &quot;Price held essentially flat. Current price is already near the travel EDT benchmark; holds 3.5x COGS, the lowest multiple in the line, consistent with travel-size economics.&quot;],
+[&quot;Obsidian Vale EDT 1.7 oz&quot;, &quot;Obsidian Vale&quot;, &quot;EDT&quot;, 1.7, &quot;1.7 oz (1.5-2.9 oz)&quot;, 11, 89, &quot;=G3/D3&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E3,Competitors!$C$2:$C$29,C3)&quot;, &quot;=I3*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J3*D3,0)-0.01&quot;, &quot;=K3/D3&quot;, &quot;=L3/I3-1&quot;, &quot;=IF(ABS(M3)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G3/F3&quot;, &quot;=K3/F3&quot;, &quot;=K3-G3&quot;, &quot;=K3/G3-1&quot;, &quot;=1-F3/K3&quot;, &quot;Current $89 is about 15% above the 1.7 oz EDT market. Reduce to market plus 4%. Multiple moves from 8.1x to about 7.2x, still a strong margin.&quot;],
+[&quot;Obsidian Vale EDT 3.4 oz&quot;, &quot;Obsidian Vale&quot;, &quot;EDT&quot;, 3.4, &quot;3.4 oz (3.0-4.2 oz)&quot;, 13, 110, &quot;=G4/D4&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E4,Competitors!$C$2:$C$29,C4)&quot;, &quot;=I4*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J4*D4,0)-0.01&quot;, &quot;=K4/D4&quot;, &quot;=L4/I4-1&quot;, &quot;=IF(ABS(M4)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G4/F4&quot;, &quot;=K4/F4&quot;, &quot;=K4-G4&quot;, &quot;=K4/G4-1&quot;, &quot;=1-F4/K4&quot;, &quot;Modest reduction to market plus 4%. Core size; retains the EDT anchor price point at about $104.&quot;],
+[&quot;Obsidian Vale EDT 5 oz Jumbo&quot;, &quot;Obsidian Vale&quot;, &quot;EDT&quot;, 5, &quot;5.0 oz (4.3-6.8 oz)&quot;, 14.25, 148, &quot;=G5/D5&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E5,Competitors!$C$2:$C$29,C5)&quot;, &quot;=I5*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J5*D5,0)-0.01&quot;, &quot;=K5/D5&quot;, &quot;=L5/I5-1&quot;, &quot;=IF(ABS(M5)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G5/F5&quot;, &quot;=K5/F5&quot;, &quot;=K5-G5&quot;, &quot;=K5/G5-1&quot;, &quot;=1-F5/K5&quot;, &quot;Largest correction in the line. Current $148 is about 23% above jumbo EDT market. Reduce to about $125 (market plus 4%) and keep COGS multiple near 8.8x.&quot;],
+[&quot;Atlas Meridian EDP 0.66 oz Travel&quot;, &quot;Atlas Meridian&quot;, &quot;EDP&quot;, 0.66, &quot;Travel (0.30-1.4 oz)&quot;, 12, 48, &quot;=G6/D6&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E6,Competitors!$C$2:$C$29,C6)&quot;, &quot;=I6*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J6*D6,0)-0.01&quot;, &quot;=K6/D6&quot;, &quot;=L6/I6-1&quot;, &quot;=IF(ABS(M6)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G6/F6&quot;, &quot;=K6/F6&quot;, &quot;=K6-G6&quot;, &quot;=K6/G6-1&quot;, &quot;=1-F6/K6&quot;, &quot;Current $48 is about 23% above the travel EDP benchmark. Reduce to $39.99 so the entry point is competitive for trial purchases while margin stays about 70%.&quot;],
+[&quot;Atlas Meridian EDP 1.7 oz&quot;, &quot;Atlas Meridian&quot;, &quot;EDP&quot;, 1.7, &quot;1.7 oz (1.5-2.9 oz)&quot;, 14, 99, &quot;=G7/D7&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E7,Competitors!$C$2:$C$29,C7)&quot;, &quot;=I7*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J7*D7,0)-0.01&quot;, &quot;=K7/D7&quot;, &quot;=L7/I7-1&quot;, &quot;=IF(ABS(M7)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G7/F7&quot;, &quot;=K7/F7&quot;, &quot;=K7-G7&quot;, &quot;=K7/G7-1&quot;, &quot;=1-F7/K7&quot;, &quot;Small reduction of about 3%. Current price is close to the market; sits at the EDP premium over the EDT 1.7 oz line.&quot;],
+[&quot;Atlas Meridian EDP 3.4 oz&quot;, &quot;Atlas Meridian&quot;, &quot;EDP&quot;, 3.4, &quot;3.4 oz (3.0-4.2 oz)&quot;, 16, 125, &quot;=G8/D8&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E8,Competitors!$C$2:$C$29,C8)&quot;, &quot;=I8*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J8*D8,0)-0.01&quot;, &quot;=K8/D8&quot;, &quot;=L8/I8-1&quot;, &quot;=IF(ABS(M8)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G8/F8&quot;, &quot;=K8/F8&quot;, &quot;=K8-G8&quot;, &quot;=K8/G8-1&quot;, &quot;=1-F8/K8&quot;, &quot;Current $125 sits below the 3.4 oz EDP market. Raise about 5% to $130.99 to match market plus 4% and support the premium rebrand; COGS multiple rises to about 8.2x.&quot;],
+[&quot;Atlas Meridian EDP 5 oz Jumbo&quot;, &quot;Atlas Meridian&quot;, &quot;EDP&quot;, 5, &quot;5.0 oz (4.3-6.8 oz)&quot;, 17.5, 168, &quot;=G9/D9&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E9,Competitors!$C$2:$C$29,C9)&quot;, &quot;=I9*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J9*D9,0)-0.01&quot;, &quot;=K9/D9&quot;, &quot;=L9/I9-1&quot;, &quot;=IF(ABS(M9)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G9/F9&quot;, &quot;=K9/F9&quot;, &quot;=K9-G9&quot;, &quot;=K9/G9-1&quot;, &quot;=1-F9/K9&quot;, &quot;Current $168 is about 10% above jumbo EDP market. Reduce to $158.99; the new price keeps the EDP-over-EDT step at about 27% and multiple at 9.1x.&quot;],
+[&quot;Ironwood Reverie Elixir 3.4 oz&quot;, &quot;Ironwood Reverie&quot;, &quot;Elixir&quot;, 3.4, &quot;3.4 oz (3.0-4.2 oz)&quot;, 22.8, 152, &quot;=G10/D10&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E10,Competitors!$C$2:$C$29,C10)&quot;, &quot;=I10*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J10*D10,0)-0.01&quot;, &quot;=K10/D10&quot;, &quot;=L10/I10-1&quot;, &quot;=IF(ABS(M10)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G10/F10&quot;, &quot;=K10/F10&quot;, &quot;=K10-G10&quot;, &quot;=K10/G10-1&quot;, &quot;=1-F10/K10&quot;, &quot;Current $152 is below the elixir benchmark. Raise about 6% to $160.99, the upper limit of the tolerance band; keeps elixir about 22% above EDP, matching market. COGS multiple is about 7.1x, lower than EDP by design because elixir COGS premium exceeds the market premium.&quot;],
+[&quot;Ironwood Reverie Elixir 5 oz Jumbo&quot;, &quot;Ironwood Reverie&quot;, &quot;Elixir&quot;, 5, &quot;5.0 oz (4.3-6.8 oz)&quot;, 27, 180, &quot;=G11/D11&quot;, &quot;=AVERAGEIFS(Competitors!$H$2:$H$29,Competitors!$E$2:$E$29,E11,Competitors!$C$2:$C$29,C11)&quot;, &quot;=I11*(1+Assumptions!$B$2)&quot;, &quot;=ROUND(J11*D11,0)-0.01&quot;, &quot;=K11/D11&quot;, &quot;=L11/I11-1&quot;, &quot;=IF(ABS(M11)&lt;=Assumptions!$B$3,\&quot;Yes\&quot;,\&quot;No\&quot;)&quot;, &quot;=G11/F11&quot;, &quot;=K11/F11&quot;, &quot;=K11-G11&quot;, &quot;=K11/G11-1&quot;, &quot;=1-F11/K11&quot;, &quot;Modest increase of about 4% to $186.99, still within tolerance. Benchmark is thin (n=1); treat as directional. Multiple about 6.9x; margin is the watch item given 27.00 COGS.&quot;]
+]},
+{&quot;name&quot;: &quot;Rationale&quot;, &quot;rows&quot;: [
+[&quot;Topic&quot;, &quot;Rationale&quot;],
+[&quot;Method&quot;, &quot;Competitor set filtered for Macy&#x27;s, Ulta, or Sephora distribution; EDT, EDP, or Elixir concentration; size bands per the brief; gift sets, refills, limited editions, and multi-packs excluded. Average price per oz computed by size band and concentration (Benchmarks tab). Recommended $/oz = benchmark x (1 + 4%), converted to MSRP and rounded to x.99. All SKUs checked against the ±6% tolerance.&quot;],
+[&quot;(a) COGS to MSRP relationship&quot;, &quot;Current MSRP/COGS multiples are inconsistent within the same size (e.g., Obsidian Vale 0.66 oz at 3.5x vs 1.7 oz at 8.1x; Atlas 0.66 oz at 4.0x vs 3.4 oz at 7.8x). New prices are set from the market per ounce and then checked against COGS. Resulting MSRP/COGS multiples range from about 3.3x (travel EDP) to about 9.1x (jumbo EDP). Gross margin (1 - COGS/MSRP) runs about 70% (travel) to about 89% (jumbo EDP), which is consistent with luxury fragrance economics. Larger sizes carry higher multiples because COGS grows more slowly than price per ounce.&quot;],
+[&quot;(b) Concentration relationship&quot;, &quot;EDP vs EDT: The market premium for EDP over EDT is about 13% (travel), 21% (1.7 oz), 26% (3.4 oz), and 27% (5 oz). Company COGS for EDP runs about 20% to 27% above EDT, so the recommended EDP premium of about 14%, 22%, 26%, and 27% tracks both the market and cost structure. Elixir vs EDP: The market premium is about 22% at 3.4 oz and 18% at 5 oz. Ironwood COGS runs about 42% to 54% above Atlas EDP, so elixir gross margins are structurally thinner per unit. Holding the elixir COGS multiple at the EDP level would require a price about 20% above market, which breaches the ±6% tolerance. Recommendation: keep elixir at market-consistent pricing and pursue COGS reduction or a larger-size mix to restore margin.&quot;],
+[&quot;(c) Comparison to competitor averages&quot;, &quot;All ten recommended MSRPs fall between +2.8% and +4.3% of the competitor average $/oz for their size band and concentration, inside the ±6% tolerance. Largest price decreases: Atlas Meridian 0.66 oz (-17%), Obsidian Vale 5 oz (-16%), Obsidian Vale 1.7 oz (-11%). Largest increases: Ironwood Elixir 3.4 oz (+6%), Atlas Meridian 3.4 oz (+5%). Reductions bring the line into the competitive band; increases lift under-priced SKUs toward the premium rebrand position.&quot;],
+[&quot;Limitations&quot;, &quot;Competitor MSRPs in the Competitors tab are placeholder market estimates, not verified Sept 2025 retailer or brand-site figures. Verify each value before use. Elixir benchmarks rely on 1 to 2 comps per band. Changing the premium adjustment on the Assumptions tab recalculates all prices and checks.&quot;]
+]}
+]}
+&lt;/deliverable&gt;
+
+&lt;deliverable name=&quot;MSRP_Recommendation_Memo.md&quot; type=&quot;md&quot;&gt;
+# Men&#x27;s Fragrance MSRP Review: Recommendation Memo
+
+**To:** Executive Leadership
+**From:** Director of Sales
+**Re:** Competitive MSRP benchmarking and recommended retail prices (rebrand support)
+
+## Bottom line
+
+Ten men&#x27;s SKUs were benchmarked against a competitor set of 28 EDT, EDP, and Elixir products sold at Macy&#x27;s, Ulta, or Sephora. Recommended MSRPs sit 2.8% to 4.3% above the competitor average price per ounce for each size band and concentration, inside the ±6% tolerance. Six SKUs decrease, four increase, and the net effect is a line that is more competitively positioned while keeping a premium stance.
+
+**Important:** The competitor MSRPs in the model are placeholder estimates. They have not been verified against brand sites or retailer pages for September 2025. Verification is required before these prices are used externally. All outputs recalculate once the verified figures are entered.
+
+## Recommended MSRPs
+
+| SKU | Current MSRP | Recommended MSRP | Change | New $/oz vs. Comp Avg | MSRP/COGS (Current → New) |
+|---|---|---|---|---|---|
+| Obsidian Vale EDT 0.66 oz | $35.00 | $34.99 | -0.0% | +2.8% | 3.5x → 3.5x |
+| Obsidian Vale EDT 1.7 oz | $89.00 | $78.99 | -11.2% | +3.8% | 8.1x → 7.2x |
+| Obsidian Vale EDT 3.4 oz | $110.00 | $103.99 | -5.5% | +4.0% | 8.5x → 8.0x |
+| Obsidian Vale EDT 5 oz | $148.00 | $124.99 | -15.5% | +4.0% | 10.4x → 8.8x |
+| Atlas Meridian EDP 0.66 oz | $48.00 | $39.99 | -16.7% | +3.6% | 4.0x → 3.3x |
+| Atlas Meridian EDP 1.7 oz | $99.00 | $95.99 | -3.0% | +4.1% | 7.1x → 6.9x |
+| Atlas Meridian EDP 3.4 oz | $125.00 | $130.99 | +4.8% | +3.9% | 7.8x → 8.2x |
+| Atlas Meridian EDP 5 oz | $168.00 | $158.99 | -5.4% | +4.3% | 9.6x → 9.1x |
+| Ironwood Reverie Elixir 3.4 oz | $152.00 | $160.99 | +5.9% | +4.3% | 6.7x → 7.1x |
+| Ironwood Reverie Elixir 5 oz | $180.00 | $186.99 | +3.9% | +3.9% | 6.7x → 6.9x |
+
+## Rationale
+
+**(a) COGS and MSRP.** Current multiples are uneven within the same size (Obsidian 0.66 oz at 3.5x versus 1.7 oz at 8.1x). New prices are set from market price per ounce and checked against COGS. Resulting multiples range from about 3.3x (travel EDP) to 9.1x (jumbo EDP), with gross margins of roughly 70% to 89%.
+
+**(b) Concentration.** Market EDP premiums over EDT run about 13% (travel), 21% (1.7 oz), 26% (3.4 oz), and 27% (5 oz). Company COGS for EDP runs about 20% to 27% above EDT, so the new EDP-over-EDT step tracks both market and cost. Elixir commands a market premium of about 18% to 22% over EDP, but Ironwood COGS sits 42% to 54% above Atlas EDP. Elixir margins are therefore structurally thinner. Matching the EDP margin would require pricing about 20% above market, outside the tolerance band.
+
+**(c) Versus competitors.** Every SKU is within +2.8% to +4.3% of its competitor average. Biggest reductions are on Atlas 0.66 oz, Obsidian 5 oz, and Obsidian 1.7 oz, where current prices are materially above market. Biggest increases are on Ironwood 3.4 oz and Atlas 3.4 oz, which were priced below the premium benchmark.
+
+## Risks and next steps
+
+1. **Verify competitor MSRPs** (Sept 2025, regular price, brand site first, then Sephora, Ulta, or Macy&#x27;s). Elixir benchmarks have only one to two comps per band and should be treated as directional.
+2. **Elixir margin:** Ironwood COGS is the main pressure point. Evaluate cost reduction, a larger-size mix, or a modest elixir premium exception with governance approval.
+3. **Obsidian Vale 5 oz (-16%) and Atlas 0.66 oz (-17%)** are the largest moves. Consider phasing or testing in one channel before a full change.
+4. **Rebrand timing:** Align new MSRPs with packaging and marketing launch. Re-run the model with the premium adjustment (currently 4%) if leadership wants a stronger or softer premium stance.
+&lt;/deliverable&gt;</pre></body></html>

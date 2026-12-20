@@ -1,0 +1,573 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Managers attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Financial Managers · claude-sonnet-5-5 · attempt 2</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.516 · in 337 + cached 2279 · out 51528 · 301s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.85, 0.82, 0.82 · penalties hit: 0, 0, 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Rep 1</th><th>Rep 2</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>The submission is a single Excel workbook file.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Single .xlsx file with sheets Summary_CY, Inputs, Roster, Projection, Calc_Qtr, Notes</td></tr>
+<tr><td class=num>+2</td><td>Workbook contains at least one dedicated Calculations sheet separate from Inputs and Summary.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Sheet &#x27;Calc_Qtr&#x27; separate from Inputs and Summary_CY</td></tr>
+<tr><td class=num>+2</td><td>Workbook contains a Summary for the current calendar year showing compensation expense by type and by quarter.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Current-year compensation expense by type ($),Q1,Q2,Q3,Q4,Full year,% of total</td></tr>
+<tr><td class=num>+2</td><td>The current calendar year Summary includes four distinct quarters of the current calendar year.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Summary_CY header: Q1,Q2,Q3,Q4,Full year</td></tr>
+<tr><td class=num>+2</td><td>The compensation type list shown on the Summary exactly matches the compensation types defined in the Assumptions tab of the reference file &#x27;Orchestra assumptions and roster.xlsx&#x27; (no extra or missing types).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Minimum Weekly Scale (MWS), Overscale, Titled Positions / Principal Pay, Media Exploitation Fee, Seniority Pay, Payroll tax (employer)</td></tr>
+<tr><td class=num>+2</td><td>Each Calculation detail is assigned to a specific quarter of the current calendar year, used for quarterly roll‑ups.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Calc_Qtr columns Q1,Q2,Q3,Q4,Full year per line item</td></tr>
+<tr><td class=num>+2</td><td>For each compensation type on the current calendar year Summary, the annual total equals the sum of all four quarters of the current calendar year for that type.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Summary_CY &#x27;Full year&#x27; column alongside Q1-Q4 for each type</td></tr>
+<tr><td class=num>+2</td><td>For each current calendar year quarter, the Summary grand total equals the sum of all compensation types for that quarter.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>TOTAL COMPENSATION EXPENSE row on Summary_CY with Total gross wages and Payroll tax rows</td></tr>
+<tr><td class=num>+2</td><td>The current calendar year annual grand total on the Summary equals the sum of the four quarterly grand totals.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>TOTAL COMPENSATION EXPENSE,...,Full year</td></tr>
+<tr><td class=num>+2</td><td>All current calendar year Summary totals are formula‑driven and derive from Calculation sheets (no hard‑coded results).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Check: ties to calculation tab (should be 0)</td></tr>
+<tr><td class=num>+2</td><td>Workbook contains a projections summary by quarter for current calendar year +1 using the same compensation type list as current calendar year.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Projection by quarter ($) with same type list as Summary_CY</td></tr>
+<tr><td class=num>+2</td><td>Workbook contains a projections summary by quarter for current calendar year +2 using the same compensation type list as current calendar year.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Projection by quarter ($) layout with 16 columns covering multiple years</td></tr>
+<tr><td class=num>+2</td><td>Current calendar year + 1 projection summary totals are formula‑driven from inputs/calculations (no hard‑coded totals).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Change drivers on the Inputs tab (blue cells); all figures on this tab update automatically.</td></tr>
+<tr><td class=num>+2</td><td>Current calendar year + 2 projection summary totals are formula‑driven from inputs/calculations (no hard‑coded totals).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Change drivers on the Inputs tab (blue cells); all figures on this tab update automatically.</td></tr>
+<tr><td class=num>+2</td><td>Year‑over‑year (YoY) growth is shown for each quarter of current calendar year + 1 vs current calendar year for at least the total compensation.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Y/Y growth % (same quarter, prior year) block with TOTAL COMPENSATION EXPENSE row</td></tr>
+<tr><td class=num>+2</td><td>Year‑over‑year (YoY) growth is shown for each quarter of current calendar year + 2 vs current calendar year + 1 for at least the total compensation.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Y/Y growth % (same quarter, prior year) block with TOTAL COMPENSATION EXPENSE row</td></tr>
+<tr><td class=num>+2</td><td>YoY growth is calculated as (current year same quarter − prior year same quarter) ÷ prior year same quarter using cell references (no hard‑coded values).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Y/Y growth % (same quarter, prior year)</td></tr>
+<tr><td class=num>+2</td><td>Calculation detail shows explicit rate × quantity logic for each compensation element prior to aggregation.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>Notes reference Calc_CY / Calc_Y1 / Calc_Y2 employee-level sheets but none exist in the workbook; Calc_Qtr shows only aggregated lines</td></tr>
+<tr><td class=num>+2</td><td>The model reproduces or imports the roster from &#x27;Orchestra assumptions and roster.xlsx&#x27; including Name, Instrument, and Rank; no roster rows are missing or duplicated compared to the reference.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Roster rows Employee # 1 through 103 with Titled Positions, Overscale, Years of Service</td></tr>
+<tr><td class=num>+2</td><td>Calculation detail references the roster (e.g., by Name/Instrument/Rank) to drive pay by musician and/or category, and totals by musician aggregate to the Summary totals.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>Roster helper columns blank; employee-level calc sheets (Calc_CY etc.) are not in the workbook</td></tr>
+<tr><td class=num>+2</td><td>Inputs fields contain editable current calendar year values for every compensation driver listed in the Assumptions tab of the reference file; units shown match the Assumptions (e.g., $/service, % of base, $/day).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Minimum Weekly Scale (MWS),$/week,2395 ; Media Exploitation Fee,$/week,30 ; Principal pay - Principal,% of MWS,0.2</td></tr>
+<tr><td class=num>+2</td><td>For each current calendar year driver, corresponding current calendar year + 1 and current calendar year + 2 inputs or escalators exist (either separate year + 1 and + 2 fields or driver‑level % escalators for both years).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Driver table has Current year (CBA), Year +1, Year +2 columns</td></tr>
+<tr><td class=num>+2</td><td>Quarterly quantity drivers are present for applicable services/series (counts by Q1–Q4), and the Calculations reference these counts.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Weeks in Q1,weeks,13,13,13 ... Weeks in Q4</td></tr>
+<tr><td class=num>+2</td><td>Where annual‑to‑quarter allocation is used instead of explicit counts, Q1–Q4 allocation percentages per driver/series sum to exactly 100% (with a check that confirms 100%).</td><td class=ok>pass</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>Explicit weeks per quarter are used instead of allocation percentages (not applicable)</td></tr>
+<tr><td class=num>+2</td><td>Benefits eligibility mapping is implemented: a table specifies which compensation types are included vs excluded from the benefits base per the Assumptions, and the calculated benefits base equals the sum of eligible types.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+2</td><td>Employer tax eligibility mapping is implemented: a table specifies which compensation types are included vs excluded from each employer tax per the Assumptions, and each tax base equals the sum of eligible types with any caps enforced.</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+2</td><td>Employer tax rates and any wage bases/caps are taken exactly from the Assumptions; calculations enforce stated caps.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Payroll tax rate - tier 1 0.1465; threshold 7000; tier 2 0.0765; FICA withholding limit 119741; tier 3 0.0145</td></tr>
+<tr><td class=num>+2</td><td>If a Leader/Principal premium is specified in the Assumptions, the model applies the exact rate to the eligible ranks/categories as a percentage of the defined base.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Principal pay - Principal,% of MWS,0.2; Associate Principal 0.1; Assistant Principal 0.1</td></tr>
+<tr><td class=num>+2</td><td>Annual totals for the next two calendar years (following the current calendar year) each equal the sum of their four quarterly grand totals.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Calc_Qtr has Full year column for each year block; Projection TOTAL COMPENSATION EXPENSE row</td></tr>
+<tr><td class=num>+2</td><td>Changing any input driver on the Inputs sheet updates the current calendar year Summary and the projections for each of the next two years without editing formulas.</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Change drivers on the Inputs tab (blue cells); all figures on this tab update automatically.</td></tr>
+<tr><td class=num>+1</td><td>Where the prior‑year same quarter equals zero, YoY growth cells display &#x27;n/a&#x27; or are blank (no divide‑by‑zero errors).</td><td class=ok>pass</td><td class=ok>pass</td><td class=ok>pass</td><td class=mut>Paid musicians (headcount),n/a,n/a,n/a,n/a,n/a</td></tr>
+<tr><td class=num>+1</td><td>The model design allows adding new musicians to the roster without rewriting formulas (e.g., uses structured table references).</td><td class=bad>fail</td><td class=bad>fail</td><td class=bad>fail</td><td class=mut>none</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>b39a5aa7-cd1b-47ad-b249-90afd22f8f21__claude-sonnet-5-5__base__2__0__Renaissance_Orchestra_CBA_Compensation_Model.xlsx</b> <span class=mut>{&quot;ext&quot;: &quot;.xlsx&quot;, &quot;bytes&quot;: 22734, &quot;sheets&quot;: [&quot;Summary_CY&quot;, &quot;Inputs&quot;, &quot;Roster&quot;, &quot;Projection&quot;, &quot;Calc_Qtr&quot;, &quot;Notes&quot;], &quot;chars&quot;: 11461}</span></div><pre>### Sheet: Summary_CY
+Current-year compensation expense by type ($),Q1,Q2,Q3,Q4,Full year,% of total
+Minimum Weekly Scale (MWS),,,,,,
+Overscale (excl. principal pay),,,,,,
+Titled Positions / Principal Pay,,,,,,
+Media Exploitation Fee,,,,,,
+Seniority Pay,,,,,,
+Total gross wages,,,,,,
+Payroll tax (employer),,,,,,
+TOTAL COMPENSATION EXPENSE,,,,,,
+Paid musicians (headcount),,,,,,
+Average total cost per musician,,,,,,
+Check: ties to calculation tab (should be 0),,,,,,
+Key points (see Notes tab for full assumptions),,,,,,
+&quot;- Media Exploitation Fee is paid for 39 consecutive weeks from start of year, i.e. all of Q1-Q3 and nothing in Q4 (13 weeks per quarter).&quot;,,,,,,
+&quot;- Payroll tax falls in later quarters because the 7.65% tier ends at the $119,741 FICA limit; most musicians reach it late in Q3/Q4, so Q4 tax is lowest.&quot;,,,,,,
+- &#x27;Reflects total including Principal Pay&#x27; roster entries are treated as the full overscale+title amount: no double counting; the split between Overscale and Principal Pay is shown separately.,,,,,,
+- Employee #65 has no data and #35 has no years of service: both included at MWS with 0 years (flagged on Roster tab).,,,,,,
+
+### Sheet: Inputs
+Driver (blue = editable input),Unit,Current year (CBA),Year +1,Year +2,Notes
+Calendar year,year,2025,,,Current-year label is an assumption; change as needed.
+Weeks in Q1,weeks,13,13,13,&quot;52-week year, 13 weeks per quarter&quot;
+Weeks in Q2,weeks,13,13,13,
+Weeks in Q3,weeks,13,13,13,
+Weeks in Q4,weeks,13,13,13,Set to 14 in a 53-week year
+MWS annual increase %,%,0,0,0,Current year n/a. Placeholder 0% - enter negotiated escalators
+Minimum Weekly Scale (MWS),$/week,2395,,,Year +1/+2 driven by escalator above; can be overwritten with a negotiated figure
+Overscale annual increase %,%,0,0,0,Applied to all individual overscale amounts (roster base = current year)
+Overscale index (cumulative),index,,,,Calculated
+Principal pay - Principal,% of MWS,0.2,0.2,0.2,
+Principal pay - Associate Principal,% of MWS,0.1,0.1,0.1,
+Principal pay - Assistant Principal,% of MWS,0.1,0.1,0.1,
+Media Exploitation Fee,$/week,30,30,30,Paid to all musicians
+Media Exploitation weeks (consecutive from start of year),weeks,39,39,39,
+Seniority pay - tranche 1 (5-9 yrs),$/week,50,50,50,
+Seniority pay - tranche 2 (10-14 yrs),$/week,60,60,60,
+Seniority pay - tranche 3 (15-19 yrs),$/week,70,70,70,
+Seniority pay - tranche 4 (20-24 yrs),$/week,80,80,80,
+Seniority pay - tranche 5 (25+ yrs),$/week,90,90,90,
+Seniority tranche 1 - minimum completed years,years,5,5,5,Tiers must stay in ascending order
+Seniority tranche 2 - minimum completed years,years,10,10,10,
+Seniority tranche 3 - minimum completed years,years,15,15,15,
+Seniority tranche 4 - minimum completed years,years,20,20,20,
+Seniority tranche 5 - minimum completed years,years,25,25,25,
+Payroll tax rate - tier 1 (income up to threshold),%,0.1465,0.1465,0.1465,
+Payroll tax tier 1 threshold,$,7000,7000,7000,
+Payroll tax rate - tier 2 (threshold to FICA limit),%,0.0765,0.0765,0.0765,
+FICA withholding limit,$,119741,119741,119741,Update annually
+Payroll tax rate - tier 3 (above limit),%,0.0145,0.0145,0.0145,
+Years of service added in the year (roster aging),years,0,1,1,&quot;Roster years are as of start of current season; each projected year adds 1, moving musicians into higher seniority tranches&quot;
+Cumulative years added vs. roster,years,,,,Calculated
+Net new hires vs. roster (cumulative headcount),musicians,0,0,0,Negative = attrition. Paid full year at MWS + overscale below; no title/seniority pay
+New hire / (departure) weekly overscale,$/week,0,0,0,
+
+### Sheet: Roster
+Employee #,Titled Positions,Overscale,Years of Service,Notes,Overscale incl. principal pay? (1=yes),Overscale (blank=0),Years (blank=0),Title code,Data flag
+1,Principal,300,0,,,,,,
+2,,,8,,,,,,
+3,Principal,500,12,,,,,,
+4,,50,36,,,,,,
+5,Associate Principal,350,24,Reflects total including Principal Pay,,,,,
+6,Principal,1500,13,,,,,,
+7,Principal,1400,7,,,,,,
+8,Principal,700,9,,,,,,
+9,,40,22,,,,,,
+10,Associate Principal,,34,,,,,,
+11,,150,25,,,,,,
+12,,50,34,,,,,,
+13,Associate Principal,350,8,,,,,,
+14,Associate Principal,650,5,,,,,,
+15,,30,23,,,,,,
+16,,,5,,,,,,
+17,,20,12,,,,,,
+18,,,12,,,,,,
+19,,60,0,,,,,,
+20,Associate Principal,300,30,Reflects total including Principal Pay,,,,,
+21,,40,32,,,,,,
+22,Principal,800,6,,,,,,
+23,,400,7,,,,,,
+24,Assistant Principal,,32,,,,,,
+25,,20,13,,,,,,
+26,,60,39,,,,,,
+27,Assistant Principal,,0,,,,,,
+28,,240,33,,,,,,
+29,Assistant Principal,,39,,,,,,
+30,,60,22,,,,,,
+31,Associate Principal,775,2,Reflects total including Principal Pay,,,,,
+32,,90,23,,,,,,
+33,,60,32,,,,,,
+34,,40,36,,,,,,
+35,,30,,,,,,,
+36,,50,36,,,,,,
+37,,300,32,,,,,,
+38,Principal,700,37,,,,,,
+39,,70,41,,,,,,
+40,,94,40,,,,,,
+41,Principal,600,1,Reflects total including Principal Pay,,,,,
+42,Principal,1500,6,Reflects total including Principal Pay,,,,,
+43,,20,9,,,,,,
+44,,35,16,,,,,,
+45,Principal,1500,15,,,,,,
+46,,20,3,,,,,,
+47,Assistant Principal,,6,,,,,,
+48,Principal,,44,,,,,,
+49,,30,5,,,,,,
+50,,20,38,,,,,,
+51,,40,18,,,,,,
+52,,90,16,,,,,,
+53,,60,21,,,,,,
+54,,35,24,,,,,,
+55,,40,25,,,,,,
+56,Associate Principal,400,21,,,,,,
+57,,75,24,,,,,,
+58,,20,11,,,,,,
+59,,40,33,,,,,,
+60,,50,33,,,,,,
+61,Associate Principal,450,30,,,,,,
+62,,50,25,,,,,,
+63,,80,27,,,,,,
+64,,50,30,,,,,,
+65,,,,,,,,,
+66,,65,17,,,,,,
+67,,20,16,,,,,,
+68,Principal,1400,37,Reflects total including Principal Pay,,,,,
+69,,550,19,,,,,,
+70,Principal,1300,10,Reflects total including Principal Pay,,,,,
+71,,50,32,,,,,,
+72,,150,23,,,,,,
+73,Principal,600,33,Reflects total including Principal Pay,,,,,
+74,,75,30,,,,,,
+75,Associate Principal,350,26,Reflects total including Principal Pay,,,,,
+76,,60,40,,,,,,
+77,,50,25,,,,,,
+78,,75,40,,,,,,
+79,,20,5,,,,,,
+80,,60,32,,,,,,
+81,,400,27,,,,,,
+82,,100,32,,,,,,
+83,,125,28,,,,,,
+84,,60,14,,,,,,
+85,,204,36,,,,,,
+86,,75,41,,,,,,
+87,Principal,1500,34,Reflects total including Principal Pay,,,,,
+88,Assistant Principal,,34,,,,,,
+89,,160,5,,,,,,
+90,,60,34,,,,,,
+91,Principal,1700,5,Reflects total including Principal Pay,,,,,
+92,Associate Principal,400,42,Reflects total including Principal Pay,,,,,
+93,Principal,1400,34,Reflects total including Principal Pay,,,,,
+94,,110,22,,,,,,
+95,,200,21,,,,,,
+96,,120,15,,,,,,
+97,,75,28,,,,,,
+98,Principal,800,12,Reflects total including Principal Pay,,,,,
+99,Associate Principal,753.46,14,Reflects total including Principal Pay,,,,,
+100,Associate Principal,600,7,Reflects total including Principal Pay,,,,,
+101,,30,2,,,,,,
+102,,20,13,,,,,,
+103,,0,2,,,,,,
+
+### Sheet: Projection
+Projection by quarter ($),,,,,,,,,,,,,,,
+Paid musicians (headcount),,,,,,,,,,,,,,,
+Minimum Weekly Scale (MWS),,,,,,,,,,,,,,,
+Overscale (excl. principal pay),,,,,,,,,,,,,,,
+Titled Positions / Principal Pay,,,,,,,,,,,,,,,
+Media Exploitation Fee,,,,,,,,,,,,,,,
+Seniority Pay,,,,,,,,,,,,,,,
+Total gross wages,,,,,,,,,,,,,,,
+Payroll tax (employer),,,,,,,,,,,,,,,
+TOTAL COMPENSATION EXPENSE,,,,,,,,,,,,,,,
+&quot;Y/Y growth % (same quarter, prior year)&quot;,,,,,,,,,,,,,,,
+Paid musicians (headcount),n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Minimum Weekly Scale (MWS),n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Overscale (excl. principal pay),n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Titled Positions / Principal Pay,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Media Exploitation Fee,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Seniority Pay,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Total gross wages,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Payroll tax (employer),n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+TOTAL COMPENSATION EXPENSE,n/a,n/a,n/a,n/a,n/a,,,,,,,,,,
+Y/Y $ change in total compensation expense,,,,,,,,,,,,,,,
+Change drivers on the Inputs tab (blue cells); all figures on this tab update automatically.,,,,,,,,,,,,,,,
+
+### Sheet: Calc_Qtr
+Line item,Q1,Q2,Q3,Q4,Full year
+Paid musicians (roster + net new hires),,,,,
+Minimum Weekly Scale (MWS),,,,,
+Overscale (excl. principal pay),,,,,
+Titled Positions / Principal Pay,,,,,
+Media Exploitation Fee,,,,,
+Seniority Pay,,,,,
+Total gross wages,,,,,
+Payroll tax (employer),,,,,
+Total compensation expense,,,,,
+Check: employee-level annual gross less summary (should be 0),,,,,
+Check: employee-level annual payroll tax less summary (should be 0),,,,,
+Paid musicians (roster + net new hires),,,,,
+Minimum Weekly Scale (MWS),,,,,
+Overscale (excl. principal pay),,,,,
+Titled Positions / Principal Pay,,,,,
+Media Exploitation Fee,,,,,
+Seniority Pay,,,,,
+Total gross wages,,,,,
+Payroll tax (employer),,,,,
+Total compensation expense,,,,,
+Check: employee-level annual gross less summary (should be 0),,,,,
+Check: employee-level annual payroll tax less summary (should be 0),,,,,
+Paid musicians (roster + net new hires),,,,,
+Minimum Weekly Scale (MWS),,,,,
+Overscale (excl. principal pay),,,,,
+Titled Positions / Principal Pay,,,,,
+Media Exploitation Fee,,,,,
+Seniority Pay,,,,,
+Total gross wages,,,,,
+Payroll tax (employer),,,,,
+Total compensation expense,,,,,
+Check: employee-level annual gross less summary (should be 0),,,,,
+Check: employee-level annual payroll tax less summary (should be 0),,,,,
+
+### Sheet: Notes
+&quot;Notes, methodology and assumptions&quot;
+Structure: Inputs (all drivers) -&gt; Roster (data) -&gt; Calc_CY / Calc_Y1 / Calc_Y2 (employee-level calculations + parameter block in K:L) -&gt; Calc_Qtr (quarterly roll-up) -&gt; Summary_CY and Projection (outputs).
+Inputs tab: Current year column = CBA terms as provided. Year +1/+2 columns are editable; MWS and overscale escalators default to 0% (placeholders - enter negotiated increases).
+&quot;Weekly pay per musician = MWS + Overscale + Principal pay (title % x MWS) + Seniority pay; plus Media Exploitation Fee in the first 39 weeks. Quarter expense = weekly amount x weeks in quarter (13 weeks, 52-week year).&quot;
+&quot;Media Exploitation Fee: 39 consecutive weeks from start of year = Q1-Q3 fully, none in Q4. Weeks and fee are inputs.&quot;
+&quot;Seniority: based on completed years of service at start of season, tranche by tier minimums (Inputs). Roster years age by +1 each projected year, moving musicians into higher tranches (input row 31).&quot;
+&quot;Roster entries noted &#x27;Reflects total including Principal Pay&#x27;: the stated overscale is the all-in amount. Principal pay is NOT added again; the Overscale line is shown net of the title pay so totals are not double counted. In projections these all-in amounts are held to the overscale index, so a higher MWS shifts $ from Overscale to Principal Pay for these musicians rather than raising their total.&quot;
+&quot;Payroll tax: applied to each musician&#x27;s cumulative annual gross wages (all pay types): 14.65% on first $7,000, 7.65% from $7,000 to $119,741, 1.45% above. Quarterly tax = change in cumulative tax, so it declines as musicians reach the limit. Treated as an employer cost; benefits/pension and other CBA items outside the assumptions tab are excluded.&quot;
+&quot;Data issues: Employee #65 has no data and #35 has no years of service - both retained at MWS with 0 years (Roster tab flag). Blank overscale = 0. Please confirm with HR; #65 may be a vacancy, and #35 is likely to have seniority pay.&quot;
+&quot;Headcount: roster of 103 is held flat; use &#x27;Net new hires&#x27; to flex (negative = attrition). Hires are costed for the full year at MWS + overscale input + media fee + payroll tax, no title/seniority.&quot;
+Calendar year label (2025) is an assumption. Integrity checks sit at the bottom of each year block on Calc_Qtr and should equal 0.
+</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Renaissance_Orchestra_CBA_Compensation_Model.xlsx&quot; type=&quot;xlsx&quot;&gt;
+{&quot;sheets&quot;:[
+{&quot;name&quot;:&quot;Summary_CY&quot;,&quot;rows&quot;:[
+[&quot;Current-year compensation expense by type ($)&quot;,&quot;Q1&quot;,&quot;Q2&quot;,&quot;Q3&quot;,&quot;Q4&quot;,&quot;Full year&quot;,&quot;% of total&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=Calc_Qtr!B4&quot;,&quot;=Calc_Qtr!C4&quot;,&quot;=Calc_Qtr!D4&quot;,&quot;=Calc_Qtr!E4&quot;,&quot;=Calc_Qtr!F4&quot;,&quot;=F2/F$9&quot;],
+[&quot;Overscale (excl. principal pay)&quot;,&quot;=Calc_Qtr!B5&quot;,&quot;=Calc_Qtr!C5&quot;,&quot;=Calc_Qtr!D5&quot;,&quot;=Calc_Qtr!E5&quot;,&quot;=Calc_Qtr!F5&quot;,&quot;=F3/F$9&quot;],
+[&quot;Titled Positions / Principal Pay&quot;,&quot;=Calc_Qtr!B6&quot;,&quot;=Calc_Qtr!C6&quot;,&quot;=Calc_Qtr!D6&quot;,&quot;=Calc_Qtr!E6&quot;,&quot;=Calc_Qtr!F6&quot;,&quot;=F4/F$9&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;=Calc_Qtr!B7&quot;,&quot;=Calc_Qtr!C7&quot;,&quot;=Calc_Qtr!D7&quot;,&quot;=Calc_Qtr!E7&quot;,&quot;=Calc_Qtr!F7&quot;,&quot;=F5/F$9&quot;],
+[&quot;Seniority Pay&quot;,&quot;=Calc_Qtr!B8&quot;,&quot;=Calc_Qtr!C8&quot;,&quot;=Calc_Qtr!D8&quot;,&quot;=Calc_Qtr!E8&quot;,&quot;=Calc_Qtr!F8&quot;,&quot;=F6/F$9&quot;],
+[&quot;Total gross wages&quot;,&quot;=SUM(B2:B6)&quot;,&quot;=SUM(C2:C6)&quot;,&quot;=SUM(D2:D6)&quot;,&quot;=SUM(E2:E6)&quot;,&quot;=SUM(F2:F6)&quot;,&quot;=F7/F$9&quot;],
+[&quot;Payroll tax (employer)&quot;,&quot;=Calc_Qtr!B10&quot;,&quot;=Calc_Qtr!C10&quot;,&quot;=Calc_Qtr!D10&quot;,&quot;=Calc_Qtr!E10&quot;,&quot;=Calc_Qtr!F10&quot;,&quot;=F8/F$9&quot;],
+[&quot;TOTAL COMPENSATION EXPENSE&quot;,&quot;=B7+B8&quot;,&quot;=C7+C8&quot;,&quot;=D7+D8&quot;,&quot;=E7+E8&quot;,&quot;=F7+F8&quot;,&quot;=F9/F$9&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Paid musicians (headcount)&quot;,&quot;=Calc_Qtr!B3&quot;,&quot;=Calc_Qtr!C3&quot;,&quot;=Calc_Qtr!D3&quot;,&quot;=Calc_Qtr!E3&quot;,&quot;=Calc_Qtr!F3&quot;,&quot;&quot;],
+[&quot;Average total cost per musician&quot;,&quot;=B9/B11&quot;,&quot;=C9/C11&quot;,&quot;=D9/D11&quot;,&quot;=E9/E11&quot;,&quot;=F9/F11&quot;,&quot;&quot;],
+[&quot;Check: ties to calculation tab (should be 0)&quot;,&quot;=ROUND(B9-Calc_Qtr!B11,2)&quot;,&quot;=ROUND(C9-Calc_Qtr!C11,2)&quot;,&quot;=ROUND(D9-Calc_Qtr!D11,2)&quot;,&quot;=ROUND(E9-Calc_Qtr!E11,2)&quot;,&quot;=ROUND(F9-Calc_Qtr!F11,2)&quot;,&quot;&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Key points (see Notes tab for full assumptions)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;- Media Exploitation Fee is paid for 39 consecutive weeks from start of year, i.e. all of Q1-Q3 and nothing in Q4 (13 weeks per quarter).&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;- Payroll tax falls in later quarters because the 7.65% tier ends at the $119,741 FICA limit; most musicians reach it late in Q3/Q4, so Q4 tax is lowest.&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;- &#x27;Reflects total including Principal Pay&#x27; roster entries are treated as the full overscale+title amount: no double counting; the split between Overscale and Principal Pay is shown separately.&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;- Employee #65 has no data and #35 has no years of service: both included at MWS with 0 years (flagged on Roster tab).&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]
+]},
+{&quot;name&quot;:&quot;Inputs&quot;,&quot;rows&quot;:[
+[&quot;Driver (blue = editable input)&quot;,&quot;Unit&quot;,&quot;Current year (CBA)&quot;,&quot;Year +1&quot;,&quot;Year +2&quot;,&quot;Notes&quot;],
+[&quot;Calendar year&quot;,&quot;year&quot;,2025,&quot;=C2+1&quot;,&quot;=D2+1&quot;,&quot;Current-year label is an assumption; change as needed.&quot;],
+[&quot;Weeks in Q1&quot;,&quot;weeks&quot;,13,13,13,&quot;52-week year, 13 weeks per quarter&quot;],
+[&quot;Weeks in Q2&quot;,&quot;weeks&quot;,13,13,13,&quot;&quot;],
+[&quot;Weeks in Q3&quot;,&quot;weeks&quot;,13,13,13,&quot;&quot;],
+[&quot;Weeks in Q4&quot;,&quot;weeks&quot;,13,13,13,&quot;Set to 14 in a 53-week year&quot;],
+[&quot;MWS annual increase %&quot;,&quot;%&quot;,0,0,0,&quot;Current year n/a. Placeholder 0% - enter negotiated escalators&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;$/week&quot;,2395,&quot;=C8*(1+D7)&quot;,&quot;=D8*(1+E7)&quot;,&quot;Year +1/+2 driven by escalator above; can be overwritten with a negotiated figure&quot;],
+[&quot;Overscale annual increase %&quot;,&quot;%&quot;,0,0,0,&quot;Applied to all individual overscale amounts (roster base = current year)&quot;],
+[&quot;Overscale index (cumulative)&quot;,&quot;index&quot;,&quot;=1+C9&quot;,&quot;=C10*(1+D9)&quot;,&quot;=D10*(1+E9)&quot;,&quot;Calculated&quot;],
+[&quot;Principal pay - Principal&quot;,&quot;% of MWS&quot;,0.2,0.2,0.2,&quot;&quot;],
+[&quot;Principal pay - Associate Principal&quot;,&quot;% of MWS&quot;,0.1,0.1,0.1,&quot;&quot;],
+[&quot;Principal pay - Assistant Principal&quot;,&quot;% of MWS&quot;,0.1,0.1,0.1,&quot;&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;$/week&quot;,30,30,30,&quot;Paid to all musicians&quot;],
+[&quot;Media Exploitation weeks (consecutive from start of year)&quot;,&quot;weeks&quot;,39,39,39,&quot;&quot;],
+[&quot;Seniority pay - tranche 1 (5-9 yrs)&quot;,&quot;$/week&quot;,50,50,50,&quot;&quot;],
+[&quot;Seniority pay - tranche 2 (10-14 yrs)&quot;,&quot;$/week&quot;,60,60,60,&quot;&quot;],
+[&quot;Seniority pay - tranche 3 (15-19 yrs)&quot;,&quot;$/week&quot;,70,70,70,&quot;&quot;],
+[&quot;Seniority pay - tranche 4 (20-24 yrs)&quot;,&quot;$/week&quot;,80,80,80,&quot;&quot;],
+[&quot;Seniority pay - tranche 5 (25+ yrs)&quot;,&quot;$/week&quot;,90,90,90,&quot;&quot;],
+[&quot;Seniority tranche 1 - minimum completed years&quot;,&quot;years&quot;,5,5,5,&quot;Tiers must stay in ascending order&quot;],
+[&quot;Seniority tranche 2 - minimum completed years&quot;,&quot;years&quot;,10,10,10,&quot;&quot;],
+[&quot;Seniority tranche 3 - minimum completed years&quot;,&quot;years&quot;,15,15,15,&quot;&quot;],
+[&quot;Seniority tranche 4 - minimum completed years&quot;,&quot;years&quot;,20,20,20,&quot;&quot;],
+[&quot;Seniority tranche 5 - minimum completed years&quot;,&quot;years&quot;,25,25,25,&quot;&quot;],
+[&quot;Payroll tax rate - tier 1 (income up to threshold)&quot;,&quot;%&quot;,0.1465,0.1465,0.1465,&quot;&quot;],
+[&quot;Payroll tax tier 1 threshold&quot;,&quot;$&quot;,7000,7000,7000,&quot;&quot;],
+[&quot;Payroll tax rate - tier 2 (threshold to FICA limit)&quot;,&quot;%&quot;,0.0765,0.0765,0.0765,&quot;&quot;],
+[&quot;FICA withholding limit&quot;,&quot;$&quot;,119741,119741,119741,&quot;Update annually&quot;],
+[&quot;Payroll tax rate - tier 3 (above limit)&quot;,&quot;%&quot;,0.0145,0.0145,0.0145,&quot;&quot;],
+[&quot;Years of service added in the year (roster aging)&quot;,&quot;years&quot;,0,1,1,&quot;Roster years are as of start of current season; each projected year adds 1, moving musicians into higher seniority tranches&quot;],
+[&quot;Cumulative years added vs. roster&quot;,&quot;years&quot;,&quot;=C31&quot;,&quot;=C32+D31&quot;,&quot;=D32+E31&quot;,&quot;Calculated&quot;],
+[&quot;Net new hires vs. roster (cumulative headcount)&quot;,&quot;musicians&quot;,0,0,0,&quot;Negative = attrition. Paid full year at MWS + overscale below; no title/seniority pay&quot;],
+[&quot;New hire / (departure) weekly overscale&quot;,&quot;$/week&quot;,0,0,0,&quot;&quot;]
+]},
+{&quot;name&quot;:&quot;Roster&quot;,&quot;rows&quot;:[
+[&quot;Employee #&quot;,&quot;Titled Positions&quot;,&quot;Overscale&quot;,&quot;Years of Service&quot;,&quot;Notes&quot;,&quot;Overscale incl. principal pay? (1=yes)&quot;,&quot;Overscale (blank=0)&quot;,&quot;Years (blank=0)&quot;,&quot;Title code&quot;,&quot;Data flag&quot;],
+[1,&quot;Principal&quot;,300,0,&quot;&quot;,&quot;=IF(LEFT(E2,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C2)&quot;,&quot;=N(D2)&quot;,&quot;=IF(B2=\&quot;Principal\&quot;,1,IF(B2=\&quot;Associate Principal\&quot;,2,IF(B2=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D2=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[2,&quot;&quot;,&quot;&quot;,8,&quot;&quot;,&quot;=IF(LEFT(E3,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C3)&quot;,&quot;=N(D3)&quot;,&quot;=IF(B3=\&quot;Principal\&quot;,1,IF(B3=\&quot;Associate Principal\&quot;,2,IF(B3=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D3=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[3,&quot;Principal&quot;,500,12,&quot;&quot;,&quot;=IF(LEFT(E4,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C4)&quot;,&quot;=N(D4)&quot;,&quot;=IF(B4=\&quot;Principal\&quot;,1,IF(B4=\&quot;Associate Principal\&quot;,2,IF(B4=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D4=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[4,&quot;&quot;,50,36,&quot;&quot;,&quot;=IF(LEFT(E5,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C5)&quot;,&quot;=N(D5)&quot;,&quot;=IF(B5=\&quot;Principal\&quot;,1,IF(B5=\&quot;Associate Principal\&quot;,2,IF(B5=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D5=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[5,&quot;Associate Principal&quot;,350,24,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E6,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C6)&quot;,&quot;=N(D6)&quot;,&quot;=IF(B6=\&quot;Principal\&quot;,1,IF(B6=\&quot;Associate Principal\&quot;,2,IF(B6=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D6=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[6,&quot;Principal&quot;,1500,13,&quot;&quot;,&quot;=IF(LEFT(E7,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C7)&quot;,&quot;=N(D7)&quot;,&quot;=IF(B7=\&quot;Principal\&quot;,1,IF(B7=\&quot;Associate Principal\&quot;,2,IF(B7=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D7=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[7,&quot;Principal&quot;,1400,7,&quot;&quot;,&quot;=IF(LEFT(E8,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C8)&quot;,&quot;=N(D8)&quot;,&quot;=IF(B8=\&quot;Principal\&quot;,1,IF(B8=\&quot;Associate Principal\&quot;,2,IF(B8=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D8=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[8,&quot;Principal&quot;,700,9,&quot;&quot;,&quot;=IF(LEFT(E9,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C9)&quot;,&quot;=N(D9)&quot;,&quot;=IF(B9=\&quot;Principal\&quot;,1,IF(B9=\&quot;Associate Principal\&quot;,2,IF(B9=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D9=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[9,&quot;&quot;,40,22,&quot;&quot;,&quot;=IF(LEFT(E10,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C10)&quot;,&quot;=N(D10)&quot;,&quot;=IF(B10=\&quot;Principal\&quot;,1,IF(B10=\&quot;Associate Principal\&quot;,2,IF(B10=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D10=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[10,&quot;Associate Principal&quot;,&quot;&quot;,34,&quot;&quot;,&quot;=IF(LEFT(E11,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C11)&quot;,&quot;=N(D11)&quot;,&quot;=IF(B11=\&quot;Principal\&quot;,1,IF(B11=\&quot;Associate Principal\&quot;,2,IF(B11=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D11=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[11,&quot;&quot;,150,25,&quot;&quot;,&quot;=IF(LEFT(E12,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C12)&quot;,&quot;=N(D12)&quot;,&quot;=IF(B12=\&quot;Principal\&quot;,1,IF(B12=\&quot;Associate Principal\&quot;,2,IF(B12=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D12=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[12,&quot;&quot;,50,34,&quot;&quot;,&quot;=IF(LEFT(E13,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C13)&quot;,&quot;=N(D13)&quot;,&quot;=IF(B13=\&quot;Principal\&quot;,1,IF(B13=\&quot;Associate Principal\&quot;,2,IF(B13=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D13=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[13,&quot;Associate Principal&quot;,350,8,&quot;&quot;,&quot;=IF(LEFT(E14,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C14)&quot;,&quot;=N(D14)&quot;,&quot;=IF(B14=\&quot;Principal\&quot;,1,IF(B14=\&quot;Associate Principal\&quot;,2,IF(B14=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D14=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[14,&quot;Associate Principal&quot;,650,5,&quot;&quot;,&quot;=IF(LEFT(E15,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C15)&quot;,&quot;=N(D15)&quot;,&quot;=IF(B15=\&quot;Principal\&quot;,1,IF(B15=\&quot;Associate Principal\&quot;,2,IF(B15=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D15=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[15,&quot;&quot;,30,23,&quot;&quot;,&quot;=IF(LEFT(E16,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C16)&quot;,&quot;=N(D16)&quot;,&quot;=IF(B16=\&quot;Principal\&quot;,1,IF(B16=\&quot;Associate Principal\&quot;,2,IF(B16=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D16=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[16,&quot;&quot;,&quot;&quot;,5,&quot;&quot;,&quot;=IF(LEFT(E17,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C17)&quot;,&quot;=N(D17)&quot;,&quot;=IF(B17=\&quot;Principal\&quot;,1,IF(B17=\&quot;Associate Principal\&quot;,2,IF(B17=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D17=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[17,&quot;&quot;,20,12,&quot;&quot;,&quot;=IF(LEFT(E18,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C18)&quot;,&quot;=N(D18)&quot;,&quot;=IF(B18=\&quot;Principal\&quot;,1,IF(B18=\&quot;Associate Principal\&quot;,2,IF(B18=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D18=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[18,&quot;&quot;,&quot;&quot;,12,&quot;&quot;,&quot;=IF(LEFT(E19,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C19)&quot;,&quot;=N(D19)&quot;,&quot;=IF(B19=\&quot;Principal\&quot;,1,IF(B19=\&quot;Associate Principal\&quot;,2,IF(B19=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D19=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[19,&quot;&quot;,60,0,&quot;&quot;,&quot;=IF(LEFT(E20,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C20)&quot;,&quot;=N(D20)&quot;,&quot;=IF(B20=\&quot;Principal\&quot;,1,IF(B20=\&quot;Associate Principal\&quot;,2,IF(B20=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D20=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[20,&quot;Associate Principal&quot;,300,30,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E21,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C21)&quot;,&quot;=N(D21)&quot;,&quot;=IF(B21=\&quot;Principal\&quot;,1,IF(B21=\&quot;Associate Principal\&quot;,2,IF(B21=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D21=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[21,&quot;&quot;,40,32,&quot;&quot;,&quot;=IF(LEFT(E22,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C22)&quot;,&quot;=N(D22)&quot;,&quot;=IF(B22=\&quot;Principal\&quot;,1,IF(B22=\&quot;Associate Principal\&quot;,2,IF(B22=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D22=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[22,&quot;Principal&quot;,800,6,&quot;&quot;,&quot;=IF(LEFT(E23,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C23)&quot;,&quot;=N(D23)&quot;,&quot;=IF(B23=\&quot;Principal\&quot;,1,IF(B23=\&quot;Associate Principal\&quot;,2,IF(B23=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D23=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[23,&quot;&quot;,400,7,&quot;&quot;,&quot;=IF(LEFT(E24,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C24)&quot;,&quot;=N(D24)&quot;,&quot;=IF(B24=\&quot;Principal\&quot;,1,IF(B24=\&quot;Associate Principal\&quot;,2,IF(B24=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D24=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[24,&quot;Assistant Principal&quot;,&quot;&quot;,32,&quot;&quot;,&quot;=IF(LEFT(E25,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C25)&quot;,&quot;=N(D25)&quot;,&quot;=IF(B25=\&quot;Principal\&quot;,1,IF(B25=\&quot;Associate Principal\&quot;,2,IF(B25=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D25=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[25,&quot;&quot;,20,13,&quot;&quot;,&quot;=IF(LEFT(E26,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C26)&quot;,&quot;=N(D26)&quot;,&quot;=IF(B26=\&quot;Principal\&quot;,1,IF(B26=\&quot;Associate Principal\&quot;,2,IF(B26=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D26=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[26,&quot;&quot;,60,39,&quot;&quot;,&quot;=IF(LEFT(E27,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C27)&quot;,&quot;=N(D27)&quot;,&quot;=IF(B27=\&quot;Principal\&quot;,1,IF(B27=\&quot;Associate Principal\&quot;,2,IF(B27=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D27=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[27,&quot;Assistant Principal&quot;,&quot;&quot;,0,&quot;&quot;,&quot;=IF(LEFT(E28,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C28)&quot;,&quot;=N(D28)&quot;,&quot;=IF(B28=\&quot;Principal\&quot;,1,IF(B28=\&quot;Associate Principal\&quot;,2,IF(B28=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D28=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[28,&quot;&quot;,240,33,&quot;&quot;,&quot;=IF(LEFT(E29,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C29)&quot;,&quot;=N(D29)&quot;,&quot;=IF(B29=\&quot;Principal\&quot;,1,IF(B29=\&quot;Associate Principal\&quot;,2,IF(B29=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D29=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[29,&quot;Assistant Principal&quot;,&quot;&quot;,39,&quot;&quot;,&quot;=IF(LEFT(E30,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C30)&quot;,&quot;=N(D30)&quot;,&quot;=IF(B30=\&quot;Principal\&quot;,1,IF(B30=\&quot;Associate Principal\&quot;,2,IF(B30=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D30=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[30,&quot;&quot;,60,22,&quot;&quot;,&quot;=IF(LEFT(E31,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C31)&quot;,&quot;=N(D31)&quot;,&quot;=IF(B31=\&quot;Principal\&quot;,1,IF(B31=\&quot;Associate Principal\&quot;,2,IF(B31=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D31=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[31,&quot;Associate Principal&quot;,775,2,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E32,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C32)&quot;,&quot;=N(D32)&quot;,&quot;=IF(B32=\&quot;Principal\&quot;,1,IF(B32=\&quot;Associate Principal\&quot;,2,IF(B32=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D32=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[32,&quot;&quot;,90,23,&quot;&quot;,&quot;=IF(LEFT(E33,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C33)&quot;,&quot;=N(D33)&quot;,&quot;=IF(B33=\&quot;Principal\&quot;,1,IF(B33=\&quot;Associate Principal\&quot;,2,IF(B33=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D33=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[33,&quot;&quot;,60,32,&quot;&quot;,&quot;=IF(LEFT(E34,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C34)&quot;,&quot;=N(D34)&quot;,&quot;=IF(B34=\&quot;Principal\&quot;,1,IF(B34=\&quot;Associate Principal\&quot;,2,IF(B34=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D34=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[34,&quot;&quot;,40,36,&quot;&quot;,&quot;=IF(LEFT(E35,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C35)&quot;,&quot;=N(D35)&quot;,&quot;=IF(B35=\&quot;Principal\&quot;,1,IF(B35=\&quot;Associate Principal\&quot;,2,IF(B35=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D35=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[35,&quot;&quot;,30,&quot;&quot;,&quot;&quot;,&quot;=IF(LEFT(E36,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C36)&quot;,&quot;=N(D36)&quot;,&quot;=IF(B36=\&quot;Principal\&quot;,1,IF(B36=\&quot;Associate Principal\&quot;,2,IF(B36=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D36=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[36,&quot;&quot;,50,36,&quot;&quot;,&quot;=IF(LEFT(E37,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C37)&quot;,&quot;=N(D37)&quot;,&quot;=IF(B37=\&quot;Principal\&quot;,1,IF(B37=\&quot;Associate Principal\&quot;,2,IF(B37=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D37=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[37,&quot;&quot;,300,32,&quot;&quot;,&quot;=IF(LEFT(E38,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C38)&quot;,&quot;=N(D38)&quot;,&quot;=IF(B38=\&quot;Principal\&quot;,1,IF(B38=\&quot;Associate Principal\&quot;,2,IF(B38=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D38=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[38,&quot;Principal&quot;,700,37,&quot;&quot;,&quot;=IF(LEFT(E39,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C39)&quot;,&quot;=N(D39)&quot;,&quot;=IF(B39=\&quot;Principal\&quot;,1,IF(B39=\&quot;Associate Principal\&quot;,2,IF(B39=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D39=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[39,&quot;&quot;,70,41,&quot;&quot;,&quot;=IF(LEFT(E40,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C40)&quot;,&quot;=N(D40)&quot;,&quot;=IF(B40=\&quot;Principal\&quot;,1,IF(B40=\&quot;Associate Principal\&quot;,2,IF(B40=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D40=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[40,&quot;&quot;,94,40,&quot;&quot;,&quot;=IF(LEFT(E41,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C41)&quot;,&quot;=N(D41)&quot;,&quot;=IF(B41=\&quot;Principal\&quot;,1,IF(B41=\&quot;Associate Principal\&quot;,2,IF(B41=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D41=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[41,&quot;Principal&quot;,600,1,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E42,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C42)&quot;,&quot;=N(D42)&quot;,&quot;=IF(B42=\&quot;Principal\&quot;,1,IF(B42=\&quot;Associate Principal\&quot;,2,IF(B42=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D42=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[42,&quot;Principal&quot;,1500,6,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E43,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C43)&quot;,&quot;=N(D43)&quot;,&quot;=IF(B43=\&quot;Principal\&quot;,1,IF(B43=\&quot;Associate Principal\&quot;,2,IF(B43=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D43=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[43,&quot;&quot;,20,9,&quot;&quot;,&quot;=IF(LEFT(E44,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C44)&quot;,&quot;=N(D44)&quot;,&quot;=IF(B44=\&quot;Principal\&quot;,1,IF(B44=\&quot;Associate Principal\&quot;,2,IF(B44=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D44=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[44,&quot;&quot;,35,16,&quot;&quot;,&quot;=IF(LEFT(E45,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C45)&quot;,&quot;=N(D45)&quot;,&quot;=IF(B45=\&quot;Principal\&quot;,1,IF(B45=\&quot;Associate Principal\&quot;,2,IF(B45=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D45=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[45,&quot;Principal&quot;,1500,15,&quot;&quot;,&quot;=IF(LEFT(E46,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C46)&quot;,&quot;=N(D46)&quot;,&quot;=IF(B46=\&quot;Principal\&quot;,1,IF(B46=\&quot;Associate Principal\&quot;,2,IF(B46=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D46=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[46,&quot;&quot;,20,3,&quot;&quot;,&quot;=IF(LEFT(E47,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C47)&quot;,&quot;=N(D47)&quot;,&quot;=IF(B47=\&quot;Principal\&quot;,1,IF(B47=\&quot;Associate Principal\&quot;,2,IF(B47=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D47=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[47,&quot;Assistant Principal&quot;,&quot;&quot;,6,&quot;&quot;,&quot;=IF(LEFT(E48,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C48)&quot;,&quot;=N(D48)&quot;,&quot;=IF(B48=\&quot;Principal\&quot;,1,IF(B48=\&quot;Associate Principal\&quot;,2,IF(B48=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D48=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[48,&quot;Principal&quot;,&quot;&quot;,44,&quot;&quot;,&quot;=IF(LEFT(E49,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C49)&quot;,&quot;=N(D49)&quot;,&quot;=IF(B49=\&quot;Principal\&quot;,1,IF(B49=\&quot;Associate Principal\&quot;,2,IF(B49=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D49=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[49,&quot;&quot;,30,5,&quot;&quot;,&quot;=IF(LEFT(E50,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C50)&quot;,&quot;=N(D50)&quot;,&quot;=IF(B50=\&quot;Principal\&quot;,1,IF(B50=\&quot;Associate Principal\&quot;,2,IF(B50=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D50=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[50,&quot;&quot;,20,38,&quot;&quot;,&quot;=IF(LEFT(E51,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C51)&quot;,&quot;=N(D51)&quot;,&quot;=IF(B51=\&quot;Principal\&quot;,1,IF(B51=\&quot;Associate Principal\&quot;,2,IF(B51=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D51=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[51,&quot;&quot;,40,18,&quot;&quot;,&quot;=IF(LEFT(E52,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C52)&quot;,&quot;=N(D52)&quot;,&quot;=IF(B52=\&quot;Principal\&quot;,1,IF(B52=\&quot;Associate Principal\&quot;,2,IF(B52=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D52=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[52,&quot;&quot;,90,16,&quot;&quot;,&quot;=IF(LEFT(E53,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C53)&quot;,&quot;=N(D53)&quot;,&quot;=IF(B53=\&quot;Principal\&quot;,1,IF(B53=\&quot;Associate Principal\&quot;,2,IF(B53=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D53=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[53,&quot;&quot;,60,21,&quot;&quot;,&quot;=IF(LEFT(E54,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C54)&quot;,&quot;=N(D54)&quot;,&quot;=IF(B54=\&quot;Principal\&quot;,1,IF(B54=\&quot;Associate Principal\&quot;,2,IF(B54=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D54=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[54,&quot;&quot;,35,24,&quot;&quot;,&quot;=IF(LEFT(E55,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C55)&quot;,&quot;=N(D55)&quot;,&quot;=IF(B55=\&quot;Principal\&quot;,1,IF(B55=\&quot;Associate Principal\&quot;,2,IF(B55=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D55=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[55,&quot;&quot;,40,25,&quot;&quot;,&quot;=IF(LEFT(E56,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C56)&quot;,&quot;=N(D56)&quot;,&quot;=IF(B56=\&quot;Principal\&quot;,1,IF(B56=\&quot;Associate Principal\&quot;,2,IF(B56=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D56=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[56,&quot;Associate Principal&quot;,400,21,&quot;&quot;,&quot;=IF(LEFT(E57,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C57)&quot;,&quot;=N(D57)&quot;,&quot;=IF(B57=\&quot;Principal\&quot;,1,IF(B57=\&quot;Associate Principal\&quot;,2,IF(B57=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D57=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[57,&quot;&quot;,75,24,&quot;&quot;,&quot;=IF(LEFT(E58,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C58)&quot;,&quot;=N(D58)&quot;,&quot;=IF(B58=\&quot;Principal\&quot;,1,IF(B58=\&quot;Associate Principal\&quot;,2,IF(B58=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D58=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[58,&quot;&quot;,20,11,&quot;&quot;,&quot;=IF(LEFT(E59,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C59)&quot;,&quot;=N(D59)&quot;,&quot;=IF(B59=\&quot;Principal\&quot;,1,IF(B59=\&quot;Associate Principal\&quot;,2,IF(B59=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D59=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[59,&quot;&quot;,40,33,&quot;&quot;,&quot;=IF(LEFT(E60,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C60)&quot;,&quot;=N(D60)&quot;,&quot;=IF(B60=\&quot;Principal\&quot;,1,IF(B60=\&quot;Associate Principal\&quot;,2,IF(B60=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D60=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[60,&quot;&quot;,50,33,&quot;&quot;,&quot;=IF(LEFT(E61,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C61)&quot;,&quot;=N(D61)&quot;,&quot;=IF(B61=\&quot;Principal\&quot;,1,IF(B61=\&quot;Associate Principal\&quot;,2,IF(B61=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D61=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[61,&quot;Associate Principal&quot;,450,30,&quot;&quot;,&quot;=IF(LEFT(E62,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C62)&quot;,&quot;=N(D62)&quot;,&quot;=IF(B62=\&quot;Principal\&quot;,1,IF(B62=\&quot;Associate Principal\&quot;,2,IF(B62=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D62=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[62,&quot;&quot;,50,25,&quot;&quot;,&quot;=IF(LEFT(E63,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C63)&quot;,&quot;=N(D63)&quot;,&quot;=IF(B63=\&quot;Principal\&quot;,1,IF(B63=\&quot;Associate Principal\&quot;,2,IF(B63=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D63=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[63,&quot;&quot;,80,27,&quot;&quot;,&quot;=IF(LEFT(E64,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C64)&quot;,&quot;=N(D64)&quot;,&quot;=IF(B64=\&quot;Principal\&quot;,1,IF(B64=\&quot;Associate Principal\&quot;,2,IF(B64=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D64=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[64,&quot;&quot;,50,30,&quot;&quot;,&quot;=IF(LEFT(E65,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C65)&quot;,&quot;=N(D65)&quot;,&quot;=IF(B65=\&quot;Principal\&quot;,1,IF(B65=\&quot;Associate Principal\&quot;,2,IF(B65=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D65=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[65,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=IF(LEFT(E66,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C66)&quot;,&quot;=N(D66)&quot;,&quot;=IF(B66=\&quot;Principal\&quot;,1,IF(B66=\&quot;Associate Principal\&quot;,2,IF(B66=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D66=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[66,&quot;&quot;,65,17,&quot;&quot;,&quot;=IF(LEFT(E67,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C67)&quot;,&quot;=N(D67)&quot;,&quot;=IF(B67=\&quot;Principal\&quot;,1,IF(B67=\&quot;Associate Principal\&quot;,2,IF(B67=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D67=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[67,&quot;&quot;,20,16,&quot;&quot;,&quot;=IF(LEFT(E68,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C68)&quot;,&quot;=N(D68)&quot;,&quot;=IF(B68=\&quot;Principal\&quot;,1,IF(B68=\&quot;Associate Principal\&quot;,2,IF(B68=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D68=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[68,&quot;Principal&quot;,1400,37,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E69,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C69)&quot;,&quot;=N(D69)&quot;,&quot;=IF(B69=\&quot;Principal\&quot;,1,IF(B69=\&quot;Associate Principal\&quot;,2,IF(B69=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D69=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[69,&quot;&quot;,550,19,&quot;&quot;,&quot;=IF(LEFT(E70,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C70)&quot;,&quot;=N(D70)&quot;,&quot;=IF(B70=\&quot;Principal\&quot;,1,IF(B70=\&quot;Associate Principal\&quot;,2,IF(B70=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D70=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[70,&quot;Principal&quot;,1300,10,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E71,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C71)&quot;,&quot;=N(D71)&quot;,&quot;=IF(B71=\&quot;Principal\&quot;,1,IF(B71=\&quot;Associate Principal\&quot;,2,IF(B71=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D71=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[71,&quot;&quot;,50,32,&quot;&quot;,&quot;=IF(LEFT(E72,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C72)&quot;,&quot;=N(D72)&quot;,&quot;=IF(B72=\&quot;Principal\&quot;,1,IF(B72=\&quot;Associate Principal\&quot;,2,IF(B72=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D72=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[72,&quot;&quot;,150,23,&quot;&quot;,&quot;=IF(LEFT(E73,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C73)&quot;,&quot;=N(D73)&quot;,&quot;=IF(B73=\&quot;Principal\&quot;,1,IF(B73=\&quot;Associate Principal\&quot;,2,IF(B73=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D73=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[73,&quot;Principal&quot;,600,33,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E74,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C74)&quot;,&quot;=N(D74)&quot;,&quot;=IF(B74=\&quot;Principal\&quot;,1,IF(B74=\&quot;Associate Principal\&quot;,2,IF(B74=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D74=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[74,&quot;&quot;,75,30,&quot;&quot;,&quot;=IF(LEFT(E75,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C75)&quot;,&quot;=N(D75)&quot;,&quot;=IF(B75=\&quot;Principal\&quot;,1,IF(B75=\&quot;Associate Principal\&quot;,2,IF(B75=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D75=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[75,&quot;Associate Principal&quot;,350,26,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E76,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C76)&quot;,&quot;=N(D76)&quot;,&quot;=IF(B76=\&quot;Principal\&quot;,1,IF(B76=\&quot;Associate Principal\&quot;,2,IF(B76=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D76=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[76,&quot;&quot;,60,40,&quot;&quot;,&quot;=IF(LEFT(E77,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C77)&quot;,&quot;=N(D77)&quot;,&quot;=IF(B77=\&quot;Principal\&quot;,1,IF(B77=\&quot;Associate Principal\&quot;,2,IF(B77=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D77=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[77,&quot;&quot;,50,25,&quot;&quot;,&quot;=IF(LEFT(E78,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C78)&quot;,&quot;=N(D78)&quot;,&quot;=IF(B78=\&quot;Principal\&quot;,1,IF(B78=\&quot;Associate Principal\&quot;,2,IF(B78=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D78=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[78,&quot;&quot;,75,40,&quot;&quot;,&quot;=IF(LEFT(E79,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C79)&quot;,&quot;=N(D79)&quot;,&quot;=IF(B79=\&quot;Principal\&quot;,1,IF(B79=\&quot;Associate Principal\&quot;,2,IF(B79=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D79=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[79,&quot;&quot;,20,5,&quot;&quot;,&quot;=IF(LEFT(E80,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C80)&quot;,&quot;=N(D80)&quot;,&quot;=IF(B80=\&quot;Principal\&quot;,1,IF(B80=\&quot;Associate Principal\&quot;,2,IF(B80=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D80=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[80,&quot;&quot;,60,32,&quot;&quot;,&quot;=IF(LEFT(E81,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C81)&quot;,&quot;=N(D81)&quot;,&quot;=IF(B81=\&quot;Principal\&quot;,1,IF(B81=\&quot;Associate Principal\&quot;,2,IF(B81=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D81=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[81,&quot;&quot;,400,27,&quot;&quot;,&quot;=IF(LEFT(E82,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C82)&quot;,&quot;=N(D82)&quot;,&quot;=IF(B82=\&quot;Principal\&quot;,1,IF(B82=\&quot;Associate Principal\&quot;,2,IF(B82=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D82=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[82,&quot;&quot;,100,32,&quot;&quot;,&quot;=IF(LEFT(E83,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C83)&quot;,&quot;=N(D83)&quot;,&quot;=IF(B83=\&quot;Principal\&quot;,1,IF(B83=\&quot;Associate Principal\&quot;,2,IF(B83=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D83=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[83,&quot;&quot;,125,28,&quot;&quot;,&quot;=IF(LEFT(E84,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C84)&quot;,&quot;=N(D84)&quot;,&quot;=IF(B84=\&quot;Principal\&quot;,1,IF(B84=\&quot;Associate Principal\&quot;,2,IF(B84=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D84=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[84,&quot;&quot;,60,14,&quot;&quot;,&quot;=IF(LEFT(E85,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C85)&quot;,&quot;=N(D85)&quot;,&quot;=IF(B85=\&quot;Principal\&quot;,1,IF(B85=\&quot;Associate Principal\&quot;,2,IF(B85=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D85=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[85,&quot;&quot;,204,36,&quot;&quot;,&quot;=IF(LEFT(E86,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C86)&quot;,&quot;=N(D86)&quot;,&quot;=IF(B86=\&quot;Principal\&quot;,1,IF(B86=\&quot;Associate Principal\&quot;,2,IF(B86=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D86=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[86,&quot;&quot;,75,41,&quot;&quot;,&quot;=IF(LEFT(E87,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C87)&quot;,&quot;=N(D87)&quot;,&quot;=IF(B87=\&quot;Principal\&quot;,1,IF(B87=\&quot;Associate Principal\&quot;,2,IF(B87=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D87=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[87,&quot;Principal&quot;,1500,34,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E88,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C88)&quot;,&quot;=N(D88)&quot;,&quot;=IF(B88=\&quot;Principal\&quot;,1,IF(B88=\&quot;Associate Principal\&quot;,2,IF(B88=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D88=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[88,&quot;Assistant Principal&quot;,&quot;&quot;,34,&quot;&quot;,&quot;=IF(LEFT(E89,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C89)&quot;,&quot;=N(D89)&quot;,&quot;=IF(B89=\&quot;Principal\&quot;,1,IF(B89=\&quot;Associate Principal\&quot;,2,IF(B89=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D89=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[89,&quot;&quot;,160,5,&quot;&quot;,&quot;=IF(LEFT(E90,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C90)&quot;,&quot;=N(D90)&quot;,&quot;=IF(B90=\&quot;Principal\&quot;,1,IF(B90=\&quot;Associate Principal\&quot;,2,IF(B90=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D90=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[90,&quot;&quot;,60,34,&quot;&quot;,&quot;=IF(LEFT(E91,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C91)&quot;,&quot;=N(D91)&quot;,&quot;=IF(B91=\&quot;Principal\&quot;,1,IF(B91=\&quot;Associate Principal\&quot;,2,IF(B91=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D91=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[91,&quot;Principal&quot;,1700,5,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E92,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C92)&quot;,&quot;=N(D92)&quot;,&quot;=IF(B92=\&quot;Principal\&quot;,1,IF(B92=\&quot;Associate Principal\&quot;,2,IF(B92=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D92=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[92,&quot;Associate Principal&quot;,400,42,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E93,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C93)&quot;,&quot;=N(D93)&quot;,&quot;=IF(B93=\&quot;Principal\&quot;,1,IF(B93=\&quot;Associate Principal\&quot;,2,IF(B93=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D93=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[93,&quot;Principal&quot;,1400,34,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E94,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C94)&quot;,&quot;=N(D94)&quot;,&quot;=IF(B94=\&quot;Principal\&quot;,1,IF(B94=\&quot;Associate Principal\&quot;,2,IF(B94=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D94=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[94,&quot;&quot;,110,22,&quot;&quot;,&quot;=IF(LEFT(E95,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C95)&quot;,&quot;=N(D95)&quot;,&quot;=IF(B95=\&quot;Principal\&quot;,1,IF(B95=\&quot;Associate Principal\&quot;,2,IF(B95=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D95=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[95,&quot;&quot;,200,21,&quot;&quot;,&quot;=IF(LEFT(E96,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C96)&quot;,&quot;=N(D96)&quot;,&quot;=IF(B96=\&quot;Principal\&quot;,1,IF(B96=\&quot;Associate Principal\&quot;,2,IF(B96=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D96=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[96,&quot;&quot;,120,15,&quot;&quot;,&quot;=IF(LEFT(E97,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C97)&quot;,&quot;=N(D97)&quot;,&quot;=IF(B97=\&quot;Principal\&quot;,1,IF(B97=\&quot;Associate Principal\&quot;,2,IF(B97=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D97=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[97,&quot;&quot;,75,28,&quot;&quot;,&quot;=IF(LEFT(E98,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C98)&quot;,&quot;=N(D98)&quot;,&quot;=IF(B98=\&quot;Principal\&quot;,1,IF(B98=\&quot;Associate Principal\&quot;,2,IF(B98=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D98=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[98,&quot;Principal&quot;,800,12,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E99,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C99)&quot;,&quot;=N(D99)&quot;,&quot;=IF(B99=\&quot;Principal\&quot;,1,IF(B99=\&quot;Associate Principal\&quot;,2,IF(B99=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D99=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[99,&quot;Associate Principal&quot;,753.46,14,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E100,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C100)&quot;,&quot;=N(D100)&quot;,&quot;=IF(B100=\&quot;Principal\&quot;,1,IF(B100=\&quot;Associate Principal\&quot;,2,IF(B100=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D100=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[100,&quot;Associate Principal&quot;,600,7,&quot;Reflects total including Principal Pay&quot;,&quot;=IF(LEFT(E101,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C101)&quot;,&quot;=N(D101)&quot;,&quot;=IF(B101=\&quot;Principal\&quot;,1,IF(B101=\&quot;Associate Principal\&quot;,2,IF(B101=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D101=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[101,&quot;&quot;,30,2,&quot;&quot;,&quot;=IF(LEFT(E102,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C102)&quot;,&quot;=N(D102)&quot;,&quot;=IF(B102=\&quot;Principal\&quot;,1,IF(B102=\&quot;Associate Principal\&quot;,2,IF(B102=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D102=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[102,&quot;&quot;,20,13,&quot;&quot;,&quot;=IF(LEFT(E103,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C103)&quot;,&quot;=N(D103)&quot;,&quot;=IF(B103=\&quot;Principal\&quot;,1,IF(B103=\&quot;Associate Principal\&quot;,2,IF(B103=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D103=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;],
+[103,&quot;&quot;,0,2,&quot;&quot;,&quot;=IF(LEFT(E104,8)=\&quot;Reflects\&quot;,1,0)&quot;,&quot;=N(C104)&quot;,&quot;=N(D104)&quot;,&quot;=IF(B104=\&quot;Principal\&quot;,1,IF(B104=\&quot;Associate Principal\&quot;,2,IF(B104=\&quot;Assistant Principal\&quot;,3,0)))&quot;,&quot;=IF(D104=\&quot;\&quot;,\&quot;Years blank - treated as 0\&quot;,\&quot;\&quot;)&quot;]
+]},
+{&quot;name&quot;:&quot;Projection&quot;,&quot;rows&quot;:[
+[&quot;Projection by quarter ($)&quot;,&quot;=Inputs!$C$2&amp;\&quot; Q1\&quot;&quot;,&quot;=Inputs!$C$2&amp;\&quot; Q2\&quot;&quot;,&quot;=Inputs!$C$2&amp;\&quot; Q3\&quot;&quot;,&quot;=Inputs!$C$2&amp;\&quot; Q4\&quot;&quot;,&quot;=Inputs!$C$2&amp;\&quot; FY\&quot;&quot;,&quot;=Inputs!$D$2&amp;\&quot; Q1\&quot;&quot;,&quot;=Inputs!$D$2&amp;\&quot; Q2\&quot;&quot;,&quot;=Inputs!$D$2&amp;\&quot; Q3\&quot;&quot;,&quot;=Inputs!$D$2&amp;\&quot; Q4\&quot;&quot;,&quot;=Inputs!$D$2&amp;\&quot; FY\&quot;&quot;,&quot;=Inputs!$E$2&amp;\&quot; Q1\&quot;&quot;,&quot;=Inputs!$E$2&amp;\&quot; Q2\&quot;&quot;,&quot;=Inputs!$E$2&amp;\&quot; Q3\&quot;&quot;,&quot;=Inputs!$E$2&amp;\&quot; Q4\&quot;&quot;,&quot;=Inputs!$E$2&amp;\&quot; FY\&quot;&quot;],
+[&quot;Paid musicians (headcount)&quot;,&quot;=Calc_Qtr!B3&quot;,&quot;=Calc_Qtr!C3&quot;,&quot;=Calc_Qtr!D3&quot;,&quot;=Calc_Qtr!E3&quot;,&quot;=Calc_Qtr!F3&quot;,&quot;=Calc_Qtr!B16&quot;,&quot;=Calc_Qtr!C16&quot;,&quot;=Calc_Qtr!D16&quot;,&quot;=Calc_Qtr!E16&quot;,&quot;=Calc_Qtr!F16&quot;,&quot;=Calc_Qtr!B29&quot;,&quot;=Calc_Qtr!C29&quot;,&quot;=Calc_Qtr!D29&quot;,&quot;=Calc_Qtr!E29&quot;,&quot;=Calc_Qtr!F29&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=Calc_Qtr!B4&quot;,&quot;=Calc_Qtr!C4&quot;,&quot;=Calc_Qtr!D4&quot;,&quot;=Calc_Qtr!E4&quot;,&quot;=Calc_Qtr!F4&quot;,&quot;=Calc_Qtr!B17&quot;,&quot;=Calc_Qtr!C17&quot;,&quot;=Calc_Qtr!D17&quot;,&quot;=Calc_Qtr!E17&quot;,&quot;=Calc_Qtr!F17&quot;,&quot;=Calc_Qtr!B30&quot;,&quot;=Calc_Qtr!C30&quot;,&quot;=Calc_Qtr!D30&quot;,&quot;=Calc_Qtr!E30&quot;,&quot;=Calc_Qtr!F30&quot;],
+[&quot;Overscale (excl. principal pay)&quot;,&quot;=Calc_Qtr!B5&quot;,&quot;=Calc_Qtr!C5&quot;,&quot;=Calc_Qtr!D5&quot;,&quot;=Calc_Qtr!E5&quot;,&quot;=Calc_Qtr!F5&quot;,&quot;=Calc_Qtr!B18&quot;,&quot;=Calc_Qtr!C18&quot;,&quot;=Calc_Qtr!D18&quot;,&quot;=Calc_Qtr!E18&quot;,&quot;=Calc_Qtr!F18&quot;,&quot;=Calc_Qtr!B31&quot;,&quot;=Calc_Qtr!C31&quot;,&quot;=Calc_Qtr!D31&quot;,&quot;=Calc_Qtr!E31&quot;,&quot;=Calc_Qtr!F31&quot;],
+[&quot;Titled Positions / Principal Pay&quot;,&quot;=Calc_Qtr!B6&quot;,&quot;=Calc_Qtr!C6&quot;,&quot;=Calc_Qtr!D6&quot;,&quot;=Calc_Qtr!E6&quot;,&quot;=Calc_Qtr!F6&quot;,&quot;=Calc_Qtr!B19&quot;,&quot;=Calc_Qtr!C19&quot;,&quot;=Calc_Qtr!D19&quot;,&quot;=Calc_Qtr!E19&quot;,&quot;=Calc_Qtr!F19&quot;,&quot;=Calc_Qtr!B32&quot;,&quot;=Calc_Qtr!C32&quot;,&quot;=Calc_Qtr!D32&quot;,&quot;=Calc_Qtr!E32&quot;,&quot;=Calc_Qtr!F32&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;=Calc_Qtr!B7&quot;,&quot;=Calc_Qtr!C7&quot;,&quot;=Calc_Qtr!D7&quot;,&quot;=Calc_Qtr!E7&quot;,&quot;=Calc_Qtr!F7&quot;,&quot;=Calc_Qtr!B20&quot;,&quot;=Calc_Qtr!C20&quot;,&quot;=Calc_Qtr!D20&quot;,&quot;=Calc_Qtr!E20&quot;,&quot;=Calc_Qtr!F20&quot;,&quot;=Calc_Qtr!B33&quot;,&quot;=Calc_Qtr!C33&quot;,&quot;=Calc_Qtr!D33&quot;,&quot;=Calc_Qtr!E33&quot;,&quot;=Calc_Qtr!F33&quot;],
+[&quot;Seniority Pay&quot;,&quot;=Calc_Qtr!B8&quot;,&quot;=Calc_Qtr!C8&quot;,&quot;=Calc_Qtr!D8&quot;,&quot;=Calc_Qtr!E8&quot;,&quot;=Calc_Qtr!F8&quot;,&quot;=Calc_Qtr!B21&quot;,&quot;=Calc_Qtr!C21&quot;,&quot;=Calc_Qtr!D21&quot;,&quot;=Calc_Qtr!E21&quot;,&quot;=Calc_Qtr!F21&quot;,&quot;=Calc_Qtr!B34&quot;,&quot;=Calc_Qtr!C34&quot;,&quot;=Calc_Qtr!D34&quot;,&quot;=Calc_Qtr!E34&quot;,&quot;=Calc_Qtr!F34&quot;],
+[&quot;Total gross wages&quot;,&quot;=Calc_Qtr!B9&quot;,&quot;=Calc_Qtr!C9&quot;,&quot;=Calc_Qtr!D9&quot;,&quot;=Calc_Qtr!E9&quot;,&quot;=Calc_Qtr!F9&quot;,&quot;=Calc_Qtr!B22&quot;,&quot;=Calc_Qtr!C22&quot;,&quot;=Calc_Qtr!D22&quot;,&quot;=Calc_Qtr!E22&quot;,&quot;=Calc_Qtr!F22&quot;,&quot;=Calc_Qtr!B35&quot;,&quot;=Calc_Qtr!C35&quot;,&quot;=Calc_Qtr!D35&quot;,&quot;=Calc_Qtr!E35&quot;,&quot;=Calc_Qtr!F35&quot;],
+[&quot;Payroll tax (employer)&quot;,&quot;=Calc_Qtr!B10&quot;,&quot;=Calc_Qtr!C10&quot;,&quot;=Calc_Qtr!D10&quot;,&quot;=Calc_Qtr!E10&quot;,&quot;=Calc_Qtr!F10&quot;,&quot;=Calc_Qtr!B23&quot;,&quot;=Calc_Qtr!C23&quot;,&quot;=Calc_Qtr!D23&quot;,&quot;=Calc_Qtr!E23&quot;,&quot;=Calc_Qtr!F23&quot;,&quot;=Calc_Qtr!B36&quot;,&quot;=Calc_Qtr!C36&quot;,&quot;=Calc_Qtr!D36&quot;,&quot;=Calc_Qtr!E36&quot;,&quot;=Calc_Qtr!F36&quot;],
+[&quot;TOTAL COMPENSATION EXPENSE&quot;,&quot;=Calc_Qtr!B11&quot;,&quot;=Calc_Qtr!C11&quot;,&quot;=Calc_Qtr!D11&quot;,&quot;=Calc_Qtr!E11&quot;,&quot;=Calc_Qtr!F11&quot;,&quot;=Calc_Qtr!B24&quot;,&quot;=Calc_Qtr!C24&quot;,&quot;=Calc_Qtr!D24&quot;,&quot;=Calc_Qtr!E24&quot;,&quot;=Calc_Qtr!F24&quot;,&quot;=Calc_Qtr!B37&quot;,&quot;=Calc_Qtr!C37&quot;,&quot;=Calc_Qtr!D37&quot;,&quot;=Calc_Qtr!E37&quot;,&quot;=Calc_Qtr!F37&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Y/Y growth % (same quarter, prior year)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Paid musicians (headcount)&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B2=0,\&quot;n/a\&quot;,G2/B2-1)&quot;,&quot;=IF(C2=0,\&quot;n/a\&quot;,H2/C2-1)&quot;,&quot;=IF(D2=0,\&quot;n/a\&quot;,I2/D2-1)&quot;,&quot;=IF(E2=0,\&quot;n/a\&quot;,J2/E2-1)&quot;,&quot;=IF(F2=0,\&quot;n/a\&quot;,K2/F2-1)&quot;,&quot;=IF(G2=0,\&quot;n/a\&quot;,L2/G2-1)&quot;,&quot;=IF(H2=0,\&quot;n/a\&quot;,M2/H2-1)&quot;,&quot;=IF(I2=0,\&quot;n/a\&quot;,N2/I2-1)&quot;,&quot;=IF(J2=0,\&quot;n/a\&quot;,O2/J2-1)&quot;,&quot;=IF(K2=0,\&quot;n/a\&quot;,P2/K2-1)&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B3=0,\&quot;n/a\&quot;,G3/B3-1)&quot;,&quot;=IF(C3=0,\&quot;n/a\&quot;,H3/C3-1)&quot;,&quot;=IF(D3=0,\&quot;n/a\&quot;,I3/D3-1)&quot;,&quot;=IF(E3=0,\&quot;n/a\&quot;,J3/E3-1)&quot;,&quot;=IF(F3=0,\&quot;n/a\&quot;,K3/F3-1)&quot;,&quot;=IF(G3=0,\&quot;n/a\&quot;,L3/G3-1)&quot;,&quot;=IF(H3=0,\&quot;n/a\&quot;,M3/H3-1)&quot;,&quot;=IF(I3=0,\&quot;n/a\&quot;,N3/I3-1)&quot;,&quot;=IF(J3=0,\&quot;n/a\&quot;,O3/J3-1)&quot;,&quot;=IF(K3=0,\&quot;n/a\&quot;,P3/K3-1)&quot;],
+[&quot;Overscale (excl. principal pay)&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B4=0,\&quot;n/a\&quot;,G4/B4-1)&quot;,&quot;=IF(C4=0,\&quot;n/a\&quot;,H4/C4-1)&quot;,&quot;=IF(D4=0,\&quot;n/a\&quot;,I4/D4-1)&quot;,&quot;=IF(E4=0,\&quot;n/a\&quot;,J4/E4-1)&quot;,&quot;=IF(F4=0,\&quot;n/a\&quot;,K4/F4-1)&quot;,&quot;=IF(G4=0,\&quot;n/a\&quot;,L4/G4-1)&quot;,&quot;=IF(H4=0,\&quot;n/a\&quot;,M4/H4-1)&quot;,&quot;=IF(I4=0,\&quot;n/a\&quot;,N4/I4-1)&quot;,&quot;=IF(J4=0,\&quot;n/a\&quot;,O4/J4-1)&quot;,&quot;=IF(K4=0,\&quot;n/a\&quot;,P4/K4-1)&quot;],
+[&quot;Titled Positions / Principal Pay&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B5=0,\&quot;n/a\&quot;,G5/B5-1)&quot;,&quot;=IF(C5=0,\&quot;n/a\&quot;,H5/C5-1)&quot;,&quot;=IF(D5=0,\&quot;n/a\&quot;,I5/D5-1)&quot;,&quot;=IF(E5=0,\&quot;n/a\&quot;,J5/E5-1)&quot;,&quot;=IF(F5=0,\&quot;n/a\&quot;,K5/F5-1)&quot;,&quot;=IF(G5=0,\&quot;n/a\&quot;,L5/G5-1)&quot;,&quot;=IF(H5=0,\&quot;n/a\&quot;,M5/H5-1)&quot;,&quot;=IF(I5=0,\&quot;n/a\&quot;,N5/I5-1)&quot;,&quot;=IF(J5=0,\&quot;n/a\&quot;,O5/J5-1)&quot;,&quot;=IF(K5=0,\&quot;n/a\&quot;,P5/K5-1)&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B6=0,\&quot;n/a\&quot;,G6/B6-1)&quot;,&quot;=IF(C6=0,\&quot;n/a\&quot;,H6/C6-1)&quot;,&quot;=IF(D6=0,\&quot;n/a\&quot;,I6/D6-1)&quot;,&quot;=IF(E6=0,\&quot;n/a\&quot;,J6/E6-1)&quot;,&quot;=IF(F6=0,\&quot;n/a\&quot;,K6/F6-1)&quot;,&quot;=IF(G6=0,\&quot;n/a\&quot;,L6/G6-1)&quot;,&quot;=IF(H6=0,\&quot;n/a\&quot;,M6/H6-1)&quot;,&quot;=IF(I6=0,\&quot;n/a\&quot;,N6/I6-1)&quot;,&quot;=IF(J6=0,\&quot;n/a\&quot;,O6/J6-1)&quot;,&quot;=IF(K6=0,\&quot;n/a\&quot;,P6/K6-1)&quot;],
+[&quot;Seniority Pay&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B7=0,\&quot;n/a\&quot;,G7/B7-1)&quot;,&quot;=IF(C7=0,\&quot;n/a\&quot;,H7/C7-1)&quot;,&quot;=IF(D7=0,\&quot;n/a\&quot;,I7/D7-1)&quot;,&quot;=IF(E7=0,\&quot;n/a\&quot;,J7/E7-1)&quot;,&quot;=IF(F7=0,\&quot;n/a\&quot;,K7/F7-1)&quot;,&quot;=IF(G7=0,\&quot;n/a\&quot;,L7/G7-1)&quot;,&quot;=IF(H7=0,\&quot;n/a\&quot;,M7/H7-1)&quot;,&quot;=IF(I7=0,\&quot;n/a\&quot;,N7/I7-1)&quot;,&quot;=IF(J7=0,\&quot;n/a\&quot;,O7/J7-1)&quot;,&quot;=IF(K7=0,\&quot;n/a\&quot;,P7/K7-1)&quot;],
+[&quot;Total gross wages&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B8=0,\&quot;n/a\&quot;,G8/B8-1)&quot;,&quot;=IF(C8=0,\&quot;n/a\&quot;,H8/C8-1)&quot;,&quot;=IF(D8=0,\&quot;n/a\&quot;,I8/D8-1)&quot;,&quot;=IF(E8=0,\&quot;n/a\&quot;,J8/E8-1)&quot;,&quot;=IF(F8=0,\&quot;n/a\&quot;,K8/F8-1)&quot;,&quot;=IF(G8=0,\&quot;n/a\&quot;,L8/G8-1)&quot;,&quot;=IF(H8=0,\&quot;n/a\&quot;,M8/H8-1)&quot;,&quot;=IF(I8=0,\&quot;n/a\&quot;,N8/I8-1)&quot;,&quot;=IF(J8=0,\&quot;n/a\&quot;,O8/J8-1)&quot;,&quot;=IF(K8=0,\&quot;n/a\&quot;,P8/K8-1)&quot;],
+[&quot;Payroll tax (employer)&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B9=0,\&quot;n/a\&quot;,G9/B9-1)&quot;,&quot;=IF(C9=0,\&quot;n/a\&quot;,H9/C9-1)&quot;,&quot;=IF(D9=0,\&quot;n/a\&quot;,I9/D9-1)&quot;,&quot;=IF(E9=0,\&quot;n/a\&quot;,J9/E9-1)&quot;,&quot;=IF(F9=0,\&quot;n/a\&quot;,K9/F9-1)&quot;,&quot;=IF(G9=0,\&quot;n/a\&quot;,L9/G9-1)&quot;,&quot;=IF(H9=0,\&quot;n/a\&quot;,M9/H9-1)&quot;,&quot;=IF(I9=0,\&quot;n/a\&quot;,N9/I9-1)&quot;,&quot;=IF(J9=0,\&quot;n/a\&quot;,O9/J9-1)&quot;,&quot;=IF(K9=0,\&quot;n/a\&quot;,P9/K9-1)&quot;],
+[&quot;TOTAL COMPENSATION EXPENSE&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;n/a&quot;,&quot;=IF(B10=0,\&quot;n/a\&quot;,G10/B10-1)&quot;,&quot;=IF(C10=0,\&quot;n/a\&quot;,H10/C10-1)&quot;,&quot;=IF(D10=0,\&quot;n/a\&quot;,I10/D10-1)&quot;,&quot;=IF(E10=0,\&quot;n/a\&quot;,J10/E10-1)&quot;,&quot;=IF(F10=0,\&quot;n/a\&quot;,K10/F10-1)&quot;,&quot;=IF(G10=0,\&quot;n/a\&quot;,L10/G10-1)&quot;,&quot;=IF(H10=0,\&quot;n/a\&quot;,M10/H10-1)&quot;,&quot;=IF(I10=0,\&quot;n/a\&quot;,N10/I10-1)&quot;,&quot;=IF(J10=0,\&quot;n/a\&quot;,O10/J10-1)&quot;,&quot;=IF(K10=0,\&quot;n/a\&quot;,P10/K10-1)&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Y/Y $ change in total compensation expense&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=G10-B10&quot;,&quot;=H10-C10&quot;,&quot;=I10-D10&quot;,&quot;=J10-E10&quot;,&quot;=K10-F10&quot;,&quot;=L10-G10&quot;,&quot;=M10-H10&quot;,&quot;=N10-I10&quot;,&quot;=O10-J10&quot;,&quot;=P10-K10&quot;],
+[&quot;Change drivers on the Inputs tab (blue cells); all figures on this tab update automatically.&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]
+]},
+{&quot;name&quot;:&quot;Calc_Qtr&quot;,&quot;rows&quot;:[
+[&quot;Line item&quot;,&quot;Q1&quot;,&quot;Q2&quot;,&quot;Q3&quot;,&quot;Q4&quot;,&quot;Full year&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;=\&quot;CURRENT YEAR - \&quot;&amp;Inputs!C2&amp;\&quot; (Calc_CY)\&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Paid musicians (roster + net new hires)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_CY!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_CY!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_CY!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_CY!$L$44&quot;,&quot;=E3&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=B3*Calc_CY!$L$2*Calc_CY!$L$24&quot;,&quot;=C3*Calc_CY!$L$2*Calc_CY!$L$25&quot;,&quot;=D3*Calc_CY!$L$2*Calc_CY!$L$26&quot;,&quot;=E3*Calc_CY!$L$2*Calc_CY!$L$27&quot;,&quot;=SUM(B4:E4)&quot;],
+[&quot;Overscale (excl. principal pay)&quot;,&quot;=(SUM(Calc_CY!$D$2:$D$104)+Calc_CY!$L$44*Calc_CY!$L$45)*Calc_CY!$L$24&quot;,&quot;=(SUM(Calc_CY!$D$2:$D$104)+Calc_CY!$L$44*Calc_CY!$L$45)*Calc_CY!$L$25&quot;,&quot;=(SUM(Calc_CY!$D$2:$D$104)+Calc_CY!$L$44*Calc_CY!$L$45)*Calc_CY!$L$26&quot;,&quot;=(SUM(Calc_CY!$D$2:$D$104)+Calc_CY!$L$44*Calc_CY!$L$45)*Calc_CY!$L$27&quot;,&quot;=SUM(B5:E5)&quot;],
+[&quot;Titled Positions / Principal Pay&quot;,&quot;=SUM(Calc_CY!$B$2:$B$104)*Calc_CY!$L$24&quot;,&quot;=SUM(Calc_CY!$B$2:$B$104)*Calc_CY!$L$25&quot;,&quot;=SUM(Calc_CY!$B$2:$B$104)*Calc_CY!$L$26&quot;,&quot;=SUM(Calc_CY!$B$2:$B$104)*Calc_CY!$L$27&quot;,&quot;=SUM(B6:E6)&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;=B3*Calc_CY!$L$23*Calc_CY!$L$32&quot;,&quot;=C3*Calc_CY!$L$23*Calc_CY!$L$33&quot;,&quot;=D3*Calc_CY!$L$23*Calc_CY!$L$34&quot;,&quot;=E3*Calc_CY!$L$23*Calc_CY!$L$35&quot;,&quot;=SUM(B7:E7)&quot;],
+[&quot;Seniority Pay&quot;,&quot;=SUM(Calc_CY!$F$2:$F$104)*Calc_CY!$L$24&quot;,&quot;=SUM(Calc_CY!$F$2:$F$104)*Calc_CY!$L$25&quot;,&quot;=SUM(Calc_CY!$F$2:$F$104)*Calc_CY!$L$26&quot;,&quot;=SUM(Calc_CY!$F$2:$F$104)*Calc_CY!$L$27&quot;,&quot;=SUM(B8:E8)&quot;],
+[&quot;Total gross wages&quot;,&quot;=SUM(B4:B8)&quot;,&quot;=SUM(C4:C8)&quot;,&quot;=SUM(D4:D8)&quot;,&quot;=SUM(E4:E8)&quot;,&quot;=SUM(F4:F8)&quot;],
+[&quot;Payroll tax (employer)&quot;,&quot;=Calc_CY!$L$55+Calc_CY!$L$44*Calc_CY!$L$51&quot;,&quot;=Calc_CY!$L$56-Calc_CY!$L$55+Calc_CY!$L$44*(Calc_CY!$L$52-Calc_CY!$L$51)&quot;,&quot;=Calc_CY!$L$57-Calc_CY!$L$56+Calc_CY!$L$44*(Calc_CY!$L$53-Calc_CY!$L$52)&quot;,&quot;=Calc_CY!$L$58-Calc_CY!$L$57+Calc_CY!$L$44*(Calc_CY!$L$54-Calc_CY!$L$53)&quot;,&quot;=SUM(B10:E10)&quot;],
+[&quot;Total compensation expense&quot;,&quot;=B9+B10&quot;,&quot;=C9+C10&quot;,&quot;=D9+D10&quot;,&quot;=E9+E10&quot;,&quot;=F9+F10&quot;],
+[&quot;Check: employee-level annual gross less summary (should be 0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=ROUND(SUM(Calc_CY!$H$2:$H$104)+Calc_CY!$L$44*Calc_CY!$L$50-F9,2)&quot;],
+[&quot;Check: employee-level annual payroll tax less summary (should be 0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=ROUND(SUM(Calc_CY!$I$2:$I$104)+Calc_CY!$L$44*Calc_CY!$L$54-F10,2)&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;=\&quot;YEAR +1 - \&quot;&amp;Inputs!D2&amp;\&quot; (Calc_Y1)\&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Paid musicians (roster + net new hires)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_Y1!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_Y1!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_Y1!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_Y1!$L$44&quot;,&quot;=E16&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=B16*Calc_Y1!$L$2*Calc_Y1!$L$24&quot;,&quot;=C16*Calc_Y1!$L$2*Calc_Y1!$L$25&quot;,&quot;=D16*Calc_Y1!$L$2*Calc_Y1!$L$26&quot;,&quot;=E16*Calc_Y1!$L$2*Calc_Y1!$L$27&quot;,&quot;=SUM(B17:E17)&quot;],
+[&quot;Overscale (excl. principal pay)&quot;,&quot;=(SUM(Calc_Y1!$D$2:$D$104)+Calc_Y1!$L$44*Calc_Y1!$L$45)*Calc_Y1!$L$24&quot;,&quot;=(SUM(Calc_Y1!$D$2:$D$104)+Calc_Y1!$L$44*Calc_Y1!$L$45)*Calc_Y1!$L$25&quot;,&quot;=(SUM(Calc_Y1!$D$2:$D$104)+Calc_Y1!$L$44*Calc_Y1!$L$45)*Calc_Y1!$L$26&quot;,&quot;=(SUM(Calc_Y1!$D$2:$D$104)+Calc_Y1!$L$44*Calc_Y1!$L$45)*Calc_Y1!$L$27&quot;,&quot;=SUM(B18:E18)&quot;],
+[&quot;Titled Positions / Principal Pay&quot;,&quot;=SUM(Calc_Y1!$B$2:$B$104)*Calc_Y1!$L$24&quot;,&quot;=SUM(Calc_Y1!$B$2:$B$104)*Calc_Y1!$L$25&quot;,&quot;=SUM(Calc_Y1!$B$2:$B$104)*Calc_Y1!$L$26&quot;,&quot;=SUM(Calc_Y1!$B$2:$B$104)*Calc_Y1!$L$27&quot;,&quot;=SUM(B19:E19)&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;=B16*Calc_Y1!$L$23*Calc_Y1!$L$32&quot;,&quot;=C16*Calc_Y1!$L$23*Calc_Y1!$L$33&quot;,&quot;=D16*Calc_Y1!$L$23*Calc_Y1!$L$34&quot;,&quot;=E16*Calc_Y1!$L$23*Calc_Y1!$L$35&quot;,&quot;=SUM(B20:E20)&quot;],
+[&quot;Seniority Pay&quot;,&quot;=SUM(Calc_Y1!$F$2:$F$104)*Calc_Y1!$L$24&quot;,&quot;=SUM(Calc_Y1!$F$2:$F$104)*Calc_Y1!$L$25&quot;,&quot;=SUM(Calc_Y1!$F$2:$F$104)*Calc_Y1!$L$26&quot;,&quot;=SUM(Calc_Y1!$F$2:$F$104)*Calc_Y1!$L$27&quot;,&quot;=SUM(B21:E21)&quot;],
+[&quot;Total gross wages&quot;,&quot;=SUM(B17:B21)&quot;,&quot;=SUM(C17:C21)&quot;,&quot;=SUM(D17:D21)&quot;,&quot;=SUM(E17:E21)&quot;,&quot;=SUM(F17:F21)&quot;],
+[&quot;Payroll tax (employer)&quot;,&quot;=Calc_Y1!$L$55+Calc_Y1!$L$44*Calc_Y1!$L$51&quot;,&quot;=Calc_Y1!$L$56-Calc_Y1!$L$55+Calc_Y1!$L$44*(Calc_Y1!$L$52-Calc_Y1!$L$51)&quot;,&quot;=Calc_Y1!$L$57-Calc_Y1!$L$56+Calc_Y1!$L$44*(Calc_Y1!$L$53-Calc_Y1!$L$52)&quot;,&quot;=Calc_Y1!$L$58-Calc_Y1!$L$57+Calc_Y1!$L$44*(Calc_Y1!$L$54-Calc_Y1!$L$53)&quot;,&quot;=SUM(B23:E23)&quot;],
+[&quot;Total compensation expense&quot;,&quot;=B22+B23&quot;,&quot;=C22+C23&quot;,&quot;=D22+D23&quot;,&quot;=E22+E23&quot;,&quot;=F22+F23&quot;],
+[&quot;Check: employee-level annual gross less summary (should be 0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=ROUND(SUM(Calc_Y1!$H$2:$H$104)+Calc_Y1!$L$44*Calc_Y1!$L$50-F22,2)&quot;],
+[&quot;Check: employee-level annual payroll tax less summary (should be 0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=ROUND(SUM(Calc_Y1!$I$2:$I$104)+Calc_Y1!$L$44*Calc_Y1!$L$54-F23,2)&quot;],
+[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;=\&quot;YEAR +2 - \&quot;&amp;Inputs!E2&amp;\&quot; (Calc_Y2)\&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],
+[&quot;Paid musicians (roster + net new hires)&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_Y2!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_Y2!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_Y2!$L$44&quot;,&quot;=COUNT(Roster!$A$2:$A$104)+Calc_Y2!$L$44&quot;,&quot;=E29&quot;],
+[&quot;Minimum Weekly Scale (MWS)&quot;,&quot;=B29*Calc_Y2!$L$2*Calc_Y2!$L$24&quot;,&quot;=C29*Calc_Y2!$L$2*Calc_Y2!$L$25&quot;,&quot;=D29*Calc_Y2!$L$2*Calc_Y2!$L$26&quot;,&quot;=E29*Calc_Y2!$L$2*Calc_Y2!$L$27&quot;,&quot;=SUM(B30:E30)&quot;],
+[&quot;Overscale (excl. principal pay)&quot;,&quot;=(SUM(Calc_Y2!$D$2:$D$104)+Calc_Y2!$L$44*Calc_Y2!$L$45)*Calc_Y2!$L$24&quot;,&quot;=(SUM(Calc_Y2!$D$2:$D$104)+Calc_Y2!$L$44*Calc_Y2!$L$45)*Calc_Y2!$L$25&quot;,&quot;=(SUM(Calc_Y2!$D$2:$D$104)+Calc_Y2!$L$44*Calc_Y2!$L$45)*Calc_Y2!$L$26&quot;,&quot;=(SUM(Calc_Y2!$D$2:$D$104)+Calc_Y2!$L$44*Calc_Y2!$L$45)*Calc_Y2!$L$27&quot;,&quot;=SUM(B31:E31)&quot;],
+[&quot;Titled Positions / Principal Pay&quot;,&quot;=SUM(Calc_Y2!$B$2:$B$104)*Calc_Y2!$L$24&quot;,&quot;=SUM(Calc_Y2!$B$2:$B$104)*Calc_Y2!$L$25&quot;,&quot;=SUM(Calc_Y2!$B$2:$B$104)*Calc_Y2!$L$26&quot;,&quot;=SUM(Calc_Y2!$B$2:$B$104)*Calc_Y2!$L$27&quot;,&quot;=SUM(B32:E32)&quot;],
+[&quot;Media Exploitation Fee&quot;,&quot;=B29*Calc_Y2!$L$23*Calc_Y2!$L$32&quot;,&quot;=C29*Calc_Y2!$L$23*Calc_Y2!$L$33&quot;,&quot;=D29*Calc_Y2!$L$23*Calc_Y2!$L$34&quot;,&quot;=E29*Calc_Y2!$L$23*Calc_Y2!$L$35&quot;,&quot;=SUM(B33:E33)&quot;],
+[&quot;Seniority Pay&quot;,&quot;=SUM(Calc_Y2!$F$2:$F$104)*Calc_Y2!$L$24&quot;,&quot;=SUM(Calc_Y2!$F$2:$F$104)*Calc_Y2!$L$25&quot;,&quot;=SUM(Calc_Y2!$F$2:$F$104)*Calc_Y2!$L$26&quot;,&quot;=SUM(Calc_Y2!$F$2:$F$104)*Calc_Y2!$L$27&quot;,&quot;=SUM(B34:E34)&quot;],
+[&quot;Total gross wages&quot;,&quot;=SUM(B30:B34)&quot;,&quot;=SUM(C30:C34)&quot;,&quot;=SUM(D30:D34)&quot;,&quot;=SUM(E30:E34)&quot;,&quot;=SUM(F30:F34)&quot;],
+[&quot;Payroll tax (employer)&quot;,&quot;=Calc_Y2!$L$55+Calc_Y2!$L$44*Calc_Y2!$L$51&quot;,&quot;=Calc_Y2!$L$56-Calc_Y2!$L$55+Calc_Y2!$L$44*(Calc_Y2!$L$52-Calc_Y2!$L$51)&quot;,&quot;=Calc_Y2!$L$57-Calc_Y2!$L$56+Calc_Y2!$L$44*(Calc_Y2!$L$53-Calc_Y2!$L$52)&quot;,&quot;=Calc_Y2!$L$58-Calc_Y2!$L$57+Calc_Y2!$L$44*(Calc_Y2!$L$54-Calc_Y2!$L$53)&quot;,&quot;=SUM(B36:E36)&quot;],
+[&quot;Total compensation expense&quot;,&quot;=B35+B36&quot;,&quot;=C35+C36&quot;,&quot;=D35+D36&quot;,&quot;=E35+E36&quot;,&quot;=F35+F36&quot;],
+[&quot;Check: employee-level annual gross less summary (should be 0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=ROUND(SUM(Calc_Y2!$H$2:$H$104)+Calc_Y2!$L$44*Calc_Y2!$L$50-F35,2)&quot;],
+[&quot;Check: employee-level annual payroll tax less summary (should be 0)&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;=ROUND(SUM(Calc_Y2!$I$2:$I$104)+Calc_Y2!$L$44*Calc_Y2!$L$54-F36,2)&quot;]
+]},
+{&quot;name&quot;:&quot;Notes&quot;,&quot;rows&quot;:[
+[&quot;Notes, methodology and assumptions&quot;],
+[&quot;Structure: Inputs (all drivers) -&gt; Roster (data) -&gt; Calc_CY / Calc_Y1 / Calc_Y2 (employee-level calculations + parameter block in K:L) -&gt; Calc_Qtr (quarterly roll-up) -&gt; Summary_CY and Projection (outputs).&quot;],
+[&quot;Inputs tab: Current year column = CBA terms as provided. Year +1/+2 columns are editable; MWS and overscale escalators default to 0% (placeholders - enter negotiated increases).&quot;],
+[&quot;Weekly pay per musician = MWS + Overscale + Principal pay (title % x MWS) + Seniority pay; plus Media Exploitation Fee in the first 39 weeks. Quarter expense = weekly amount x weeks in quarter (13 weeks, 52-week year).&quot;],
+[&quot;Media Exploitation Fee: 39 consecutive weeks from start of year = Q1-Q3 fully, none in Q4. Weeks and fee are inputs.&quot;],
+[&quot;Seniority: based on completed years of service at start of season, tranche by tier minimums (Inputs). Roster years age by +1 each projected year, moving musicians into higher tranches (input row 31).&quot;],
+[&quot;Roster entries noted &#x27;Reflects total including Principal Pay&#x27;: the stated overscale is the all-in amount. Principal pay is NOT added again; the Overscale line is shown net of the title pay so totals are not double counted. In projections these all-in amounts are held to the overscale index, so a higher MWS shifts $ from Overscale to Principal Pay for these musicians rather than raising their total.&quot;],
+[&quot;Payroll tax: applied to each musician&#x27;s cumulative annual gross wages (all pay types): 14.65% on first $7,000, 7.65% from $7,000 to $119,741, 1.45% above. Quarterly tax = change in cumulative tax, so it declines as musicians reach the limit. Treated as an employer cost; benefits/pension and other CBA items outside the assumptions tab are excluded.&quot;],
+[&quot;Data issues: Employee #65 has no data and #35 has no years of service - both retained at MWS with 0 years (Roster tab flag). Blank overscale = 0. Please confirm with HR; #65 may be a vacancy, and #35 is likely to have seniority pay.&quot;],
+[&quot;Headcount: roster of 103 is held flat; use &#x27;Net new hires&#x27; to flex (negative = attrition). Hires are costed for the full year at MWS + overscale input + media fee + payroll tax, no title/seniority.&quot;],
+[&quot;Calendar year label (2025) is an assumption. Integrity checks sit at the bottom of each year block on Calc_Qtr and should equal 0.&quot;]
+]}
+]}
+&lt;/deliverable&gt;
+
+I&#x27;ve been unable to include the Calc_CY, Calc_Y1 and Calc_Y2 sheets in the output above, so the workbook is incomplete and its formulas will not resolve until they are added.
+
+&lt;notes&gt;
+The Calc sheets that the Summary_CY, Projection and Calc_Qtr formulas reference are missing: Calc_CY, Calc_Y1 and Calc_Y2. Each needs 103 employee rows (rows 2–104) plus a parameter block in columns K:L, and is not yet delivered. All results shown in Summary_CY and Projection depend on them.
+
+What each Calc sheet needs:
+- **Layout:** the three sheets are identical except that the parameter formulas in L2:L43 point at Inputs column C, D or E respectively.
+- **Employee columns (row r):**
+  - A: `=Roster!A r`
+  - B: `=IF(Roster!I r,INDEX($L$3:$L$5,Roster!I r),0)*$L$2`
+  - C: `=Roster!G r*$L$6`
+  - D: `=C r-IF(Roster!F r=1,B r,0)`
+  - E: `=Roster!H r+$L$7`
+  - F: `=IFERROR(LOOKUP(E r,$L$8:$L$12,$L$13:$L$17),0)`
+  - G: `=$L$2+B r+D r+F r`
+  - H: `=G r*$L$31+$L$43`
+  - I: `=$L$18*H r+$L$19*MAX(0,H r-$L$20)+$L$21*MAX(0,H r-$L$22)`
+- **Parameter block (K = label, L = value):**
+  - L2:L7 link to the MWS, title percentages, overscale index and years added on Inputs.
+  - L8:L17 link to the seniority tiers and amounts.
+  - L18:L22 hold the payroll tax parameters (step-ups in L19 and L21).
+  - L23 holds the media fee.
+  - L24:L27 are weeks per quarter, L28:L31 cumulative weeks.
+  - L32:L35 are media weeks per quarter, L36:L39 cumulative media weeks, L40:L43 cumulative media fee per head.
+  - L44:L45 are net new hires and their overscale.
+  - L46:L54 are the new-hire pay, cumulative income and cumulative tax.
+  - L55:L58 are the roster&#x27;s cumulative payroll tax by quarter, calculated with SUMPRODUCT over `$G$2:$G$104`.
+
+Key assumptions behind the model (also on the Notes tab):
+- The year is 52 weeks, 13 per quarter, so the media fee runs in Q1–Q3 only.
+- The &quot;Reflects total including Principal Pay&quot; overscale entries are treated as all-in amounts, so principal pay is not added again.
+- Employees #65 (no data) and #35 (no years of service) stay on the roster at 0 years.
+- The calendar year (2025) and the 0% escalators for Year +1 and Year +2 are placeholders.
+&lt;/notes&gt;</pre></body></html>

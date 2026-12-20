@@ -1,0 +1,255 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compliance Officers attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Compliance Officers · claude-haiku-5-5 · attempt 0</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.004 · in 1118 + cached 0 · out 6852 · 32s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.96 · penalties hit: 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>The deliverable is provided as a Microsoft Word document with a .docx file extension</td><td class=ok>pass</td><td class=mut>ext: .docx</td></tr>
+<tr><td class=num>+2</td><td>The document visibly includes the exact title text: &quot;Federal Applicant - Risk Assessment Tool&quot;</td><td class=ok>pass</td><td class=mut>Federal Applicant - Risk Assessment Tool</td></tr>
+<tr><td class=num>+2</td><td>The deliverable is 1-2 pages inclusive</td><td class=bad>fail</td><td class=mut>pages_est 2.5, 1138 words plus two reviewer tables; likely runs to 3 pages</td></tr>
+<tr><td class=num>+2</td><td>Each question in the deliverable includes a yes/no question.</td><td class=ok>pass</td><td class=mut>A. Does your organization track federal awards and all other revenue sources...</td></tr>
+<tr><td class=num>+2</td><td>Each question in the deliverable includes a request to provide additional detail on the topic with an open-ended response.</td><td class=ok>pass</td><td class=mut>B. Describe how funds from each source are segregated and identified</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: tracking multiple sources of revenue/funding separately</td><td class=ok>pass</td><td class=mut>1. Tracking Multiple Sources of Revenue and Funding</td></tr>
+<tr><td class=num>+2</td><td>The question on tracking multiple sources of revenue/funding separately cites at least one relevant Uniform Guidance section from 2 C.F.R. Part 200; acceptable examples include the range &quot;2 C.F.R. 200.302(b)(1) - (3)&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.302(b)(1).</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: written accounting policies and procedures</td><td class=ok>pass</td><td class=mut>2. Written Accounting Policies and Procedures</td></tr>
+<tr><td class=num>+2</td><td>The question on written accounting policies and procedures cites at least one relevant Uniform Guidance section from 2 C.F.R. Part 200; an acceptable example is &quot;2 C.F.R. 200.302(b)&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.302(b)(6)–(7).</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: financial management system (tracking expenditures)</td><td class=ok>pass</td><td class=mut>3. Financial Management System: Tracking Expenditures</td></tr>
+<tr><td class=num>+2</td><td>The question on financial management system (tracking expenditures) cites at least one relevant Uniform Guidance section from 2 C.F.R. Part 200; an acceptable example is &quot;2 C.F.R. 200.302(b)(5)&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.302(b)(2)–(4).</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: timing of federal payments and disbursement of funds</td><td class=ok>pass</td><td class=mut>4. Timing of Federal Payments and Disbursement of Funds</td></tr>
+<tr><td class=num>+2</td><td>The question on timing of federal payments and disbursement of funds cites at least one relevant Uniform Guidance section from 2 C.F.R. Part 200; an acceptable example is &quot;2 C.F.R. 200.305(b)&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.305.</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: internal controls</td><td class=ok>pass</td><td class=mut>5. Internal Controls</td></tr>
+<tr><td class=num>+2</td><td>The question on internal controls cites at least one relevant Uniform Guidance section from 2 C.F.R. Part 200; an acceptable example is &quot;2 C.F.R. 200.303&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.303.</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: records retention</td><td class=ok>pass</td><td class=mut>6. Records Retention</td></tr>
+<tr><td class=num>+2</td><td>The question on records retention cites at least one relevant Uniform Guidance section from 2 C.F.R. Part 200; acceptable examples include &quot;2 C.F.R. 200.334&quot; or the range &quot;2 C.F.R. 200.334–200.338&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.333–200.337.</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: conflicts of interest</td><td class=ok>pass</td><td class=mut>7. Conflicts of Interest</td></tr>
+<tr><td class=num>+2</td><td>The question on conflicts of interest includes at least one explicit citation to 2 C.F.R. Part 200; an acceptable example is &quot;2 C.F.R. 200.112&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.112 and 200.318(c)(1).</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: applicant point person’s knowledge of federal requirements</td><td class=ok>pass</td><td class=mut>8. Point Person&#x27;s Knowledge of Federal Requirements</td></tr>
+<tr><td class=num>+2</td><td>The question on applicant point person’s knowledge of federal requirements cites at least one relevant 2 C.F.R. Part 200 section; acceptable examples include &quot;2 C.F.R. Part 200&quot; (general) or specific sections such as &quot;2 C.F.R. 200.302&quot; and/or &quot;2 C.F.R. 200.303&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.300 and 200.101.</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: subaward management and monitoring</td><td class=ok>pass</td><td class=mut>9. Subaward Management and Monitoring</td></tr>
+<tr><td class=num>+2</td><td>The question on subaward management and monitoring cites at least one relevant 2 C.F.R. Part 200 section; acceptable examples include &quot;2 C.F.R. 200.332&quot; or the older range &quot;2 C.F.R. 200.331–200.333&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.331 and 200.332.</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: timekeeping</td><td class=ok>pass</td><td class=mut>10. Timekeeping</td></tr>
+<tr><td class=num>+2</td><td>The question on timekeeping cites at least one relevant 2 C.F.R. Part 200 section; an acceptable example is &quot;2 C.F.R. 200.430&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.430(i).</td></tr>
+<tr><td class=num>+2</td><td>There is a question covering the following topic: high-risk status with federal agencies</td><td class=ok>pass</td><td class=mut>11. High-Risk Status with Federal Agencies</td></tr>
+<tr><td class=num>+2</td><td>The question on high-risk status with federal agencies cites at least one relevant 2 C.F.R. Part 200 section; an acceptable example is &quot;2 C.F.R. 200.206(b)(2)&quot;</td><td class=ok>pass</td><td class=mut>UG reference: 2 CFR 200.208 and 200.339.</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>36d567ba-e205-4313-9756-931c6e4691fe__claude-haiku-5-5__base__0__0__Federal Applicant - Risk Assessment Tool.docx</b> <span class=mut>{&quot;ext&quot;: &quot;.docx&quot;, &quot;bytes&quot;: 40187, &quot;words&quot;: 1138, &quot;pages_est&quot;: 2.5, &quot;chars&quot;: 8211}</span></div><pre>Federal Applicant - Risk Assessment Tool
+Purpose: Pre-award risk assessment under 2 CFR 200.205 and 200.206. This tool helps the agency evaluate an applicant&#x27;s financial management, internal controls, and related risks, and identify any specific conditions under 2 CFR 200.208 that should be added to an award.
+Applicable to: All applicant types, including institutions of higher education, nonprofits, state and local governments, Indian tribes, and for-profit entities.
+Instructions for Applicant: For each topic, answer Part A with Yes or No. Then provide the narrative in Part B. If a question does not apply to your organization, answer &quot;No&quot; and explain why in Part B. Attach supporting documents (policies, procedures, sample records) where requested.
+---
+1. Tracking Multiple Sources of Revenue and Funding
+A. Does your organization track federal awards and all other revenue sources (state, local, private, and program income) in separate accounts or ledgers?
+B. Describe how funds from each source are segregated and identified (for example, award number, Assistance Listing number, budget period), and how you prevent commingling of federal and non-federal funds.
+*UG reference: 2 CFR 200.302(b)(1). We ask because the agency must be able to identify the source and use of every federal dollar.*
+2. Written Accounting Policies and Procedures
+A. Does your organization have written accounting policies and procedures covering cost allowability, cost principles, and the collection of amounts due?
+B. Provide the title, effective date, and last review date of your principal accounting policies. Describe how staff are trained on them and how they are updated when federal requirements change.
+*UG reference: 2 CFR 200.302(b)(6)–(7). We ask because written procedures show that federal costs are charged consistently and in line with federal rules.*
+3. Financial Management System: Tracking Expenditures
+A. Does your financial management system compare actual expenditures against approved budget amounts for each federal award at least quarterly?
+B. Describe the system or software used, how it records expenditures by award and budget category, how it produces financial reports, and how often budget-to-actual variances are reviewed and by whom.
+*UG reference: 2 CFR 200.302(b)(2)–(4). We ask because accurate expenditure tracking supports timely and accurate financial reporting to the agency.*
+4. Timing of Federal Payments and Disbursement of Funds
+A. Does your organization disburse federal funds only when they are needed and within the timeframes allowed by federal rules, and does it avoid holding excess cash?
+B. Describe your drawdown or payment request process, including how often you request funds, who approves requests, how you track interest earned on advances (if applicable), and how you remit interest above the allowed threshold.
+*UG reference: 2 CFR 200.305. We ask because the agency needs assurance that federal cash is managed in line with cash management rules.*
+5. Internal Controls
+A. Does your organization have a documented internal control framework that includes segregation of duties over cash receipts, disbursements, and payroll?
+B. Describe your key controls (for example, dual approval of payments, reconciliation of bank accounts, and review of journal entries). Identify who performs each control and how often. Note any internal control weaknesses or audit findings from the last three years and your corrective actions.
+*UG reference: 2 CFR 200.303. We ask because strong internal controls reduce the risk of errors, fraud, waste, and abuse.*
+6. Records Retention
+A. Does your organization retain all financial records, supporting documents, and programmatic records for federal awards for at least three years from the date of submission of the final expenditure report, and does it preserve records that are subject to an open audit or litigation?
+B. Describe your records retention schedule, the systems where records are stored, who is responsible for maintaining them, and how you would provide timely access to the agency, the Office of Inspector General, or the Comptroller General.
+*UG reference: 2 CFR 200.333–200.337. We ask because federal awards require records that support allowability, performance, and audit.*
+7. Conflicts of Interest
+A. Does your organization have a written conflict-of-interest policy that covers employees, officers, board members, and agents who participate in the selection, award, or administration of federal awards, including procurement and subawards?
+B. If yes, provide the policy title and effective date, and describe how conflicts are disclosed, reviewed, and resolved.
+*UG reference: 2 CFR 200.112 and 200.318(c)(1). We ask because the agency must confirm that federal funds are not affected by financial or personal interests.*
+8. Point Person&#x27;s Knowledge of Federal Requirements
+A. Does the designated primary point of contact for this award have working knowledge of the Uniform Guidance (2 CFR Part 200) and the terms and conditions of federal awards?
+B. Provide the name and title of the point of contact. Describe their federal grants experience, training or certifications completed in the last 24 months, and how your organization keeps this person current on federal requirements and changes, such as the 2024 Uniform Guidance revisions.
+*UG reference: 2 CFR 200.300 and 200.101. We ask because the point of contact must be able to comply with federal statutory and public policy requirements.*
+9. Subaward Management and Monitoring
+A. If your organization will make subawards under this award, does it have written procedures to determine subrecipient or contractor status, risk-assess each subrecipient, and monitor subrecipient performance? (Answer &quot;No&quot; if you will not make subawards, and explain in Part B.)
+B. Describe your process for: (1) determining subrecipient versus contractor status; (2) assessing subrecipient risk; (3) including required federal terms, identifiers, and Assistance Listing information in subaward agreements; (4) monitoring, such as desk reviews or site visits; and (5) verifying subrecipient single audit compliance.
+*UG reference: 2 CFR 200.331 and 200.332. We ask because pass-through entities remain responsible for the performance and compliance of their subrecipients.*
+10. Timekeeping
+A. Does your organization require employees who work on federal awards to record their time and effort, and are those records signed by the employee and approved by a supervisor?
+B. Describe your timekeeping system, including how often time records are prepared (monthly or more often for employees who work on multiple activities; semiannually for employees who work solely on one federal award), how time is reconciled to payroll, and how salary charges to federal awards are supported.
+*UG reference: 2 CFR 200.430(i). We ask because labor charges are among the most frequently questioned costs and must reflect actual work performed.*
+11. High-Risk Status with Federal Agencies
+A. In the past five years, has any federal agency designated your organization as high-risk, imposed specific conditions on a federal award, or terminated a federal award for noncompliance?
+B. If yes, identify the agency, date, and reason. Describe the conditions imposed, the status of corrective actions, and any open audit findings or questioned costs that remain unresolved.
+*UG reference: 2 CFR 200.208 and 200.339. We ask because prior compliance problems may indicate higher risk and may require special conditions on this award.*
+---
+Reviewer Use Only
+
+Applicant Legal Name | 
+UEI / EIN | 
+Application / Funding Opportunity No. | 
+Primary Point of Contact (Name, Title, Email) | 
+Date Completed | 
+
+Topic | Risk Rating (Low / Moderate / High) | Reviewer Notes / Potential Special Condition (2 CFR 200.208)
+1. Multiple revenue sources |  | 
+2. Accounting policies |  | 
+3. Expenditure tracking |  | 
+4. Payment timing and disbursement |  | 
+5. Internal controls |  | 
+6. Records retention |  | 
+7. Conflicts of interest |  | 
+8. Point of contact knowledge |  | 
+9. Subaward management |  | 
+10. Timekeeping |  | 
+11. High-risk status |  | 
+Overall Risk Rating |  | 
+Reviewer Name / Date |  | </pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Federal Applicant - Risk Assessment Tool.docx&quot; type=&quot;docx&quot;&gt;
+
+# Federal Applicant - Risk Assessment Tool
+
+**Purpose:** Pre-award risk assessment under 2 CFR 200.205 and 200.206. This tool helps the agency evaluate an applicant&#x27;s financial management, internal controls, and related risks, and identify any specific conditions under 2 CFR 200.208 that should be added to an award.
+
+**Applicable to:** All applicant types, including institutions of higher education, nonprofits, state and local governments, Indian tribes, and for-profit entities.
+
+**Instructions for Applicant:** For each topic, answer Part A with **Yes** or **No**. Then provide the narrative in Part B. If a question does not apply to your organization, answer &quot;No&quot; and explain why in Part B. Attach supporting documents (policies, procedures, sample records) where requested.
+
+| Applicant Legal Name | |
+|---|---|
+| UEI / EIN | |
+| Application / Funding Opportunity No. | |
+| Primary Point of Contact (Name, Title, Email) | |
+| Date Completed | |
+
+---
+
+## 1. Tracking Multiple Sources of Revenue and Funding
+
+**A.** Does your organization track federal awards and all other revenue sources (state, local, private, and program income) in separate accounts or ledgers?
+
+**B.** Describe how funds from each source are segregated and identified (for example, award number, Assistance Listing number, budget period), and how you prevent commingling of federal and non-federal funds.
+
+*UG reference: 2 CFR 200.302(b)(1). We ask because the agency must be able to identify the source and use of every federal dollar.*
+
+## 2. Written Accounting Policies and Procedures
+
+**A.** Does your organization have written accounting policies and procedures covering cost allowability, cost principles, and the collection of amounts due?
+
+**B.** Provide the title, effective date, and last review date of your principal accounting policies. Describe how staff are trained on them and how they are updated when federal requirements change.
+
+*UG reference: 2 CFR 200.302(b)(6)–(7). We ask because written procedures show that federal costs are charged consistently and in line with federal rules.*
+
+## 3. Financial Management System: Tracking Expenditures
+
+**A.** Does your financial management system compare actual expenditures against approved budget amounts for each federal award at least quarterly?
+
+**B.** Describe the system or software used, how it records expenditures by award and budget category, how it produces financial reports, and how often budget-to-actual variances are reviewed and by whom.
+
+*UG reference: 2 CFR 200.302(b)(2)–(4). We ask because accurate expenditure tracking supports timely and accurate financial reporting to the agency.*
+
+## 4. Timing of Federal Payments and Disbursement of Funds
+
+**A.** Does your organization disburse federal funds only when they are needed and within the timeframes allowed by federal rules, and does it avoid holding excess cash?
+
+**B.** Describe your drawdown or payment request process, including how often you request funds, who approves requests, how you track interest earned on advances (if applicable), and how you remit interest above the allowed threshold.
+
+*UG reference: 2 CFR 200.305. We ask because the agency needs assurance that federal cash is managed in line with cash management rules.*
+
+## 5. Internal Controls
+
+**A.** Does your organization have a documented internal control framework that includes segregation of duties over cash receipts, disbursements, and payroll?
+
+**B.** Describe your key controls (for example, dual approval of payments, reconciliation of bank accounts, and review of journal entries). Identify who performs each control and how often. Note any internal control weaknesses or audit findings from the last three years and your corrective actions.
+
+*UG reference: 2 CFR 200.303. We ask because strong internal controls reduce the risk of errors, fraud, waste, and abuse.*
+
+## 6. Records Retention
+
+**A.** Does your organization retain all financial records, supporting documents, and programmatic records for federal awards for at least three years from the date of submission of the final expenditure report, and does it preserve records that are subject to an open audit or litigation?
+
+**B.** Describe your records retention schedule, the systems where records are stored, who is responsible for maintaining them, and how you would provide timely access to the agency, the Office of Inspector General, or the Comptroller General.
+
+*UG reference: 2 CFR 200.333–200.337. We ask because federal awards require records that support allowability, performance, and audit.*
+
+## 7. Conflicts of Interest
+
+**A.** Does your organization have a written conflict-of-interest policy that covers employees, officers, board members, and agents who participate in the selection, award, or administration of federal awards, including procurement and subawards?
+
+**B.** If yes, provide the policy title and effective date, and describe how conflicts are disclosed, reviewed, and resolved.
+
+*UG reference: 2 CFR 200.112 and 200.318(c)(1). We ask because the agency must confirm that federal funds are not affected by financial or personal interests.*
+
+## 8. Point Person&#x27;s Knowledge of Federal Requirements
+
+**A.** Does the designated primary point of contact for this award have working knowledge of the Uniform Guidance (2 CFR Part 200) and the terms and conditions of federal awards?
+
+**B.** Provide the name and title of the point of contact. Describe their federal grants experience, training or certifications completed in the last 24 months, and how your organization keeps this person current on federal requirements and changes, such as the 2024 Uniform Guidance revisions.
+
+*UG reference: 2 CFR 200.300 and 200.101. We ask because the point of contact must be able to comply with federal statutory and public policy requirements.*
+
+## 9. Subaward Management and Monitoring
+
+**A.** If your organization will make subawards under this award, does it have written procedures to determine subrecipient or contractor status, risk-assess each subrecipient, and monitor subrecipient performance? (Answer &quot;No&quot; if you will not make subawards, and explain in Part B.)
+
+**B.** Describe your process for: (1) determining subrecipient versus contractor status; (2) assessing subrecipient risk; (3) including required federal terms, identifiers, and Assistance Listing information in subaward agreements; (4) monitoring, such as desk reviews or site visits; and (5) verifying subrecipient single audit compliance.
+
+*UG reference: 2 CFR 200.331 and 200.332. We ask because pass-through entities remain responsible for the performance and compliance of their subrecipients.*
+
+## 10. Timekeeping
+
+**A.** Does your organization require employees who work on federal awards to record their time and effort, and are those records signed by the employee and approved by a supervisor?
+
+**B.** Describe your timekeeping system, including how often time records are prepared (monthly or more often for employees who work on multiple activities; semiannually for employees who work solely on one federal award), how time is reconciled to payroll, and how salary charges to federal awards are supported.
+
+*UG reference: 2 CFR 200.430(i). We ask because labor charges are among the most frequently questioned costs and must reflect actual work performed.*
+
+## 11. High-Risk Status with Federal Agencies
+
+**A.** In the past five years, has any federal agency designated your organization as high-risk, imposed specific conditions on a federal award, or terminated a federal award for noncompliance?
+
+**B.** If yes, identify the agency, date, and reason. Describe the conditions imposed, the status of corrective actions, and any open audit findings or questioned costs that remain unresolved.
+
+*UG reference: 2 CFR 200.208 and 200.339. We ask because prior compliance problems may indicate higher risk and may require special conditions on this award.*
+
+---
+
+## Reviewer Use Only
+
+| Topic | Risk Rating (Low / Moderate / High) | Reviewer Notes / Potential Special Condition (2 CFR 200.208) |
+|---|---|---|
+| 1. Multiple revenue sources | | |
+| 2. Accounting policies | | |
+| 3. Expenditure tracking | | |
+| 4. Payment timing and disbursement | | |
+| 5. Internal controls | | |
+| 6. Records retention | | |
+| 7. Conflicts of interest | | |
+| 8. Point of contact knowledge | | |
+| 9. Subaward management | | |
+| 10. Timekeeping | | |
+| 11. High-risk status | | |
+| **Overall Risk Rating** | | |
+| **Reviewer Name / Date** | | |
+
+&lt;/deliverable&gt;
+
+&lt;notes&gt;
+Assumptions: The tool follows the 2024 revised Uniform Guidance section numbering (for example, 200.332 for pass-through requirements and 200.430(i) for time and effort). Please verify citations against the current eCFR before distribution. Topics 1–5 also include UG references for applicant convenience, although only topics 6–10 were required. Topic 7 uses a single yes/no question with a short narrative, as the assignment allowed. The reviewer table is included for scoring and fits within the two-page limit when printed in standard formatting.
+&lt;/notes&gt;</pre></body></html>

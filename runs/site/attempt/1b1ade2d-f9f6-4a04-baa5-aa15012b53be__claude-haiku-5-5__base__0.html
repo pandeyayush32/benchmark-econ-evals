@@ -1,0 +1,481 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buyers and Purchasing Agents attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Buyers and Purchasing Agents · claude-haiku-5-5 · attempt 0</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.004 · in 1625 + cached 0 · out 8061 · 40s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.87 · penalties hit: 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>Submission is provided as a Microsoft Word (.docx) document</td><td class=ok>pass</td><td class=mut>ext: .docx</td></tr>
+<tr><td class=num>+1</td><td>Document length is between 2 and 3 pages inclusive</td><td class=bad>fail</td><td class=mut>pages_est: 3.5 with many large tables; exceeds the 3-page limit</td></tr>
+<tr><td class=num>+2</td><td>Defines a modular quotation structure for pricing (term used or clearly equivalent description)</td><td class=ok>pass</td><td class=mut>5. Modular Quotation Structure</td></tr>
+<tr><td class=num>+2</td><td>Explains a plug-and-play model where cost modules can be added, removed, or recombined without rebuilding the entire quote</td><td class=ok>pass</td><td class=mut>Adding, removing or swapping a module changes the price only by that module&#x27;s delta.</td></tr>
+<tr><td class=num>+2</td><td>Lists all four cost drivers for modular pricing: features, design elements, child parts, and raw material used</td><td class=ok>pass</td><td class=mut>F: Feature | D: Design Element | C: Child Part | R: Raw Material</td></tr>
+<tr><td class=num>+2</td><td>States that post-nomination design changes are handled by revising only the impacted pricing modules rather than issuing a full re-quote</td><td class=ok>pass</td><td class=mut>Price and approve only the affected modules, route each change by risk class</td></tr>
+<tr><td class=num>+2</td><td>Defines a post-nomination change-control decision gate explicitly tied to modular repricing of affected elements</td><td class=ok>pass</td><td class=mut>G5: Change Approval (by class)... Change Impact Engine: Given a change, identify affected modules</td></tr>
+<tr><td class=num>+1</td><td>States that the ER team prepares the first version of the TRAR based on input from Program Managers and market analysts</td><td class=bad>fail</td><td class=mut>0 | TRSO baseline (version 1) | ER (no mention of PM and market analyst inputs)</td></tr>
+<tr><td class=num>+2</td><td>Specifies that TRAR is reviewed and signed off by ER, Quality, and Purchase before supplier outreach</td><td class=ok>pass</td><td class=mut>G1: Baseline Lock. ER, Quality and Purchase sign-off</td></tr>
+<tr><td class=num>+1</td><td>Includes a step where Purchase identifies potential suppliers after TRAR approval</td><td class=ok>pass</td><td class=mut>1 | Supplier identification and multi-factor evaluation | Purchase</td></tr>
+<tr><td class=num>+1</td><td>Includes a step to shortlist vendors based on the evaluation before issuing RFQs</td><td class=ok>pass</td><td class=mut>G2: Shortlist. Scorecard approved by Purchase and Quality</td></tr>
+<tr><td class=num>+1</td><td>Specifies that shortlisted vendors are invited to submit commercial quotations (RFQs)</td><td class=ok>pass</td><td class=mut>2 | Modular RFQ and quotation | Purchase</td></tr>
+<tr><td class=num>+1</td><td>Includes a negotiation phase following receipt of vendor quotations</td><td class=ok>pass</td><td class=mut>3 | Negotiation and nomination | Purchase</td></tr>
+<tr><td class=num>+1</td><td>Includes a formal supplier nomination step prior to award</td><td class=ok>pass</td><td class=mut>G4: Nomination. Finance, Quality, ER and PM signoff</td></tr>
+<tr><td class=num>+2</td><td>Specifies that Finance signoff is required at the supplier nomination stage</td><td class=ok>pass</td><td class=mut>G4: Nomination. Finance, Quality, ER and PM signoff</td></tr>
+<tr><td class=num>+2</td><td>Specifies that Quality signoff is required at the supplier nomination stage</td><td class=ok>pass</td><td class=mut>G4: Nomination. Finance, Quality, ER and PM signoff</td></tr>
+<tr><td class=num>+2</td><td>Specifies that ER signoff is required at the supplier nomination stage</td><td class=ok>pass</td><td class=mut>G4: Nomination. Finance, Quality, ER and PM signoff</td></tr>
+<tr><td class=num>+2</td><td>Specifies that Program Manager signoff is required at the supplier nomination stage</td><td class=ok>pass</td><td class=mut>G4: Nomination. Finance, Quality, ER and PM signoff</td></tr>
+<tr><td class=num>+1</td><td>States that documentation includes communication trails for the nomination</td><td class=ok>pass</td><td class=mut>Communication trails (email, supplier portal messages, meeting minutes) are captured against the relevant record</td></tr>
+<tr><td class=num>+1</td><td>States that documentation includes negotiation summaries for the nomination</td><td class=ok>pass</td><td class=mut>Negotiation Record and Nomination</td></tr>
+<tr><td class=num>+1</td><td>States that documentation includes internal evaluations for the nomination</td><td class=ok>pass</td><td class=mut>Supplier and Supplier Evaluation Scorecard</td></tr>
+<tr><td class=num>+1</td><td>States that documentation includes the signoffs for the nomination</td><td class=ok>pass</td><td class=mut>Every change, quote, module version, approval and supplier communication is linked to a Change ID</td></tr>
+<tr><td class=num>+2</td><td>Explicitly states that the digital platform will replace manual, paper-based approvals</td><td class=ok>pass</td><td class=mut>One record, no paper... without retrieving physical files</td></tr>
+<tr><td class=num>+1</td><td>Notes collaboration with TechSol (in-house IT function) to build the platform.</td><td class=ok>pass</td><td class=mut>Serve as the functional blueprint for the in-house digital sourcing platform being built by TechSol.</td></tr>
+<tr><td class=num>+2</td><td>States that e-signatures or digital approvals will replace physical signatures for all approvals</td><td class=ok>pass</td><td class=mut>Signoffs are captured as e-signatures compliant with the IT Act 2000 (Digital Signature Certificate or Aadhaar eSign).</td></tr>
+<tr><td class=num>+1</td><td>Assigns Purchase team responsibility to maintain the approval records within the digital system</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>States that Program Managers can monitor approval flow status within the digital platform</td><td class=ok>pass</td><td class=mut>Governance dashboard for Program Managers: open changes by class, gate status, SLA breaches</td></tr>
+<tr><td class=num>+1</td><td>Includes explicit version control or revision history for TRAR and related documents within the platform</td><td class=ok>pass</td><td class=mut>TRSO versions are immutable once locked at G1. Each subsequent version is a new record linked to its parent.</td></tr>
+<tr><td class=num>+1</td><td>States that the centralized digital repository replaces the prior paper-based approval file</td><td class=ok>pass</td><td class=mut>Document and eSign Repository: Versioned storage, DSC or Aadhaar eSign integration, immutable audit log.</td></tr>
+<tr><td class=num>+1</td><td>States that TRAR updates are triggered by ER and Program Manager teams</td><td class=ok>pass</td><td class=mut>Post-nomination change control (C0 to C3) | ER or PM raises; Purchase orchestrates</td></tr>
+<tr><td class=num>+1</td><td>States that TRAR updates lead vendors to seek price changes due to changes in the underlying cost structure</td><td class=bad>fail</td><td class=mut>Vendor price change request (PCR) | Vendor raises; Purchase orchestrates</td></tr>
+<tr><td class=num>+1</td><td>Specifies that Finance Controllers must approve price change requests</td><td class=ok>pass</td><td class=mut>±2% to ±5%: Finance Controller and Purchase.</td></tr>
+<tr><td class=num>+1</td><td>Specifies that Program Managers must approve price change requests</td><td class=ok>pass</td><td class=mut>Above ±5%: Finance, PM and CPO.</td></tr>
+<tr><td class=num>+1</td><td>Specifies that Purchase must approve price change requests</td><td class=ok>pass</td><td class=mut>±2% to ±5%: Finance Controller and Purchase.</td></tr>
+<tr><td class=num>+1</td><td>Explicitly mentions lamp assemblies and includes both headlamps/head lamps and tail lamps/taillamps</td><td class=ok>pass</td><td class=mut>Lamp Assemblies (Headlamps and Tail Lamps)</td></tr>
+<tr><td class=num>+1</td><td>Names at least two of the lamp change types: variant additions, feature updates, aesthetic redesigns</td><td class=ok>pass</td><td class=mut>design changes (variants, feature updates, aesthetic redesigns)</td></tr>
+<tr><td class=num>+2</td><td>Defines key decision gates at minimum for TRAR review/sign‑off, supplier shortlist, and supplier nomination</td><td class=ok>pass</td><td class=mut>G1: Baseline Lock; G2: Shortlist; G4: Nomination</td></tr>
+<tr><td class=num>+1</td><td>Includes a concise high‑level overview or executive summary of the revised workflow</td><td class=ok>pass</td><td class=mut>4. Process Overview ... Stages 4 and 5 are the core of the revised workflow.</td></tr>
+<tr><td class=num>+1</td><td>Includes a detailed workflow section that lays out process steps and approval layers</td><td class=ok>pass</td><td class=mut>7. Approval Layers and Decision Gates</td></tr>
+<tr><td class=num>+1</td><td>Requires vendors to submit standardized modular quotations aligned to the defined pricing modules</td><td class=ok>pass</td><td class=mut>Quotation (modular, versioned by module)</td></tr>
+<tr><td class=num>+1</td><td>Specifies that Purchase will negotiate prices at the module level (module‑wise negotiation)</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>States that, after modular negotiations, the portal routes approval requests with supporting documents to relevant stakeholders</td><td class=ok>pass</td><td class=mut>Workflow and Approval Engine: Parallel task creation, SLA timers, escalation, delegation</td></tr>
+<tr><td class=num>+1</td><td>Includes a query or issue escalation feature within the platform</td><td class=ok>pass</td><td class=mut>Missed SLAs escalate automatically (one level at 50% of SLA elapsed without action, and again at 100%).</td></tr>
+<tr><td class=num>+1</td><td>Highlights that modular repricing eliminates the need to restart the sourcing process when design changes occur</td><td class=ok>pass</td><td class=mut>Pre-qualified module library: ... so substitution does not restart sourcing.</td></tr>
+<tr><td class=num>+1</td><td>Notes that the new workflow improves insight into cost drivers and supplier margins to inform future negotiations</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>States that the approach can scale beyond lamp assemblies to other electronics (e.g., infotainment, clusters, chargers, telematics, sensors)</td><td class=ok>pass</td><td class=mut>The design is intended to extend to them in a later phase.</td></tr>
+<tr><td class=num>+1</td><td>Notes that simpler parts may be digitized with minimal process changes compared to complex lamp assemblies</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>Includes a conclusion section summarizing how the workflow achieves agility, traceability, and governance</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>Includes an appendix section for supporting details (e.g., glossary, role definitions, sample module breakdown)</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>Includes a clear revised process flow (text sequence or diagram) showing steps, gates, and approvals.</td><td class=ok>pass</td><td class=mut>Stage | Activity | Lead | Exit Gate table with stages 0-5 and gates G1-G6</td></tr>
+<tr><td class=num>+5</td><td>Overall formatting and style of the deliverable</td><td class=ok>pass</td><td class=mut>Numbered sections with tables for stages, module families, change classes, approval layers and phasing</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>1b1ade2d-f9f6-4a04-baa5-aa15012b53be__claude-haiku-5-5__base__0__0__Revised_Sourcing_and_Nomination_Workflow_Lamp_Assemblies_v0.1.docx</b> <span class=mut>{&quot;ext&quot;: &quot;.docx&quot;, &quot;bytes&quot;: 43921, &quot;words&quot;: 1583, &quot;pages_est&quot;: 3.5, &quot;chars&quot;: 14459}</span></div><pre>Revised Sourcing &amp; Nomination Workflow: Lamp Assemblies (Headlamps and Tail Lamps)
+Document status: Draft v0.1 for CPO review, then issue to TechSol for platform scoping Owner: Senior Manager, Purchase (Automotive Electronics) Reviewers: CPO; Head of TechSol; ER Lead; Quality Head; Finance Controller; Program Managers
+---
+1. Purpose and Scope
+This document sets out a revised sourcing and nomination workflow for lamp assemblies. It is intended to:
+Let the purchase process absorb late-stage design changes (variants, feature updates, aesthetic redesigns) without reopening the full sourcing cycle.
+Keep traceability, stakeholder visibility and programme governance intact.
+Serve as the functional blueprint for the in-house digital sourcing platform being built by TechSol.
+In scope: Headlamp and tail lamp assemblies, from TRSO baseline to nomination and post-nomination change and price control. Out of scope (v0.1): Other automotive electronics categories. The design is intended to extend to them in a later phase.
+Assumptions
+The TRSO remains the engineering baseline. ER and Quality still own technical content.
+Commodity indices (aluminium, polycarbonate, PC/PMMA resins, LED and electronic components, copper) are available from an approved external feed or internal costing data.
+Turnaround targets below are proposed and will be validated with Program Managers.
+Thresholds (percentages and values) are placeholders to be calibrated with Finance.
+---
+2. Problem Statement
+Lamp assemblies are complex, aesthetic and safety-critical. After nomination, design changes are frequent. In the current model, each change reopens internal alignment, vendor renegotiation and paper-based signoffs across all functions. Programme timelines are extended by up to 50%. Change is treated as a restart, not as a controlled delta.
+Design response: Treat change as a controlled delta. Price and approve only the affected modules, route each change by risk class, and run approvals in parallel with time-boxed SLAs.
+---
+3. Design Principles
+Modular by default. Quotes and TRSOs are built from standard cost-driver modules, so a change touches only the modules it affects.
+Classify before routing. Every change is assigned a class (C0 to C3) that sets the approvals and turnaround.
+Pre-agree the envelope. Finance and Quality approve cost and technical envelopes in advance, so in-envelope changes need no re-negotiation.
+Parallel, not serial, approvals. Functions approve concurrently, with time-boxed SLAs and automatic escalation.
+One record, no paper. Every change, quote, approval and communication sits in one versioned digital record.
+---
+4. Process Overview
+Stages 4 and 5 are the core of the revised workflow. Stages 0 to 3 keep the existing governance, but digitised and modular.
+---
+5. Modular Quotation Structure
+5.1 Concept
+Each quotation is a set of standard cost modules. Each module has:
+A unique module ID and version.
+A defined unit of measure and cost driver.
+A linked commodity index, where applicable.
+A reference cost, with a validity period.
+Attributes that determine whether it applies to a given variant.
+Modules plug into a variant&#x27;s bill of modules (BoM-M). Adding, removing or swapping a module changes the price only by that module&#x27;s delta.
+5.2 Module Families
+5.3 Pricing Logic
+Unit price for a variant:
+P(variant) = Σ over modules [ Base rate × Qty × Index factor ] + Σ tooling amortisation + Margin
+Index factor = Current index ÷ Index at quote baseline. The index factor is applied automatically, which removes most manual price change requests caused by commodity movement.
+5.4 Plug-and-Play Examples
+Add a variant: Attach an F-module (adaptive beam) and a C-module (higher-spec LED). Only the delta is quoted, using the pre-agreed envelope.
+Aesthetic redesign: Swap the D-module (new bezel finish). If the new finish is in the approved library, no new supplier negotiation is needed.
+Child part substitution: Replace a C-module with an alternate supplier&#x27;s qualified part. Quality requalification is triggered automatically.
+5.5 Governance Rules for Modules
+A module library is owned by Purchase, with technical content owned by ER and Quality.
+Each module is pre-approved with a cost range and a technical envelope. Modules outside the envelope require a C2 or C3 route.
+Modules must be versioned. Changing a module&#x27;s reference cost triggers a G6 review if it affects live parts.
+---
+6. Change Classification and Flexibility Points
+6.1 Change Classes
+Safety-critical flag: Any change affecting photometric performance, homologation or safety-relevant function is automatically routed to at least C2, and to C3 if it changes the optical architecture. The flag cannot be overridden by the requester.
+6.2 Flexibility Points
+Pre-approved cost and technical envelopes: Finance and Quality set bands per module family. In-envelope changes do not reopen negotiation.
+Pre-qualified module library: Alternative suppliers are qualified for common modules in advance, so substitution does not restart sourcing.
+Conditional nomination: The vendor may receive a conditional nomination with defined open items. This allows tooling release before final signoff, with a hard cut-off date.
+Design freeze windows: Changes after the freeze date move to the next class up, with explicit PM approval and cost exposure recorded.
+Parallel approvals with SLA clocks: All approvers for a change act at the same time. Missed SLAs escalate automatically (one level at 50% of SLA elapsed without action, and again at 100%).
+Delegation rules: Named alternates are set for each approver role to prevent single-point delays.
+Price variance bands for PCRs:
+Within ±2% of the index-linked baseline: auto-approved by Purchase, logged to Finance.
+±2% to ±5%: Finance Controller and Purchase.
+Above ±5%: Finance, PM and CPO.
+These thresholds are placeholders for Finance calibration.
+---
+7. Approval Layers and Decision Gates
+Decision gate rules
+G1 to G4 (sourcing): Gate closes only when all required approvers have signed. Signoffs are captured as e-signatures compliant with the IT Act 2000 (Digital Signature Certificate or Aadhaar eSign).
+G5 (change): Gate closes when the class-specific approver set has approved. No change may be released to the supplier without a G5 record.
+G6 (price): Gate closes when the variance-band approvers have approved. Auto-approval is logged, not silent.
+---
+8. Traceability and Governance
+Every change, quote, module version, approval and supplier communication is linked to a Change ID and the Part Number and Programme.
+TRSO versions are immutable once locked at G1. Each subsequent version is a new record linked to its parent.
+Communication trails (email, supplier portal messages, meeting minutes) are captured against the relevant record, not held in personal inboxes.
+Audit reports can be generated for any part, any programme or any date range, without retrieving physical files.
+Governance dashboard for Program Managers: open changes by class, gate status, SLA breaches, programme-level delay exposure.
+---
+9. Digital Platform Blueprint (for TechSol)
+9.1 Core Data Objects
+Programme, Variant, Lamp Assembly Part
+TRSO (versioned; linked to baseline)
+Module Library (module ID, family, version, cost band, technical envelope, index link, qualified suppliers)
+Bill of Modules (variant to module mapping)
+Supplier and Supplier Evaluation Scorecard
+Quotation (modular, versioned by module)
+Negotiation Record and Nomination
+Change Request (class, impact set, approvals)
+Price Change Request (variance, index factor, approvals)
+Approval Task (role, SLA clock, delegate, status)
+Communication Log and Document (attachments, drawings, test reports)
+9.2 Functional Modules
+Module Library Manager: Create, version and approve modules. Enforce envelopes.
+Quotation Builder: Assemble quotes from modules. Calculate deltas and index-adjusted prices.
+Change Impact Engine: Given a change, identify affected modules, parts, variants and suppliers (where-used analysis). Assign the change class automatically from rules, with manual override that requires a reason and approval.
+Workflow and Approval Engine: Parallel task creation, SLA timers, escalation, delegation, conditional approvals.
+Price Index Engine: Ingest commodity indices, compute index factors, trigger PCRs when variance exceeds band.
+Gate Manager: Enforce gate entry and exit criteria; block release to supplier when a gate is open.
+Dashboards and Alerts: Programme timeline impact, SLA performance, open items by owner, cycle time by class.
+Document and eSign Repository: Versioned storage, DSC or Aadhaar eSign integration, immutable audit log.
+9.3 Integrations
+PLM / engineering drawing system: TRSO and drawing revisions trigger change records automatically.
+ERP: Part master, BoM, supplier master, purchase orders, cost updates.
+Finance costing system: Module cost bands, variance approvals, budget impact.
+Supplier portal: Quotation submission, PCR submission, document exchange.
+Email and collaboration tools: Capture of approval-relevant communications into the record.
+9.4 Non-Functional Requirements
+Role-based access control, aligned to the approval layers in Section 7.
+Immutable audit trail for all approvals, price changes and TRSO versions.
+Mobile-enabled approvals for Program Managers and executives.
+API-first design, so future categories and suppliers can be onboarded without redesign.
+Data retention and residency per company policy.
+9.5 Suggested Phasing
+Phase 1 can run in parallel with the first module library build, since the approval engine is needed for both.
+9.6 Success Measures (KPIs)
+Programme timeline extension attributable to post-nomination change: from up to 50% to a target of under 15% within two programme cycles.
+Share of changes resolved as C0 or C1: baseline to be set in Phase 1; target to be agreed with the CPO.
+Median cycle time per change class against the targets in Section 6.1.
+Approval SLA adherence: target 90% or higher.
+Retrospective audit retrieval time: target same-day.
+---
+10. Open Items and Next Steps
+CPO: Confirm the change classes (Section 6.1), safety-critical routing rule, and L4 escalation scope.
+Finance: Calibrate variance bands (Section 6.2, item 7) and module cost envelopes.
+Quality and ER: Define technical envelopes for the first module families and the list of pre-qualified alternates.
+Program Managers: Confirm design freeze windows per programme and acceptable conditional nomination periods.
+TechSol: Confirm the Phase 1 scope in Section 9.5 and provide a delivery estimate for a pilot on one headlamp and one tail lamp programme.
+Purchase: Build the initial module library for the two pilot programmes and run a paper-parallel pilot for one quarter before full digital cutover.
+
+Stage | Activity | Lead | Exit Gate
+0 | TRSO baseline (version 1) | ER | G1: Baseline Lock. ER, Quality and Purchase sign-off
+1 | Supplier identification and multi-factor evaluation | Purchase | G2: Shortlist. Scorecard approved by Purchase and Quality
+2 | Modular RFQ and quotation | Purchase | G3: Commercial Review. Finance and Purchase review of module costs
+3 | Negotiation and nomination | Purchase | G4: Nomination. Finance, Quality, ER and PM signoff
+4 | Post-nomination change control (C0 to C3) | ER or PM raises; Purchase orchestrates | G5: Change Approval (by class)
+5 | Vendor price change request (PCR) | Vendor raises; Purchase orchestrates | G6: Price Approval (by variance band)
+
+Module Family | Cost Drivers | Unit Basis | Index Link | Typical Change Trigger
+F: Feature | Adaptive beam, DRL pattern, welcome/goodbye animation, auto-levelling, ambient light | Per feature per unit | Electronics (LED drivers, MCU) | New variant, feature add
+D: Design Element | Bezel finish, light guide pattern, chrome/black-out, lens geometry, surface treatment | Per unit, tooling amortised | Resin, paint, plating metals | Aesthetic redesign
+C: Child Part | Reflector, housing, lens, PCB, LED module, connector, bracket, heat sink | Per part per unit | Part-specific BoM cost | Part substitution, re-spec
+R: Raw Material | Resin grade (PC, PMMA), aluminium, copper, LED die | Per kg or per piece | Live commodity index | Index movement, grade change
+P: Process and Conversion | Moulding cycle, coating, assembly, testing, ageing | Per unit, per cycle | Energy and labour indices | Process change
+T: Tooling | Moulds, jigs, fixtures | One-time, amortised over volume | None (fixed) | Design change needing new tool
+L: Logistics and Overhead | Packaging, freight, warranty provision, margin | Per unit | Freight index | Volume or route change
+
+Class | Description and Examples | Modules Affected | Approvers | Target Turnaround
+C0: Administrative | Drawing revision with no form, fit or function impact; labelling; document corrections | None | Purchase (auto-logged) | 2 working days
+C1: In-envelope | Colour or finish within approved palette; alternate qualified resin grade; index-driven price change | D or R modules within envelope | ER and Purchase (digital); Finance auto-approved if within envelope | 5 working days
+C2: Module-level | New variant from library; feature add; child part substitution with requalification | F, C, T modules | ER, Quality, Purchase, Finance, PM (parallel) | 10 working days
+C3: Architecture or safety-critical | New optical architecture; photometric or homologation-relevant change; new supplier required | Multiple or new | Full gate G2 to G4 for affected scope, with CPO sign-off | Per programme plan (typically 25 to 40 working days)
+
+Layer | Role | Scope | Mode
+L1 Functional | ER, Quality | Technical content, safety, requalification | Digital, parallel
+L2 Commercial | Purchase (Senior Manager), Finance Controller | Cost, price variance, nomination value | Digital, parallel
+L3 Programme | Program Manager | Timeline, volume, launch impact | Digital; conditional approval permitted
+L4 Executive | CPO | C3 changes, variance above ±5%, conditional nominations beyond cut-off | Digital, with escalation pack
+
+Phase | Scope | Outcome
+Phase 1 (first release) | Change control, approval engine, gate manager, audit trail, dashboards | Removes the largest source of delay: re-opening approvals for changes
+Phase 2 | Module library, modular quotation builder, change impact engine | Enables plug-and-play pricing and in-envelope changes
+Phase 3 | Price index engine, supplier portal integration, ERP and PLM automation | Automates PCRs and reduces manual data handling</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Revised_Sourcing_and_Nomination_Workflow_Lamp_Assemblies_v0.1.docx&quot; type=&quot;docx&quot;&gt;
+
+# Revised Sourcing &amp; Nomination Workflow: Lamp Assemblies (Headlamps and Tail Lamps)
+
+**Document status:** Draft v0.1 for CPO review, then issue to TechSol for platform scoping
+**Owner:** Senior Manager, Purchase (Automotive Electronics)
+**Reviewers:** CPO; Head of TechSol; ER Lead; Quality Head; Finance Controller; Program Managers
+
+---
+
+## 1. Purpose and Scope
+
+This document sets out a revised sourcing and nomination workflow for lamp assemblies. It is intended to:
+
+- Let the purchase process absorb late-stage design changes (variants, feature updates, aesthetic redesigns) without reopening the full sourcing cycle.
+- Keep traceability, stakeholder visibility and programme governance intact.
+- Serve as the functional blueprint for the in-house digital sourcing platform being built by TechSol.
+
+**In scope:** Headlamp and tail lamp assemblies, from TRSO baseline to nomination and post-nomination change and price control.
+**Out of scope (v0.1):** Other automotive electronics categories. The design is intended to extend to them in a later phase.
+
+**Assumptions**
+1. The TRSO remains the engineering baseline. ER and Quality still own technical content.
+2. Commodity indices (aluminium, polycarbonate, PC/PMMA resins, LED and electronic components, copper) are available from an approved external feed or internal costing data.
+3. Turnaround targets below are proposed and will be validated with Program Managers.
+4. Thresholds (percentages and values) are placeholders to be calibrated with Finance.
+
+---
+
+## 2. Problem Statement
+
+Lamp assemblies are complex, aesthetic and safety-critical. After nomination, design changes are frequent. In the current model, each change reopens internal alignment, vendor renegotiation and paper-based signoffs across all functions. Programme timelines are extended by up to 50%. Change is treated as a restart, not as a controlled delta.
+
+**Design response:** Treat change as a controlled delta. Price and approve only the affected modules, route each change by risk class, and run approvals in parallel with time-boxed SLAs.
+
+---
+
+## 3. Design Principles
+
+1. **Modular by default.** Quotes and TRSOs are built from standard cost-driver modules, so a change touches only the modules it affects.
+2. **Classify before routing.** Every change is assigned a class (C0 to C3) that sets the approvals and turnaround.
+3. **Pre-agree the envelope.** Finance and Quality approve cost and technical envelopes in advance, so in-envelope changes need no re-negotiation.
+4. **Parallel, not serial, approvals.** Functions approve concurrently, with time-boxed SLAs and automatic escalation.
+5. **One record, no paper.** Every change, quote, approval and communication sits in one versioned digital record.
+
+---
+
+## 4. Process Overview
+
+| Stage | Activity | Lead | Exit Gate |
+|---|---|---|---|
+| 0 | TRSO baseline (version 1) | ER | **G1: Baseline Lock.** ER, Quality and Purchase sign-off |
+| 1 | Supplier identification and multi-factor evaluation | Purchase | **G2: Shortlist.** Scorecard approved by Purchase and Quality |
+| 2 | Modular RFQ and quotation | Purchase | **G3: Commercial Review.** Finance and Purchase review of module costs |
+| 3 | Negotiation and nomination | Purchase | **G4: Nomination.** Finance, Quality, ER and PM signoff |
+| 4 | Post-nomination change control (C0 to C3) | ER or PM raises; Purchase orchestrates | **G5: Change Approval** (by class) |
+| 5 | Vendor price change request (PCR) | Vendor raises; Purchase orchestrates | **G6: Price Approval** (by variance band) |
+
+Stages 4 and 5 are the core of the revised workflow. Stages 0 to 3 keep the existing governance, but digitised and modular.
+
+---
+
+## 5. Modular Quotation Structure
+
+### 5.1 Concept
+
+Each quotation is a set of standard **cost modules**. Each module has:
+- A unique module ID and version.
+- A defined unit of measure and cost driver.
+- A linked commodity index, where applicable.
+- A reference cost, with a validity period.
+- Attributes that determine whether it applies to a given variant.
+
+Modules plug into a variant&#x27;s bill of modules (BoM-M). Adding, removing or swapping a module changes the price only by that module&#x27;s delta.
+
+### 5.2 Module Families
+
+| Module Family | Cost Drivers | Unit Basis | Index Link | Typical Change Trigger |
+|---|---|---|---|---|
+| **F: Feature** | Adaptive beam, DRL pattern, welcome/goodbye animation, auto-levelling, ambient light | Per feature per unit | Electronics (LED drivers, MCU) | New variant, feature add |
+| **D: Design Element** | Bezel finish, light guide pattern, chrome/black-out, lens geometry, surface treatment | Per unit, tooling amortised | Resin, paint, plating metals | Aesthetic redesign |
+| **C: Child Part** | Reflector, housing, lens, PCB, LED module, connector, bracket, heat sink | Per part per unit | Part-specific BoM cost | Part substitution, re-spec |
+| **R: Raw Material** | Resin grade (PC, PMMA), aluminium, copper, LED die | Per kg or per piece | Live commodity index | Index movement, grade change |
+| **P: Process and Conversion** | Moulding cycle, coating, assembly, testing, ageing | Per unit, per cycle | Energy and labour indices | Process change |
+| **T: Tooling** | Moulds, jigs, fixtures | One-time, amortised over volume | None (fixed) | Design change needing new tool |
+| **L: Logistics and Overhead** | Packaging, freight, warranty provision, margin | Per unit | Freight index | Volume or route change |
+
+### 5.3 Pricing Logic
+
+Unit price for a variant:
+
+**P(variant) = Σ over modules [ Base rate × Qty × Index factor ] + Σ tooling amortisation + Margin**
+
+Index factor = Current index ÷ Index at quote baseline. The index factor is applied automatically, which removes most manual price change requests caused by commodity movement.
+
+### 5.4 Plug-and-Play Examples
+
+- **Add a variant:** Attach an F-module (adaptive beam) and a C-module (higher-spec LED). Only the delta is quoted, using the pre-agreed envelope.
+- **Aesthetic redesign:** Swap the D-module (new bezel finish). If the new finish is in the approved library, no new supplier negotiation is needed.
+- **Child part substitution:** Replace a C-module with an alternate supplier&#x27;s qualified part. Quality requalification is triggered automatically.
+
+### 5.5 Governance Rules for Modules
+
+- A **module library** is owned by Purchase, with technical content owned by ER and Quality.
+- Each module is pre-approved with a cost range and a technical envelope. Modules outside the envelope require a C2 or C3 route.
+- Modules must be versioned. Changing a module&#x27;s reference cost triggers a G6 review if it affects live parts.
+
+---
+
+## 6. Change Classification and Flexibility Points
+
+### 6.1 Change Classes
+
+| Class | Description and Examples | Modules Affected | Approvers | Target Turnaround |
+|---|---|---|---|---|
+| **C0: Administrative** | Drawing revision with no form, fit or function impact; labelling; document corrections | None | Purchase (auto-logged) | 2 working days |
+| **C1: In-envelope** | Colour or finish within approved palette; alternate qualified resin grade; index-driven price change | D or R modules within envelope | ER and Purchase (digital); Finance auto-approved if within envelope | 5 working days |
+| **C2: Module-level** | New variant from library; feature add; child part substitution with requalification | F, C, T modules | ER, Quality, Purchase, Finance, PM (parallel) | 10 working days |
+| **C3: Architecture or safety-critical** | New optical architecture; photometric or homologation-relevant change; new supplier required | Multiple or new | Full gate G2 to G4 for affected scope, with CPO sign-off | Per programme plan (typically 25 to 40 working days) |
+
+**Safety-critical flag:** Any change affecting photometric performance, homologation or safety-relevant function is automatically routed to at least C2, and to C3 if it changes the optical architecture. The flag cannot be overridden by the requester.
+
+### 6.2 Flexibility Points
+
+1. **Pre-approved cost and technical envelopes:** Finance and Quality set bands per module family. In-envelope changes do not reopen negotiation.
+2. **Pre-qualified module library:** Alternative suppliers are qualified for common modules in advance, so substitution does not restart sourcing.
+3. **Conditional nomination:** The vendor may receive a conditional nomination with defined open items. This allows tooling release before final signoff, with a hard cut-off date.
+4. **Design freeze windows:** Changes after the freeze date move to the next class up, with explicit PM approval and cost exposure recorded.
+5. **Parallel approvals with SLA clocks:** All approvers for a change act at the same time. Missed SLAs escalate automatically (one level at 50% of SLA elapsed without action, and again at 100%).
+6. **Delegation rules:** Named alternates are set for each approver role to prevent single-point delays.
+7. **Price variance bands for PCRs:**
+   - Within ±2% of the index-linked baseline: auto-approved by Purchase, logged to Finance.
+   - ±2% to ±5%: Finance Controller and Purchase.
+   - Above ±5%: Finance, PM and CPO.
+   These thresholds are placeholders for Finance calibration.
+
+---
+
+## 7. Approval Layers and Decision Gates
+
+| Layer | Role | Scope | Mode |
+|---|---|---|---|
+| L1 Functional | ER, Quality | Technical content, safety, requalification | Digital, parallel |
+| L2 Commercial | Purchase (Senior Manager), Finance Controller | Cost, price variance, nomination value | Digital, parallel |
+| L3 Programme | Program Manager | Timeline, volume, launch impact | Digital; conditional approval permitted |
+| L4 Executive | CPO | C3 changes, variance above ±5%, conditional nominations beyond cut-off | Digital, with escalation pack |
+
+**Decision gate rules**
+- **G1 to G4 (sourcing):** Gate closes only when all required approvers have signed. Signoffs are captured as e-signatures compliant with the IT Act 2000 (Digital Signature Certificate or Aadhaar eSign).
+- **G5 (change):** Gate closes when the class-specific approver set has approved. No change may be released to the supplier without a G5 record.
+- **G6 (price):** Gate closes when the variance-band approvers have approved. Auto-approval is logged, not silent.
+
+---
+
+## 8. Traceability and Governance
+
+- Every change, quote, module version, approval and supplier communication is linked to a **Change ID** and the **Part Number and Programme**.
+- TRSO versions are immutable once locked at G1. Each subsequent version is a new record linked to its parent.
+- Communication trails (email, supplier portal messages, meeting minutes) are captured against the relevant record, not held in personal inboxes.
+- Audit reports can be generated for any part, any programme or any date range, without retrieving physical files.
+- Governance dashboard for Program Managers: open changes by class, gate status, SLA breaches, programme-level delay exposure.
+
+---
+
+## 9. Digital Platform Blueprint (for TechSol)
+
+### 9.1 Core Data Objects
+
+- **Programme**, **Variant**, **Lamp Assembly Part**
+- **TRSO** (versioned; linked to baseline)
+- **Module Library** (module ID, family, version, cost band, technical envelope, index link, qualified suppliers)
+- **Bill of Modules** (variant to module mapping)
+- **Supplier** and **Supplier Evaluation Scorecard**
+- **Quotation** (modular, versioned by module)
+- **Negotiation Record** and **Nomination**
+- **Change Request** (class, impact set, approvals)
+- **Price Change Request** (variance, index factor, approvals)
+- **Approval Task** (role, SLA clock, delegate, status)
+- **Communication Log** and **Document** (attachments, drawings, test reports)
+
+### 9.2 Functional Modules
+
+1. **Module Library Manager:** Create, version and approve modules. Enforce envelopes.
+2. **Quotation Builder:** Assemble quotes from modules. Calculate deltas and index-adjusted prices.
+3. **Change Impact Engine:** Given a change, identify affected modules, parts, variants and suppliers (where-used analysis). Assign the change class automatically from rules, with manual override that requires a reason and approval.
+4. **Workflow and Approval Engine:** Parallel task creation, SLA timers, escalation, delegation, conditional approvals.
+5. **Price Index Engine:** Ingest commodity indices, compute index factors, trigger PCRs when variance exceeds band.
+6. **Gate Manager:** Enforce gate entry and exit criteria; block release to supplier when a gate is open.
+7. **Dashboards and Alerts:** Programme timeline impact, SLA performance, open items by owner, cycle time by class.
+8. **Document and eSign Repository:** Versioned storage, DSC or Aadhaar eSign integration, immutable audit log.
+
+### 9.3 Integrations
+
+- **PLM / engineering drawing system:** TRSO and drawing revisions trigger change records automatically.
+- **ERP:** Part master, BoM, supplier master, purchase orders, cost updates.
+- **Finance costing system:** Module cost bands, variance approvals, budget impact.
+- **Supplier portal:** Quotation submission, PCR submission, document exchange.
+- **Email and collaboration tools:** Capture of approval-relevant communications into the record.
+
+### 9.4 Non-Functional Requirements
+
+- Role-based access control, aligned to the approval layers in Section 7.
+- Immutable audit trail for all approvals, price changes and TRSO versions.
+- Mobile-enabled approvals for Program Managers and executives.
+- API-first design, so future categories and suppliers can be onboarded without redesign.
+- Data retention and residency per company policy.
+
+### 9.5 Suggested Phasing
+
+| Phase | Scope | Outcome |
+|---|---|---|
+| **Phase 1** (first release) | Change control, approval engine, gate manager, audit trail, dashboards | Removes the largest source of delay: re-opening approvals for changes |
+| **Phase 2** | Module library, modular quotation builder, change impact engine | Enables plug-and-play pricing and in-envelope changes |
+| **Phase 3** | Price index engine, supplier portal integration, ERP and PLM automation | Automates PCRs and reduces manual data handling |
+
+Phase 1 can run in parallel with the first module library build, since the approval engine is needed for both.
+
+### 9.6 Success Measures (KPIs)
+
+- Programme timeline extension attributable to post-nomination change: from up to 50% to a target of under 15% within two programme cycles.
+- Share of changes resolved as C0 or C1: baseline to be set in Phase 1; target to be agreed with the CPO.
+- Median cycle time per change class against the targets in Section 6.1.
+- Approval SLA adherence: target 90% or higher.
+- Retrospective audit retrieval time: target same-day.
+
+---
+
+## 10. Open Items and Next Steps
+
+1. **CPO:** Confirm the change classes (Section 6.1), safety-critical routing rule, and L4 escalation scope.
+2. **Finance:** Calibrate variance bands (Section 6.2, item 7) and module cost envelopes.
+3. **Quality and ER:** Define technical envelopes for the first module families and the list of pre-qualified alternates.
+4. **Program Managers:** Confirm design freeze windows per programme and acceptable conditional nomination periods.
+5. **TechSol:** Confirm the Phase 1 scope in Section 9.5 and provide a delivery estimate for a pilot on one headlamp and one tail lamp programme.
+6. **Purchase:** Build the initial module library for the two pilot programmes and run a paper-parallel pilot for one quarter before full digital cutover.
+
+&lt;/deliverable&gt;
+
+&lt;notes&gt;
+Structured for a 2–3 page Word document with tables for executive scanning, plus a technical blueprint section for TechSol. Thresholds, turnaround targets and envelopes are placeholders flagged for calibration by Finance, Quality, ER and Program Managers.
+&lt;/notes&gt;</pre></body></html>

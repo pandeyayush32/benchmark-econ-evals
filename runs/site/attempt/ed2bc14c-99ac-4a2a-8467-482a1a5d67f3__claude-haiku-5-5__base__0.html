@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property, Real Estate, and Community Association Managers attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Property, Real Estate, and Community Association Managers · claude-haiku-5-5 · attempt 0</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.004 · in 795 + cached 0 · out 8288 · 42s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.91 · penalties hit: 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>The deliverable is a Microsoft Word file</td><td class=ok>pass</td><td class=mut>ext: .docx</td></tr>
+<tr><td class=num>+2</td><td>The memo length is between 1 and 2 pages.</td><td class=ok>pass</td><td class=mut>pages_est: 1.5</td></tr>
+<tr><td class=num>+1</td><td>The memo includes a clear subject line or header that indicates purpose</td><td class=ok>pass</td><td class=mut>Re: Tenant Retention Strategy for Summer Renewal Season (Target: +10% Retention in 6 Months)</td></tr>
+<tr><td class=num>+1</td><td>The memo identifies the property as Harborview Flats in Stamford, Connecticut. </td><td class=ok>pass</td><td class=mut>Harborview Flats; &quot;2–3 local Stamford business sponsors&quot;; &quot;Connecticut notice and rent-increase requirements&quot;</td></tr>
+<tr><td class=num>+2</td><td>The memo states the objective to increase the resident retention rate by 10% within the next 6 months.</td><td class=ok>pass</td><td class=mut>Target: 10% relative increase in renewal rate.</td></tr>
+<tr><td class=num>+1</td><td>The memo references at least one on‑site amenity (e.g., resident lounge, indoor/outdoor space, fireplace, gas grills, work‑from‑home zones, front lawn) in recommendations or event ideas.</td><td class=ok>pass</td><td class=mut>Harborview has a lounge, gas grills, work-from-home zones, and a front lawn</td></tr>
+<tr><td class=num>+2</td><td>The memo identifies ‘rent increase’ as one of the top departure reasons</td><td class=ok>pass</td><td class=mut>Top two reasons: Rent (40%) and Lack of Community (25%)</td></tr>
+<tr><td class=num>+2</td><td>The memo identifies &#x27;rent increase&#x27; as a top departure reason and reports it as 9 out of 20 responses (45%).</td><td class=bad>fail</td><td class=mut>Rent increase / affordability | 8 | 40%</td></tr>
+<tr><td class=num>+2</td><td>The memo identifies ‘lack of community/feeling disconnected’ as one of the top departure reasons</td><td class=ok>pass</td><td class=mut>Lack of Community (25%)</td></tr>
+<tr><td class=num>+2</td><td>The memo reports that 5 out of 20 responses (25%) cited ‘lack of community/feeling disconnected’ as a reason for leaving</td><td class=ok>pass</td><td class=mut>Lack of community | 5 | 25%</td></tr>
+<tr><td class=num>+1</td><td>The memo provides a brief interpretation (1–3 sentences each) explaining the implications of the two top reasons.</td><td class=ok>pass</td><td class=mut>Rent is a perceived-value problem, not only a price problem.</td></tr>
+<tr><td class=num>+1</td><td>Category results are presented clearly (e.g., a table or bullet list that shows counts and/or percentages).</td><td class=ok>pass</td><td class=mut>Category | Responses | Share | Representative comments</td></tr>
+<tr><td class=num>+2</td><td>The strategy includes an early‑bird renewal offer sent 90 days before lease end.</td><td class=ok>pass</td><td class=mut>Early Bird | Sent day 90; accept by day 60</td></tr>
+<tr><td class=num>+2</td><td>The 90‑day early‑bird offer includes at least one quantifiable incentive (e.g., rent increase cap, dollar discount, fee waiver, amenity credit, or complimentary service).</td><td class=ok>pass</td><td class=mut>increase capped at 3%; $250 renewal credit applied to first month; renewal admin fee waived</td></tr>
+<tr><td class=num>+1</td><td>The 90‑day early‑bird offer includes a time‑bound acceptance deadline.</td><td class=ok>pass</td><td class=mut>accept by day 60</td></tr>
+<tr><td class=num>+2</td><td>The strategy includes a standard renewal offer sent 60 days before lease end.</td><td class=ok>pass</td><td class=mut>Standard | Sent day 60 (updated renewal letter)</td></tr>
+<tr><td class=num>+2</td><td>The 60‑day standard offer includes at least one quantifiable term (e.g., rent increase cap/range, incentive value, or lease‑term options).</td><td class=ok>pass</td><td class=mut>12-month term at ~4.5% increase; choice of one concession: $150 utility or account credit</td></tr>
+<tr><td class=num>+1</td><td>The memo clearly differentiates the 90‑day and 60‑day offers by at least one term other than timing (e.g., different cap, discount, or term options).</td><td class=ok>pass</td><td class=mut>3% cap vs ~4.5% increase with concession choice</td></tr>
+<tr><td class=num>+2</td><td>The strategy offers a month‑to‑month tenancy option with a rent premium</td><td class=ok>pass</td><td class=mut>5% premium over Standard rate</td></tr>
+<tr><td class=num>+1</td><td>The memo explains how the proposed plan goes beyond a one‑size‑fits‑all approach.</td><td class=ok>pass</td><td class=mut>Instead of a blanket giveaway, carpet cleaning becomes one option within the Standard tier.</td></tr>
+<tr><td class=num>+1</td><td>The 90-day early-bird offer includes a clearly better value than the 60-day offer (e.g., lower increase, larger credit, fee waiver, or better term options).</td><td class=ok>pass</td><td class=mut>increase capped at 3%; $250 renewal credit ... fee waived</td></tr>
+<tr><td class=num>+1</td><td>The 60-day offer provides a clear renewal option with defined terms (and is less generous than the 90-day offer).</td><td class=ok>pass</td><td class=mut>12-month term at ~4.5% increase; choice of one concession</td></tr>
+<tr><td class=num>+2</td><td>The communication plan outlines touchpoints at 90, 60, and 30 days prior to lease end.</td><td class=ok>pass</td><td class=mut>90-Day Early Bird | Day 90 ... 60-Day Standard Offer | Day 60 ... 30-Day Check-In | Day 30</td></tr>
+<tr><td class=num>+1</td><td>The 90‑day renewal notification draft includes a subject line and covers: offer terms/incentive, timing/deadline, and a clear call‑to‑action.</td><td class=ok>pass</td><td class=mut>&quot;Lock in your rate early: Harborview renewal for Apt. [#]&quot;; &quot;Sign by [day 60 date] to lock in a 3% increase and a $250 credit.&quot;</td></tr>
+<tr><td class=num>+1</td><td>The 60‑day renewal notification draft includes a subject line and covers: offer terms/incentive, timing/deadline, and a clear call‑to‑action.</td><td class=ok>pass</td><td class=mut>&quot;Your renewal options for Apt. [#] are inside&quot; ... Here is your 12-month offer, plus your concession choice. Call to schedule a 10-minute signing appointment.</td></tr>
+<tr><td class=num>+1</td><td>The 30‑day renewal notification draft includes a subject line and covers: offer terms/incentive, timing/deadline, and a clear call‑to‑action.</td><td class=bad>fail</td><td class=mut>&quot;Quick check-in before your lease ends on [date]&quot; ... Did you have questions about renewing?</td></tr>
+<tr><td class=num>+1</td><td>The 90‑day draft highlights at least one benefit of renewing early (e.g., lower increase, incentive, or more term options).</td><td class=ok>pass</td><td class=mut>Lock in your rate early and receive a $250 credit.</td></tr>
+<tr><td class=num>+1</td><td>At least one draft email mentions that month‑to‑month tenancy will incur a rent premium.</td><td class=ok>pass</td><td class=mut>Month-to-month premium begins at lease end if unsigned.</td></tr>
+<tr><td class=num>+1</td><td>Email drafts use a polite, professional, resident‑friendly tone.</td><td class=ok>pass</td><td class=mut>Because you have been part of the Harborview community, we are offering you the first look at renewal terms.</td></tr>
+<tr><td class=num>+2</td><td>The strategy proposes two resident events to be hosted in the next quarter.</td><td class=ok>pass</td><td class=mut>Initiative 1: Harborview Front Lawn Summer Cookout; Initiative 2: Lounge Happy Hour Series</td></tr>
+<tr><td class=num>+1</td><td>For each proposed event, the memo identifies at least one cost‑control or cost‑offset tactic (e.g., sponsorships, partnerships, or use of in‑house resources).</td><td class=bad>fail</td><td class=mut>Cost: Estimated $150–$200 per session (snacks and beverages).</td></tr>
+<tr><td class=num>+1</td><td>For each proposed event, the memo states the intended retention outcome (e.g., community‑building or addressing a top departure reason).</td><td class=ok>pass</td><td class=mut>Goal: Introduce residents to neighbors who have never met.</td></tr>
+<tr><td class=num>+1</td><td>At least one event leverages an on‑site amenity (e.g., lounge, grills, front lawn, or work‑from‑home zones).</td><td class=ok>pass</td><td class=mut>One afternoon event on the front lawn ... Gas grills, lawn games</td></tr>
+<tr><td class=num>+1</td><td>The plan suggests using vendors for events where residents can pay the vendor directly (to offset costs).</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>Event concepts encourage socializing or face‑to‑face interaction among residents.</td><td class=ok>pass</td><td class=mut>&quot;bring a neighbor&quot; invitation; volunteer resident ambassadors to host and welcome new residents</td></tr>
+<tr><td class=num>+5</td><td>Overall formatting and style of the deliverable</td><td class=ok>pass</td><td class=mut>MEMORANDUM header with numbered sections, tables for categories, tiers, and communication plan</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>ed2bc14c-99ac-4a2a-8467-482a1a5d67f3__claude-haiku-5-5__base__0__0__Tenant_Retention_Strategy_Memo.docx</b> <span class=mut>{&quot;ext&quot;: &quot;.docx&quot;, &quot;bytes&quot;: 40520, &quot;words&quot;: 691, &quot;pages_est&quot;: 1.5, &quot;chars&quot;: 6886}</span></div><pre>MEMORANDUM
+To: Ownership and Asset Management, Harborview Flats From: Property Manager, Harborview Flats Date: [Insert date] Re: Tenant Retention Strategy for Summer Renewal Season (Target: +10% Retention in 6 Months)
+---
+1. Departure Reasons (Exit Survey, 20 Responses)
+Each response was coded to one primary reason.
+Top two reasons: Rent (40%) and Lack of Community (25%), together 65% of exits.
+Rent is a perceived-value problem, not only a price problem. Residents react to the size of the increase (9%, &quot;$300+&quot;, &quot;$3,200&quot;) and to the lack of any choice or negotiation. The phrase &quot;final straw&quot; shows the increase was often the last trigger after smaller frustrations had built up. Residents are willing to pay for value but not for a take-it-or-leave-it offer.
+Community is an unused amenity advantage. Harborview has a lounge, gas grills, work-from-home zones, and a front lawn, yet residents describe the building as impersonal. Amenities without social use do not create loyalty. Neighbor relationships raise the cost of moving, so building them is a retention lever.
+Controllable exits: 17 of 20 (85%) cite reasons we can influence. Relocation (15%) is largely outside our control.
+Data note: Response 20 cites a $3,200/month renewal offer, which is far above typical rent for this property. Verify against the rent roll before using it in any internal or external material.
+---
+2. Tiered Renewal Offer Structure
+Illustration uses a $2,000 current rent. Final rates must be checked against local comparables and reviewed by counsel for Connecticut notice and rent-increase requirements.
+Rationale: The Early Bird rewards decisiveness and reduces the vacancy risk that drives make-ready and lost-rent costs. The Standard tier moves the increase below the 9% that drove exits. The concession menu addresses the &quot;no negotiation&quot; complaint without open-ended bargaining. The month-to-month premium prices vacancy risk fairly.
+Carpet cleaning: Instead of a blanket giveaway, carpet cleaning becomes one option within the Standard tier. This keeps the cost (estimated $150–$200 per unit) targeted to residents who choose it.
+---
+3. Communication Plan
+Sample 90-day body line: &quot;Because you have been part of the Harborview community, we are offering you the first look at renewal terms. Sign by [day 60 date] to lock in a 3% increase and a $250 credit.&quot;
+Sample 30-day body line: &quot;We would value two minutes of your feedback. If you are planning to move, please remember that our lease requires 30 days&#x27; written notice to vacate, and we are glad to help with that process.&quot;
+Departing residents: Ask for a brief exit reason at move-out (using the same five categories) so the data continues to improve.
+---
+4. Community Engagement Initiatives (Next Quarter)
+Initiative 1: Harborview Front Lawn Summer Cookout
+Format: One afternoon event on the front lawn near the outdoor parking lot. Gas grills, lawn games, and a &quot;bring a neighbor&quot; invitation.
+Cost: Estimated $400–$800 net after 2–3 local Stamford business sponsors provide food, drinks, or prizes.
+Goal: Introduce residents to neighbors who have never met.
+Initiative 2: Lounge Happy Hour Series with Resident Ambassadors
+Format: Biweekly happy hour in the lounge, with a &quot;Coworking Coffee&quot; morning in the work-from-home zone. Recruit 4–6 volunteer resident ambassadors to host and welcome new residents.
+Cost: Estimated $150–$200 per session (snacks and beverages).
+Goal: Give quieter residents a low-pressure way to connect. Ambassadors can also greet new residents, addressing the &quot;nobody says hi&quot; complaint.
+Supporting action: Maintenance response standard. Adopt a 24-hour response for leaks and toilets, and 48-hour response for other requests, with completion targeted within 5 business days. Three exits cited slow repairs, and this change costs little.
+---
+5. Measuring Success (6-Month Target)
+Target: 10% relative increase in renewal rate. Example: a 50% baseline becomes 55%. *Baseline must be confirmed against the current rent roll.*
+Track monthly: Renewal rate by tier, Early Bird acceptance rate, month-to-month conversion rate, event attendance, repeat attendees, maintenance response times, and exit reasons.
+Review point: Day 90 of the program, with adjustments to the concession menu and event format.
+Budget summary: Events and maintenance standards total roughly $1,500–$3,000 over the quarter, versus an estimated $15,000–$20,000 for a blanket carpet-cleaning giveaway across renewals. The tiered approach targets spending where it addresses the top exit reasons.
+
+Category | Responses | Share | Representative comments
+Rent increase / affordability | 8 | 40% | &quot;My rent went up by over $300&quot;; &quot;No negotiation allowed, just take it or leave it&quot;
+Lack of community | 5 | 25% | &quot;Nobody even says hi in the elevator&quot;; &quot;It feels like a commercial apartment but no community&quot;
+Relocation / life event | 3 | 15% | &quot;My company is transferring me to Chicago&quot;; &quot;We are moving to our first house!&quot;
+Maintenance responsiveness | 3 | 15% | &quot;A leaky faucet was reported Monday and wasn&#x27;t fixed until Friday&quot;
+Amenity / value gap | 1 | 5% | &quot;For what we&#x27;d be paying, we could get a place with a pool&quot;
+
+Tier | Timing | Offer | Illustrative rent | Purpose
+Early Bird | Sent day 90; accept by day 60 | 12-month term; increase capped at 3%; $250 renewal credit applied to first month; renewal admin fee waived | $2,060/mo (+$250 one-time credit) | Lock in renewals early, reduce vacancy and turn costs
+Standard | Sent day 60 (updated renewal letter) | 12-month term at ~4.5% increase; choice of one concession: $150 utility or account credit, complimentary carpet cleaning, or reserved lounge or grill booking package | $2,090/mo | Replace &quot;take it or leave it&quot; with structured options that address the rent complaint
+Month-to-Month Premium | If unsigned by day 30 or after lease end | 5% premium over Standard rate; tenant may convert to a 12-month lease at any time, and premium ends on conversion | $2,195/mo | Motivate signing while keeping flexibility for tenants who may move
+
+Touchpoint | Timing | Channel | Key message | Draft subject line
+90-Day Early Bird | Day 90 | Email and text, with a door notice | Thank you for being a resident. Lock in your rate early and receive a $250 credit. Offer deadline is day 60. | &quot;Lock in your rate early: Harborview renewal for Apt. [#]&quot;
+60-Day Standard Offer | Day 60 | Mailed updated renewal letter and email | Here is your 12-month offer, plus your concession choice. Call to schedule a 10-minute signing appointment. We want to hear your concerns. | &quot;Your renewal options for Apt. [#] are inside&quot;
+30-Day Check-In | Day 30 | Personal phone call, then email | Did you have questions about renewing? Here is what we are working to improve, including maintenance response times. Month-to-month premium begins at lease end if unsigned. | &quot;Quick check-in before your lease ends on [date]&quot;</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Tenant_Retention_Strategy_Memo.docx&quot; type=&quot;docx&quot;&gt;
+
+# MEMORANDUM
+
+**To:** Ownership and Asset Management, Harborview Flats
+**From:** Property Manager, Harborview Flats
+**Date:** [Insert date]
+**Re:** Tenant Retention Strategy for Summer Renewal Season (Target: +10% Retention in 6 Months)
+
+---
+
+## 1. Departure Reasons (Exit Survey, 20 Responses)
+
+Each response was coded to one primary reason.
+
+| Category | Responses | Share | Representative comments |
+|---|---|---|---|
+| **Rent increase / affordability** | 8 | 40% | &quot;My rent went up by over $300&quot;; &quot;No negotiation allowed, just take it or leave it&quot; |
+| **Lack of community** | 5 | 25% | &quot;Nobody even says hi in the elevator&quot;; &quot;It feels like a commercial apartment but no community&quot; |
+| **Relocation / life event** | 3 | 15% | &quot;My company is transferring me to Chicago&quot;; &quot;We are moving to our first house!&quot; |
+| **Maintenance responsiveness** | 3 | 15% | &quot;A leaky faucet was reported Monday and wasn&#x27;t fixed until Friday&quot; |
+| **Amenity / value gap** | 1 | 5% | &quot;For what we&#x27;d be paying, we could get a place with a pool&quot; |
+
+**Top two reasons: Rent (40%) and Lack of Community (25%), together 65% of exits.**
+
+- **Rent is a perceived-value problem, not only a price problem.** Residents react to the size of the increase (9%, &quot;$300+&quot;, &quot;$3,200&quot;) and to the lack of any choice or negotiation. The phrase &quot;final straw&quot; shows the increase was often the last trigger after smaller frustrations had built up. Residents are willing to pay for value but not for a take-it-or-leave-it offer.
+- **Community is an unused amenity advantage.** Harborview has a lounge, gas grills, work-from-home zones, and a front lawn, yet residents describe the building as impersonal. Amenities without social use do not create loyalty. Neighbor relationships raise the cost of moving, so building them is a retention lever.
+
+**Controllable exits:** 17 of 20 (85%) cite reasons we can influence. Relocation (15%) is largely outside our control.
+
+**Data note:** Response 20 cites a $3,200/month renewal offer, which is far above typical rent for this property. Verify against the rent roll before using it in any internal or external material.
+
+---
+
+## 2. Tiered Renewal Offer Structure
+
+Illustration uses a $2,000 current rent. Final rates must be checked against local comparables and reviewed by counsel for Connecticut notice and rent-increase requirements.
+
+| Tier | Timing | Offer | Illustrative rent | Purpose |
+|---|---|---|---|---|
+| **Early Bird** | Sent day 90; accept by day 60 | 12-month term; increase capped at **3%**; **$250 renewal credit** applied to first month; renewal admin fee waived | $2,060/mo (+$250 one-time credit) | Lock in renewals early, reduce vacancy and turn costs |
+| **Standard** | Sent day 60 (updated renewal letter) | 12-month term at **~4.5%** increase; choice of one concession: $150 utility or account credit, complimentary carpet cleaning, or reserved lounge or grill booking package | $2,090/mo | Replace &quot;take it or leave it&quot; with structured options that address the rent complaint |
+| **Month-to-Month Premium** | If unsigned by day 30 or after lease end | **5% premium** over Standard rate; tenant may convert to a 12-month lease at any time, and premium ends on conversion | $2,195/mo | Motivate signing while keeping flexibility for tenants who may move |
+
+**Rationale:** The Early Bird rewards decisiveness and reduces the vacancy risk that drives make-ready and lost-rent costs. The Standard tier moves the increase below the 9% that drove exits. The concession menu addresses the &quot;no negotiation&quot; complaint without open-ended bargaining. The month-to-month premium prices vacancy risk fairly.
+
+**Carpet cleaning:** Instead of a blanket giveaway, carpet cleaning becomes one option within the Standard tier. This keeps the cost (estimated $150–$200 per unit) targeted to residents who choose it.
+
+---
+
+## 3. Communication Plan
+
+| Touchpoint | Timing | Channel | Key message | Draft subject line |
+|---|---|---|---|---|
+| **90-Day Early Bird** | Day 90 | Email and text, with a door notice | Thank you for being a resident. Lock in your rate early and receive a $250 credit. Offer deadline is day 60. | &quot;Lock in your rate early: Harborview renewal for Apt. [#]&quot; |
+| **60-Day Standard Offer** | Day 60 | Mailed updated renewal letter and email | Here is your 12-month offer, plus your concession choice. Call to schedule a 10-minute signing appointment. We want to hear your concerns. | &quot;Your renewal options for Apt. [#] are inside&quot; |
+| **30-Day Check-In** | Day 30 | Personal phone call, then email | Did you have questions about renewing? Here is what we are working to improve, including maintenance response times. Month-to-month premium begins at lease end if unsigned. | &quot;Quick check-in before your lease ends on [date]&quot; |
+
+**Sample 90-day body line:** &quot;Because you have been part of the Harborview community, we are offering you the first look at renewal terms. Sign by [day 60 date] to lock in a 3% increase and a $250 credit.&quot;
+
+**Sample 30-day body line:** &quot;We would value two minutes of your feedback. If you are planning to move, please remember that our lease requires 30 days&#x27; written notice to vacate, and we are glad to help with that process.&quot;
+
+**Departing residents:** Ask for a brief exit reason at move-out (using the same five categories) so the data continues to improve.
+
+---
+
+## 4. Community Engagement Initiatives (Next Quarter)
+
+**Initiative 1: Harborview Front Lawn Summer Cookout**
+- **Format:** One afternoon event on the front lawn near the outdoor parking lot. Gas grills, lawn games, and a &quot;bring a neighbor&quot; invitation.
+- **Cost:** Estimated $400–$800 net after 2–3 local Stamford business sponsors provide food, drinks, or prizes.
+- **Goal:** Introduce residents to neighbors who have never met.
+
+**Initiative 2: Lounge Happy Hour Series with Resident Ambassadors**
+- **Format:** Biweekly happy hour in the lounge, with a &quot;Coworking Coffee&quot; morning in the work-from-home zone. Recruit 4–6 volunteer resident ambassadors to host and welcome new residents.
+- **Cost:** Estimated $150–$200 per session (snacks and beverages).
+- **Goal:** Give quieter residents a low-pressure way to connect. Ambassadors can also greet new residents, addressing the &quot;nobody says hi&quot; complaint.
+
+**Supporting action: Maintenance response standard.** Adopt a 24-hour response for leaks and toilets, and 48-hour response for other requests, with completion targeted within 5 business days. Three exits cited slow repairs, and this change costs little.
+
+---
+
+## 5. Measuring Success (6-Month Target)
+
+- **Target:** 10% relative increase in renewal rate. Example: a 50% baseline becomes 55%. *Baseline must be confirmed against the current rent roll.*
+- **Track monthly:** Renewal rate by tier, Early Bird acceptance rate, month-to-month conversion rate, event attendance, repeat attendees, maintenance response times, and exit reasons.
+- **Review point:** Day 90 of the program, with adjustments to the concession menu and event format.
+
+**Budget summary:** Events and maintenance standards total roughly $1,500–$3,000 over the quarter, versus an estimated $15,000–$20,000 for a blanket carpet-cleaning giveaway across renewals. The tiered approach targets spending where it addresses the top exit reasons.
+
+&lt;/deliverable&gt;
+
+&lt;notes&gt;
+Assumptions: Retention target interpreted as a 10% relative increase. The $2,000 base rent is illustrative. Exit survey coding is based on each respondent&#x27;s primary reason. Connecticut legal notice periods and rent-increase rules should be confirmed with counsel before implementation.
+&lt;/notes&gt;</pre></body></html>

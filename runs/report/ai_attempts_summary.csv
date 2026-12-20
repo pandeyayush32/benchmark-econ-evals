@@ -1,0 +1,9 @@
+task,model,attempts,ok,api_cost_mean,api_cost_total,minutes_mean,grader_share_mean,grader_pass,reps_unanimous
+A_orchestra_labor_cost,claude-fable-5-1,8,0,3.2318575,25.85486,9.865133333333334,0.0,0,1.0
+A_orchestra_labor_cost,claude-haiku-5-5,8,0,0.03205649,0.25645192,4.362102083333334,0.0,0,1.0
+A_orchestra_labor_cost,claude-opus-5-5,8,0,1.292743,10.341944,8.352545833333334,0.0,0,1.0
+A_orchestra_labor_cost,claude-sonnet-5-5,8,4,0.569833575,4.5586686,5.321235416666667,0.42943548387096775,4,0.875
+B_capital_budgeting,claude-fable-5-1,8,8,0.82765375,6.62123,3.780297916666667,0.8678728070175439,8,1.0
+B_capital_budgeting,claude-haiku-5-5,8,8,0.012832025,0.1026562,1.7204333333333333,0.8037280701754386,4,0.25
+B_capital_budgeting,claude-opus-5-5,8,8,0.4680655,3.744524,3.641475,0.8031798245614036,4,0.5
+B_capital_budgeting,claude-sonnet-5-5,8,8,0.143978,1.151824,1.8492520833333332,0.8601973684210527,7,1.0

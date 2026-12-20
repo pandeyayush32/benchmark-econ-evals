@@ -1,0 +1,589 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Managers attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Financial Managers · claude-haiku-5-5 · attempt 5</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.052 · in 337 + cached 0 · out 103250 · 405s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Deliverable</h2>
+<div class=card><b>b39a5aa7-cd1b-47ad-b249-90afd22f8f21__claude-haiku-5-5__out128k__5__0__Renaissance_Orchestra_CBA_Compensation_Model.xlsx</b> <span class=mut>{&quot;ext&quot;: &quot;.xlsx&quot;, &quot;bytes&quot;: 21739, &quot;sheets&quot;: [&quot;README&quot;, &quot;Summary_CY&quot;, &quot;Projections&quot;, &quot;Inputs&quot;, &quot;Calc_Drivers&quot;, &quot;Calc_Timing&quot;, &quot;Calc_Agg&quot;, &quot;Roster&quot;], &quot;chars&quot;: 11727}</span></div><pre>### Sheet: README
+Topic,Detail
+Purpose,&quot;Full cost of musician compensation under the new CBA for the current calendar year (by pay type and quarter), plus Year +1 and Year +2 projections driven by editable inputs.&quot;
+How to use,Change blue input cells on the Inputs tab only. Summary_CY shows the current year by type and quarter. Projections shows Year +1 and Year +2 by quarter with Y/Y growth. Calc_ tabs and Roster hold all calculations and data.
+Sheet map,&quot;Summary_CY | Projections | Inputs (all drivers) | Calc_Drivers (annual roster-level rates) | Calc_Timing (weeks, media weeks by quarter) | Calc_Agg (quarterly build, cumulative payroll tax, checks) | Roster (headcount data as provided)&quot;
+Pay structure,&quot;Weekly pay = MWS ($2,395) + titled pay (Principal 20%, Associate 10%, Assistant 10% of MWS) + net overscale + seniority pay. Media Exploitation Fee ($30/wk) is paid for the first 39 weeks of the year. Weekly items are paid 13 weeks per quarter (Inputs rows 4-7).&quot;
+Titled pay vs. stated overscale,&quot;Where the roster note says the figure reflects total pay including Principal Pay (16 lines, flag Y on Roster), the stated overscale is the total extra pay, so net overscale = stated less titled pay. This avoids double counting. For all other lines, titled pay is added on top of stated overscale.&quot;
+Seniority,Tranche is set by roster years of service plus the years-added driver (Inputs row 11; +1 per projected year). Musicians under 5 years receive no seniority pay. Tranche floors and ceilings are on Inputs columns F-G.
+Payroll tax,&quot;Tiered on annual compensation per musician (including media fee): 14.65% on the first $7,000, 7.65% up to $119,741, and 1.45% above that. Quarterly tax is the change in cumulative tax year-to-date, so tax is front-loaded in Q1 as tiers are reached. Method: because every musician&#x27;s annual pay exceeds $119,741 (MWS alone is $124,540 per year), the tiered tax is linear across the roster and annual totals are exact when computed on the average musician. Quarterly timing is an approximation for the few highest-paid musicians whose cumulative pay crosses $119,741 during Q3. The full-year figure is not affected.&quot;
+Projection drivers,&quot;Year +1 and Year +2 apply % changes entered on Inputs rows 30-33 to MWS, media fee, seniority rates and net overscale. Titled-pay %, weeks per quarter, media weeks, tax parameters, headcount factor and service years are entered directly for each year.&quot;
+Headcount scaling,&quot;The headcount scaling factor (Inputs row 10) scales all dollars uniformly, equivalent to adding or removing musicians with the roster&#x27;s average pay mix. Use 1.00 for the roster as provided.&quot;
+Key assumptions,&quot;(1) Calendar year 2025 is a placeholder; change Inputs!B2 to the actual year. (2) 52 pay weeks split 13/13/13/13. (3) Media fee weeks run from the first week of January. (4) Stated overscale is paid in all 52 weeks. (5) Compensation is taxable wages; no pre-tax deductions, benefits, pension or employer costs beyond the payroll tax defined in the CBA. (6) Seniority is measured at the start of each season. (7) Titled-pay % applies to MWS in each year.&quot;
+Data flags for review,&quot;Employee #65 has no title, overscale or service years and is carried at MWS only. Employee #35 has no service years (treated as 0). Titled employees #10, #24, #27, #47, #48 and #88 have no overscale (treated as 0). Employee #99 overscale is $753.46, a non-round figure to confirm. Employee #103 has zero overscale.&quot;
+Checks,Calc_Agg rows 47-49 reconcile each year&#x27;s full-year total to its components (should be 0). Inputs row 8 should equal 52 weeks.
+
+### Sheet: Summary_CY
+Compensation type (current calendar year),Q1,Q2,Q3,Q4,Full year,% of total
+Minimum weekly scale (MWS),,,,,,
+Overscale (net of titled pay),,,,,,
+Titled / principal pay,,,,,,
+Media Exploitation Fee,,,,,,
+Seniority pay,,,,,,
+Gross compensation (subtotal),,,,,,
+Payroll tax (tiered),,,,,,
+Total compensation cost,,,,,,
+Weeks in quarter,,,,,,
+Effective headcount (roster x scaling factor),,,,,,
+Total cost per musician,,,,,,
+
+### Sheet: Projections
+Line item,Q1,Q2,Q3,Q4,Full year,Y/Y % Q1,Y/Y % Q2,Y/Y % Q3,Y/Y % Q4,Y/Y % FY
+Minimum weekly scale (MWS),,,,,,,,,,
+Overscale (net of titled pay),,,,,,,,,,
+Titled / principal pay,,,,,,,,,,
+Media Exploitation Fee,,,,,,,,,,
+Seniority pay,,,,,,,,,,
+Gross compensation (subtotal),,,,,,,,,,
+Payroll tax (tiered),,,,,,,,,,
+Total compensation cost,,,,,,,,,,
+Minimum weekly scale (MWS),,,,,,,,,,
+Overscale (net of titled pay),,,,,,,,,,
+Titled / principal pay,,,,,,,,,,
+Media Exploitation Fee,,,,,,,,,,
+Seniority pay,,,,,,,,,,
+Gross compensation (subtotal),,,,,,,,,,
+Payroll tax (tiered),,,,,,,,,,
+Total compensation cost,,,,,,,,,,
+Minimum weekly scale (MWS),,,,,,,,,,
+Overscale (net of titled pay),,,,,,,,,,
+Titled / principal pay,,,,,,,,,,
+Media Exploitation Fee,,,,,,,,,,
+Seniority pay,,,,,,,,,,
+Gross compensation (subtotal),,,,,,,,,,
+Payroll tax (tiered),,,,,,,,,,
+Total compensation cost,,,,,,,,,,
+KEY DRIVERS (linked from Inputs),CY,Year +1,Year +2,,,,,,,
+MWS $/week,,,,,,,,,,
+Principal pay % of MWS,,,,,,,,,,
+Media Exploitation Fee $/week,,,,,,,,,,
+Media Exploitation weeks,,,,,,,,,,
+Seniority 5-9 yrs $/week,,,,,,,,,,
+Headcount scaling factor,,,,,,,,,,
+FICA withholding limit $ (tier 2 ceiling),,,,,,,,,,
+
+### Sheet: Inputs
+Driver,Base year (CY),Year +1,Year +2,Notes / source,Seniority floor (yrs),Seniority ceiling (yrs)
+Calendar year,2025,,,Current calendar year (placeholder - update to roll the model),,
+TIMING &amp; VOLUME,,,,,,
+Weeks in Q1,13,13,13,Pay weeks per quarter (52-week year),,
+Weeks in Q2,13,13,13,,,
+Weeks in Q3,13,13,13,,,
+Weeks in Q4,13,13,13,,,
+Total weeks in year,,,,Check: should equal 52,,
+Media Exploitation weeks (consecutive from 1 Jan),39,39,39,Per CBA: fee paid for 39 consecutive weeks from start of year,,
+Headcount scaling factor,1,1,1,1.00 = roster as provided; scales all $ uniformly,,
+Years of service added vs. roster,0,1,2,Cumulative years added to roster service (drives seniority step-ups),,
+CONTRACT RATES,,,,,,
+Minimum Weekly Scale (MWS) $/wk,2395,,,Year +1/+2 = prior year x (1 + % change in row 30),,
+Principal,0.2,0.2,0.2,Titled pay as % of MWS (label must match Roster titles exactly),,
+Associate Principal,0.1,0.1,0.1,Titled pay as % of MWS,,
+Assistant Principal,0.1,0.1,0.1,Titled pay as % of MWS,,
+Media Exploitation Fee $/wk,30,,,Year +1/+2 = prior year x (1 + % change in row 31),,
+Seniority 5-9 yrs $/wk,50,,,Year +1/+2 = prior year x (1 + % change in row 32),5,
+Seniority 10-14 yrs $/wk,60,,,,10,
+Seniority 15-19 yrs $/wk,70,,,,15,
+Seniority 20-24 yrs $/wk,80,,,,20,
+Seniority 25+ yrs $/wk,90,,,,25,999
+&quot;PAYROLL TAX (annual, per musician)&quot;,,,,,,
+Tier 1 rate,0.1465,0.1465,0.1465,Applied to compensation up to the tier 1 ceiling,,
+Tier 1 ceiling $ (annual),7000,7000,7000,,,
+Tier 2 rate,0.0765,0.0765,0.0765,Applied between tier 1 ceiling and FICA limit,,
+Tier 2 ceiling $ (FICA withholding limit),119741,119741,119741,,,
+Tier 3 rate (above ceiling),0.0145,0.0145,0.0145,,,
+YEAR-OVER-YEAR CHANGE INPUTS (enter %),,,,,,
+MWS % change,,0,0,Applied to MWS,,
+Media fee % change,,0,0,Applied to Media Exploitation Fee,,
+Seniority rates % change (all tranches),,0,0,Applied to all seniority tranches,,
+Net overscale % change,,0,0,Applied to roster overscale net of titled pay,,
+Net overscale index vs CY (calc),1,,,Calculated,,
+
+### Sheet: Calc_Drivers
+&quot;Driver (roster level, per year)&quot;,CY (base),Year +1,Year +2
+Headcount on roster,,,
+Effective headcount (x scaling factor),,,
+MWS $/week,,,
+Titled pay weighting (headcount x titled %),,,
+Titled / principal pay $/week (roster),,,
+&quot;Net overscale at CY rates $/week (roster, excl. titled pay)&quot;,,,
+Overscale index vs CY,,,
+Net overscale $/week (roster),,,
+Seniority pay $/week (roster),,,
+&quot;Weekly base comp, roster (MWS + titled + overscale + seniority)&quot;,,,
+Media Exploitation Fee $/week,,,
+
+### Sheet: Calc_Timing
+Item,CY Q1,CY Q2,CY Q3,CY Q4,Y+1 Q1,Y+1 Q2,Y+1 Q3,Y+1 Q4,Y+2 Q1,Y+2 Q2,Y+2 Q3,Y+2 Q4
+Weeks in quarter,,,,,,,,,,,,
+Cumulative weeks,,,,,,,,,,,,
+Media Exploitation weeks in quarter,,,,,,,,,,,,
+Cumulative media weeks,,,,,,,,,,,,
+
+### Sheet: Calc_Agg
+Line item,Q1,Q2,Q3,Q4,Full year
+CURRENT YEAR (CY) - base contract,,,,,
+Weeks in quarter,,,,,
+Effective headcount (roster x scaling factor),,,,,
+Minimum weekly scale (MWS),,,,,
+Titled / principal pay,,,,,
+Overscale (net of titled pay),,,,,
+Seniority pay,,,,,
+Media Exploitation Fee,,,,,
+Gross compensation,,,,,
+Cumulative gross YTD,,,,,
+Cumulative gross per effective musician,,,,,
+Cumulative payroll tax YTD (tiered),,,,,
+Payroll tax (quarter),,,,,
+Total compensation cost,,,,,
+YEAR +1 - projected,,,,,
+Weeks in quarter,,,,,
+Effective headcount (roster x scaling factor),,,,,
+Minimum weekly scale (MWS),,,,,
+Titled / principal pay,,,,,
+Overscale (net of titled pay),,,,,
+Seniority pay,,,,,
+Media Exploitation Fee,,,,,
+Gross compensation,,,,,
+Cumulative gross YTD,,,,,
+Cumulative gross per effective musician,,,,,
+Cumulative payroll tax YTD (tiered),,,,,
+Payroll tax (quarter),,,,,
+Total compensation cost,,,,,
+YEAR +2 - projected,,,,,
+Weeks in quarter,,,,,
+Effective headcount (roster x scaling factor),,,,,
+Minimum weekly scale (MWS),,,,,
+Titled / principal pay,,,,,
+Overscale (net of titled pay),,,,,
+Seniority pay,,,,,
+Media Exploitation Fee,,,,,
+Gross compensation,,,,,
+Cumulative gross YTD,,,,,
+Cumulative gross per effective musician,,,,,
+Cumulative payroll tax YTD (tiered),,,,,
+Payroll tax (quarter),,,,,
+Total compensation cost,,,,,
+Check CY: total less components (should be 0),,,,,
+Check Year +1: total less components (should be 0),,,,,
+Check Year +2: total less components (should be 0),,,,,
+
+### Sheet: Roster
+Employee #,Titled position,Overscale stated ($/wk),Years of service,Reflects total incl. principal pay (Y/N)
+1,Principal,300,0,N
+2,,0,8,N
+3,Principal,500,12,N
+4,,50,36,N
+5,Associate Principal,350,24,Y
+6,Principal,1500,13,N
+7,Principal,1400,7,N
+8,Principal,700,9,N
+9,,40,22,N
+10,Associate Principal,0,34,N
+11,,150,25,N
+12,,50,34,N
+13,Associate Principal,350,8,N
+14,Associate Principal,650,5,N
+15,,30,23,N
+16,,0,5,N
+17,,20,12,N
+18,,0,12,N
+19,,60,0,N
+20,Associate Principal,300,30,Y
+21,,40,32,N
+22,Principal,800,6,N
+23,,400,7,N
+24,Assistant Principal,0,32,N
+25,,20,13,N
+26,,60,39,N
+27,Assistant Principal,0,0,N
+28,,240,33,N
+29,Assistant Principal,0,39,N
+30,,60,22,N
+31,Associate Principal,775,2,Y
+32,,90,23,N
+33,,60,32,N
+34,,40,36,N
+35,,30,0,N
+36,,50,36,N
+37,,300,32,N
+38,Principal,700,37,N
+39,,70,41,N
+40,,94,40,N
+41,Principal,600,1,Y
+42,Principal,1500,6,Y
+43,,20,9,N
+44,,35,16,N
+45,Principal,1500,15,N
+46,,20,3,N
+47,Assistant Principal,0,6,N
+48,Principal,0,44,N
+49,,30,5,N
+50,,20,38,N
+51,,40,18,N
+52,,90,16,N
+53,,60,21,N
+54,,35,24,N
+55,,40,25,N
+56,Associate Principal,400,21,N
+57,,75,24,N
+58,,20,11,N
+59,,40,33,N
+60,,50,33,N
+61,Associate Principal,450,30,N
+62,,50,25,N
+63,,80,27,N
+64,,50,30,N
+65,,0,0,N
+66,,65,17,N
+67,,20,16,N
+68,Principal,1400,37,Y
+69,,550,19,N
+70,Principal,1300,10,Y
+71,,50,32,N
+72,,150,23,N
+73,Principal,600,33,Y
+74,,75,30,N
+75,Associate Principal,350,26,Y
+76,,60,40,N
+77,,50,25,N
+78,,75,40,N
+79,,20,5,N
+80,,60,32,N
+81,,400,27,N
+82,,100,32,N
+83,,125,28,N
+84,,60,14,N
+85,,204,36,N
+86,,75,41,N
+87,Principal,1500,34,Y
+88,Assistant Principal,0,34,N
+89,,160,5,N
+90,,60,34,N
+91,Principal,1700,5,Y
+92,Associate Principal,400,42,Y
+93,Principal,1400,34,Y
+94,,110,22,N
+95,,200,21,N
+96,,120,15,N
+97,,75,28,N
+98,Principal,800,12,Y
+99,Associate Principal,753.46,14,Y
+100,Associate Principal,600,7,Y
+101,,30,2,N
+102,,20,13,N
+103,,0,2,N
+</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;Renaissance_Orchestra_CBA_Compensation_Model.xlsx&quot; type=&quot;xlsx&quot;&gt;
+{&quot;sheets&quot;: [
+{&quot;name&quot;: &quot;README&quot;, &quot;rows&quot;: [
+[&quot;Topic&quot;, &quot;Detail&quot;],
+[&quot;Purpose&quot;, &quot;Full cost of musician compensation under the new CBA for the current calendar year (by pay type and quarter), plus Year +1 and Year +2 projections driven by editable inputs.&quot;],
+[&quot;How to use&quot;, &quot;Change blue input cells on the Inputs tab only. Summary_CY shows the current year by type and quarter. Projections shows Year +1 and Year +2 by quarter with Y/Y growth. Calc_ tabs and Roster hold all calculations and data.&quot;],
+[&quot;Sheet map&quot;, &quot;Summary_CY | Projections | Inputs (all drivers) | Calc_Drivers (annual roster-level rates) | Calc_Timing (weeks, media weeks by quarter) | Calc_Agg (quarterly build, cumulative payroll tax, checks) | Roster (headcount data as provided)&quot;],
+[&quot;Pay structure&quot;, &quot;Weekly pay = MWS ($2,395) + titled pay (Principal 20%, Associate 10%, Assistant 10% of MWS) + net overscale + seniority pay. Media Exploitation Fee ($30/wk) is paid for the first 39 weeks of the year. Weekly items are paid 13 weeks per quarter (Inputs rows 4-7).&quot;],
+[&quot;Titled pay vs. stated overscale&quot;, &quot;Where the roster note says the figure reflects total pay including Principal Pay (16 lines, flag Y on Roster), the stated overscale is the total extra pay, so net overscale = stated less titled pay. This avoids double counting. For all other lines, titled pay is added on top of stated overscale.&quot;],
+[&quot;Seniority&quot;, &quot;Tranche is set by roster years of service plus the years-added driver (Inputs row 11; +1 per projected year). Musicians under 5 years receive no seniority pay. Tranche floors and ceilings are on Inputs columns F-G.&quot;],
+[&quot;Payroll tax&quot;, &quot;Tiered on annual compensation per musician (including media fee): 14.65% on the first $7,000, 7.65% up to $119,741, and 1.45% above that. Quarterly tax is the change in cumulative tax year-to-date, so tax is front-loaded in Q1 as tiers are reached. Method: because every musician&#x27;s annual pay exceeds $119,741 (MWS alone is $124,540 per year), the tiered tax is linear across the roster and annual totals are exact when computed on the average musician. Quarterly timing is an approximation for the few highest-paid musicians whose cumulative pay crosses $119,741 during Q3. The full-year figure is not affected.&quot;],
+[&quot;Projection drivers&quot;, &quot;Year +1 and Year +2 apply % changes entered on Inputs rows 30-33 to MWS, media fee, seniority rates and net overscale. Titled-pay %, weeks per quarter, media weeks, tax parameters, headcount factor and service years are entered directly for each year.&quot;],
+[&quot;Headcount scaling&quot;, &quot;The headcount scaling factor (Inputs row 10) scales all dollars uniformly, equivalent to adding or removing musicians with the roster&#x27;s average pay mix. Use 1.00 for the roster as provided.&quot;],
+[&quot;Key assumptions&quot;, &quot;(1) Calendar year 2025 is a placeholder; change Inputs!B2 to the actual year. (2) 52 pay weeks split 13/13/13/13. (3) Media fee weeks run from the first week of January. (4) Stated overscale is paid in all 52 weeks. (5) Compensation is taxable wages; no pre-tax deductions, benefits, pension or employer costs beyond the payroll tax defined in the CBA. (6) Seniority is measured at the start of each season. (7) Titled-pay % applies to MWS in each year.&quot;],
+[&quot;Data flags for review&quot;, &quot;Employee #65 has no title, overscale or service years and is carried at MWS only. Employee #35 has no service years (treated as 0). Titled employees #10, #24, #27, #47, #48 and #88 have no overscale (treated as 0). Employee #99 overscale is $753.46, a non-round figure to confirm. Employee #103 has zero overscale.&quot;],
+[&quot;Checks&quot;, &quot;Calc_Agg rows 47-49 reconcile each year&#x27;s full-year total to its components (should be 0). Inputs row 8 should equal 52 weeks.&quot;]
+]},
+{&quot;name&quot;: &quot;Summary_CY&quot;, &quot;rows&quot;: [
+[&quot;Compensation type (current calendar year)&quot;, &quot;Q1&quot;, &quot;Q2&quot;, &quot;Q3&quot;, &quot;Q4&quot;, &quot;Full year&quot;, &quot;% of total&quot;],
+[&quot;Minimum weekly scale (MWS)&quot;, &quot;=Calc_Agg!B5&quot;, &quot;=Calc_Agg!C5&quot;, &quot;=Calc_Agg!D5&quot;, &quot;=Calc_Agg!E5&quot;, &quot;=Calc_Agg!F5&quot;, &quot;=F2/$F$9&quot;],
+[&quot;Overscale (net of titled pay)&quot;, &quot;=Calc_Agg!B7&quot;, &quot;=Calc_Agg!C7&quot;, &quot;=Calc_Agg!D7&quot;, &quot;=Calc_Agg!E7&quot;, &quot;=Calc_Agg!F7&quot;, &quot;=F3/$F$9&quot;],
+[&quot;Titled / principal pay&quot;, &quot;=Calc_Agg!B6&quot;, &quot;=Calc_Agg!C6&quot;, &quot;=Calc_Agg!D6&quot;, &quot;=Calc_Agg!E6&quot;, &quot;=Calc_Agg!F6&quot;, &quot;=F4/$F$9&quot;],
+[&quot;Media Exploitation Fee&quot;, &quot;=Calc_Agg!B9&quot;, &quot;=Calc_Agg!C9&quot;, &quot;=Calc_Agg!D9&quot;, &quot;=Calc_Agg!E9&quot;, &quot;=Calc_Agg!F9&quot;, &quot;=F5/$F$9&quot;],
+[&quot;Seniority pay&quot;, &quot;=Calc_Agg!B8&quot;, &quot;=Calc_Agg!C8&quot;, &quot;=Calc_Agg!D8&quot;, &quot;=Calc_Agg!E8&quot;, &quot;=Calc_Agg!F8&quot;, &quot;=F6/$F$9&quot;],
+[&quot;Gross compensation (subtotal)&quot;, &quot;=Calc_Agg!B10&quot;, &quot;=Calc_Agg!C10&quot;, &quot;=Calc_Agg!D10&quot;, &quot;=Calc_Agg!E10&quot;, &quot;=Calc_Agg!F10&quot;, &quot;=F7/$F$9&quot;],
+[&quot;Payroll tax (tiered)&quot;, &quot;=Calc_Agg!B14&quot;, &quot;=Calc_Agg!C14&quot;, &quot;=Calc_Agg!D14&quot;, &quot;=Calc_Agg!E14&quot;, &quot;=Calc_Agg!F14&quot;, &quot;=F8/$F$9&quot;],
+[&quot;Total compensation cost&quot;, &quot;=Calc_Agg!B15&quot;, &quot;=Calc_Agg!C15&quot;, &quot;=Calc_Agg!D15&quot;, &quot;=Calc_Agg!E15&quot;, &quot;=Calc_Agg!F15&quot;, &quot;=F9/$F$9&quot;],
+[&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Weeks in quarter&quot;, &quot;=Calc_Agg!B3&quot;, &quot;=Calc_Agg!C3&quot;, &quot;=Calc_Agg!D3&quot;, &quot;=Calc_Agg!E3&quot;, &quot;=Calc_Agg!F3&quot;, &quot;&quot;],
+[&quot;Effective headcount (roster x scaling factor)&quot;, &quot;=Calc_Agg!B4&quot;, &quot;=Calc_Agg!C4&quot;, &quot;=Calc_Agg!D4&quot;, &quot;=Calc_Agg!E4&quot;, &quot;=Calc_Agg!F4&quot;, &quot;&quot;],
+[&quot;Total cost per musician&quot;, &quot;=B9/B12&quot;, &quot;=C9/C12&quot;, &quot;=D9/D12&quot;, &quot;=E9/E12&quot;, &quot;=F9/F12&quot;, &quot;&quot;]
+]},
+{&quot;name&quot;: &quot;Projections&quot;, &quot;rows&quot;: [
+[&quot;Line item&quot;, &quot;Q1&quot;, &quot;Q2&quot;, &quot;Q3&quot;, &quot;Q4&quot;, &quot;Full year&quot;, &quot;Y/Y % Q1&quot;, &quot;Y/Y % Q2&quot;, &quot;Y/Y % Q3&quot;, &quot;Y/Y % Q4&quot;, &quot;Y/Y % FY&quot;],
+[&quot;=\&quot;CALENDAR YEAR \&quot;&amp;Inputs!B2&amp;\&quot; (CY, base contract)\&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Minimum weekly scale (MWS)&quot;, &quot;=Calc_Agg!B5&quot;, &quot;=Calc_Agg!C5&quot;, &quot;=Calc_Agg!D5&quot;, &quot;=Calc_Agg!E5&quot;, &quot;=Calc_Agg!F5&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Overscale (net of titled pay)&quot;, &quot;=Calc_Agg!B7&quot;, &quot;=Calc_Agg!C7&quot;, &quot;=Calc_Agg!D7&quot;, &quot;=Calc_Agg!E7&quot;, &quot;=Calc_Agg!F7&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Titled / principal pay&quot;, &quot;=Calc_Agg!B6&quot;, &quot;=Calc_Agg!C6&quot;, &quot;=Calc_Agg!D6&quot;, &quot;=Calc_Agg!E6&quot;, &quot;=Calc_Agg!F6&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Media Exploitation Fee&quot;, &quot;=Calc_Agg!B9&quot;, &quot;=Calc_Agg!C9&quot;, &quot;=Calc_Agg!D9&quot;, &quot;=Calc_Agg!E9&quot;, &quot;=Calc_Agg!F9&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Seniority pay&quot;, &quot;=Calc_Agg!B8&quot;, &quot;=Calc_Agg!C8&quot;, &quot;=Calc_Agg!D8&quot;, &quot;=Calc_Agg!E8&quot;, &quot;=Calc_Agg!F8&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Gross compensation (subtotal)&quot;, &quot;=Calc_Agg!B10&quot;, &quot;=Calc_Agg!C10&quot;, &quot;=Calc_Agg!D10&quot;, &quot;=Calc_Agg!E10&quot;, &quot;=Calc_Agg!F10&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Payroll tax (tiered)&quot;, &quot;=Calc_Agg!B14&quot;, &quot;=Calc_Agg!C14&quot;, &quot;=Calc_Agg!D14&quot;, &quot;=Calc_Agg!E14&quot;, &quot;=Calc_Agg!F14&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Total compensation cost&quot;, &quot;=Calc_Agg!B15&quot;, &quot;=Calc_Agg!C15&quot;, &quot;=Calc_Agg!D15&quot;, &quot;=Calc_Agg!E15&quot;, &quot;=Calc_Agg!F15&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;=\&quot;YEAR +1: \&quot;&amp;Inputs!C2&amp;\&quot; (projected)\&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Minimum weekly scale (MWS)&quot;, &quot;=Calc_Agg!B20&quot;, &quot;=Calc_Agg!C20&quot;, &quot;=Calc_Agg!D20&quot;, &quot;=Calc_Agg!E20&quot;, &quot;=Calc_Agg!F20&quot;, &quot;=IF(B3=0,\&quot;n/a\&quot;,B13/B3-1)&quot;, &quot;=IF(C3=0,\&quot;n/a\&quot;,C13/C3-1)&quot;, &quot;=IF(D3=0,\&quot;n/a\&quot;,D13/D3-1)&quot;, &quot;=IF(E3=0,\&quot;n/a\&quot;,E13/E3-1)&quot;, &quot;=IF(F3=0,\&quot;n/a\&quot;,F13/F3-1)&quot;],
+[&quot;Overscale (net of titled pay)&quot;, &quot;=Calc_Agg!B22&quot;, &quot;=Calc_Agg!C22&quot;, &quot;=Calc_Agg!D22&quot;, &quot;=Calc_Agg!E22&quot;, &quot;=Calc_Agg!F22&quot;, &quot;=IF(B4=0,\&quot;n/a\&quot;,B14/B4-1)&quot;, &quot;=IF(C4=0,\&quot;n/a\&quot;,C14/C4-1)&quot;, &quot;=IF(D4=0,\&quot;n/a\&quot;,D14/D4-1)&quot;, &quot;=IF(E4=0,\&quot;n/a\&quot;,E14/E4-1)&quot;, &quot;=IF(F4=0,\&quot;n/a\&quot;,F14/F4-1)&quot;],
+[&quot;Titled / principal pay&quot;, &quot;=Calc_Agg!B21&quot;, &quot;=Calc_Agg!C21&quot;, &quot;=Calc_Agg!D21&quot;, &quot;=Calc_Agg!E21&quot;, &quot;=Calc_Agg!F21&quot;, &quot;=IF(B5=0,\&quot;n/a\&quot;,B15/B5-1)&quot;, &quot;=IF(C5=0,\&quot;n/a\&quot;,C15/C5-1)&quot;, &quot;=IF(D5=0,\&quot;n/a\&quot;,D15/D5-1)&quot;, &quot;=IF(E5=0,\&quot;n/a\&quot;,E15/E5-1)&quot;, &quot;=IF(F5=0,\&quot;n/a\&quot;,F15/F5-1)&quot;],
+[&quot;Media Exploitation Fee&quot;, &quot;=Calc_Agg!B24&quot;, &quot;=Calc_Agg!C24&quot;, &quot;=Calc_Agg!D24&quot;, &quot;=Calc_Agg!E24&quot;, &quot;=Calc_Agg!F24&quot;, &quot;=IF(B6=0,\&quot;n/a\&quot;,B16/B6-1)&quot;, &quot;=IF(C6=0,\&quot;n/a\&quot;,C16/C6-1)&quot;, &quot;=IF(D6=0,\&quot;n/a\&quot;,D16/D6-1)&quot;, &quot;=IF(E6=0,\&quot;n/a\&quot;,E16/E6-1)&quot;, &quot;=IF(F6=0,\&quot;n/a\&quot;,F16/F6-1)&quot;],
+[&quot;Seniority pay&quot;, &quot;=Calc_Agg!B23&quot;, &quot;=Calc_Agg!C23&quot;, &quot;=Calc_Agg!D23&quot;, &quot;=Calc_Agg!E23&quot;, &quot;=Calc_Agg!F23&quot;, &quot;=IF(B7=0,\&quot;n/a\&quot;,B17/B7-1)&quot;, &quot;=IF(C7=0,\&quot;n/a\&quot;,C17/C7-1)&quot;, &quot;=IF(D7=0,\&quot;n/a\&quot;,D17/D7-1)&quot;, &quot;=IF(E7=0,\&quot;n/a\&quot;,E17/E7-1)&quot;, &quot;=IF(F7=0,\&quot;n/a\&quot;,F17/F7-1)&quot;],
+[&quot;Gross compensation (subtotal)&quot;, &quot;=Calc_Agg!B25&quot;, &quot;=Calc_Agg!C25&quot;, &quot;=Calc_Agg!D25&quot;, &quot;=Calc_Agg!E25&quot;, &quot;=Calc_Agg!F25&quot;, &quot;=IF(B8=0,\&quot;n/a\&quot;,B18/B8-1)&quot;, &quot;=IF(C8=0,\&quot;n/a\&quot;,C18/C8-1)&quot;, &quot;=IF(D8=0,\&quot;n/a\&quot;,D18/D8-1)&quot;, &quot;=IF(E8=0,\&quot;n/a\&quot;,E18/E8-1)&quot;, &quot;=IF(F8=0,\&quot;n/a\&quot;,F18/F8-1)&quot;],
+[&quot;Payroll tax (tiered)&quot;, &quot;=Calc_Agg!B29&quot;, &quot;=Calc_Agg!C29&quot;, &quot;=Calc_Agg!D29&quot;, &quot;=Calc_Agg!E29&quot;, &quot;=Calc_Agg!F29&quot;, &quot;=IF(B9=0,\&quot;n/a\&quot;,B19/B9-1)&quot;, &quot;=IF(C9=0,\&quot;n/a\&quot;,C19/C9-1)&quot;, &quot;=IF(D9=0,\&quot;n/a\&quot;,D19/D9-1)&quot;, &quot;=IF(E9=0,\&quot;n/a\&quot;,E19/E9-1)&quot;, &quot;=IF(F9=0,\&quot;n/a\&quot;,F19/F9-1)&quot;],
+[&quot;Total compensation cost&quot;, &quot;=Calc_Agg!B30&quot;, &quot;=Calc_Agg!C30&quot;, &quot;=Calc_Agg!D30&quot;, &quot;=Calc_Agg!E30&quot;, &quot;=Calc_Agg!F30&quot;, &quot;=IF(B10=0,\&quot;n/a\&quot;,B20/B10-1)&quot;, &quot;=IF(C10=0,\&quot;n/a\&quot;,C20/C10-1)&quot;, &quot;=IF(D10=0,\&quot;n/a\&quot;,D20/D10-1)&quot;, &quot;=IF(E10=0,\&quot;n/a\&quot;,E20/E10-1)&quot;, &quot;=IF(F10=0,\&quot;n/a\&quot;,F20/F10-1)&quot;],
+[&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;=\&quot;YEAR +2: \&quot;&amp;Inputs!D2&amp;\&quot; (projected)\&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Minimum weekly scale (MWS)&quot;, &quot;=Calc_Agg!B35&quot;, &quot;=Calc_Agg!C35&quot;, &quot;=Calc_Agg!D35&quot;, &quot;=Calc_Agg!E35&quot;, &quot;=Calc_Agg!F35&quot;, &quot;=IF(B13=0,\&quot;n/a\&quot;,B23/B13-1)&quot;, &quot;=IF(C13=0,\&quot;n/a\&quot;,C23/C13-1)&quot;, &quot;=IF(D13=0,\&quot;n/a\&quot;,D23/D13-1)&quot;, &quot;=IF(E13=0,\&quot;n/a\&quot;,E23/E13-1)&quot;, &quot;=IF(F13=0,\&quot;n/a\&quot;,F23/F13-1)&quot;],
+[&quot;Overscale (net of titled pay)&quot;, &quot;=Calc_Agg!B37&quot;, &quot;=Calc_Agg!C37&quot;, &quot;=Calc_Agg!D37&quot;, &quot;=Calc_Agg!E37&quot;, &quot;=Calc_Agg!F37&quot;, &quot;=IF(B14=0,\&quot;n/a\&quot;,B24/B14-1)&quot;, &quot;=IF(C14=0,\&quot;n/a\&quot;,C24/C14-1)&quot;, &quot;=IF(D14=0,\&quot;n/a\&quot;,D24/D14-1)&quot;, &quot;=IF(E14=0,\&quot;n/a\&quot;,E24/E14-1)&quot;, &quot;=IF(F14=0,\&quot;n/a\&quot;,F24/F14-1)&quot;],
+[&quot;Titled / principal pay&quot;, &quot;=Calc_Agg!B36&quot;, &quot;=Calc_Agg!C36&quot;, &quot;=Calc_Agg!D36&quot;, &quot;=Calc_Agg!E36&quot;, &quot;=Calc_Agg!F36&quot;, &quot;=IF(B15=0,\&quot;n/a\&quot;,B25/B15-1)&quot;, &quot;=IF(C15=0,\&quot;n/a\&quot;,C25/C15-1)&quot;, &quot;=IF(D15=0,\&quot;n/a\&quot;,D25/D15-1)&quot;, &quot;=IF(E15=0,\&quot;n/a\&quot;,E25/E15-1)&quot;, &quot;=IF(F15=0,\&quot;n/a\&quot;,F25/F15-1)&quot;],
+[&quot;Media Exploitation Fee&quot;, &quot;=Calc_Agg!B39&quot;, &quot;=Calc_Agg!C39&quot;, &quot;=Calc_Agg!D39&quot;, &quot;=Calc_Agg!E39&quot;, &quot;=Calc_Agg!F39&quot;, &quot;=IF(B16=0,\&quot;n/a\&quot;,B26/B16-1)&quot;, &quot;=IF(C16=0,\&quot;n/a\&quot;,C26/C16-1)&quot;, &quot;=IF(D16=0,\&quot;n/a\&quot;,D26/D16-1)&quot;, &quot;=IF(E16=0,\&quot;n/a\&quot;,E26/E16-1)&quot;, &quot;=IF(F16=0,\&quot;n/a\&quot;,F26/F16-1)&quot;],
+[&quot;Seniority pay&quot;, &quot;=Calc_Agg!B38&quot;, &quot;=Calc_Agg!C38&quot;, &quot;=Calc_Agg!D38&quot;, &quot;=Calc_Agg!E38&quot;, &quot;=Calc_Agg!F38&quot;, &quot;=IF(B17=0,\&quot;n/a\&quot;,B27/B17-1)&quot;, &quot;=IF(C17=0,\&quot;n/a\&quot;,C27/C17-1)&quot;, &quot;=IF(D17=0,\&quot;n/a\&quot;,D27/D17-1)&quot;, &quot;=IF(E17=0,\&quot;n/a\&quot;,E27/E17-1)&quot;, &quot;=IF(F17=0,\&quot;n/a\&quot;,F27/F17-1)&quot;],
+[&quot;Gross compensation (subtotal)&quot;, &quot;=Calc_Agg!B40&quot;, &quot;=Calc_Agg!C40&quot;, &quot;=Calc_Agg!D40&quot;, &quot;=Calc_Agg!E40&quot;, &quot;=Calc_Agg!F40&quot;, &quot;=IF(B18=0,\&quot;n/a\&quot;,B28/B18-1)&quot;, &quot;=IF(C18=0,\&quot;n/a\&quot;,C28/C18-1)&quot;, &quot;=IF(D18=0,\&quot;n/a\&quot;,D28/D18-1)&quot;, &quot;=IF(E18=0,\&quot;n/a\&quot;,E28/E18-1)&quot;, &quot;=IF(F18=0,\&quot;n/a\&quot;,F28/F18-1)&quot;],
+[&quot;Payroll tax (tiered)&quot;, &quot;=Calc_Agg!B44&quot;, &quot;=Calc_Agg!C44&quot;, &quot;=Calc_Agg!D44&quot;, &quot;=Calc_Agg!E44&quot;, &quot;=Calc_Agg!F44&quot;, &quot;=IF(B19=0,\&quot;n/a\&quot;,B29/B19-1)&quot;, &quot;=IF(C19=0,\&quot;n/a\&quot;,C29/C19-1)&quot;, &quot;=IF(D19=0,\&quot;n/a\&quot;,D29/D19-1)&quot;, &quot;=IF(E19=0,\&quot;n/a\&quot;,E29/E19-1)&quot;, &quot;=IF(F19=0,\&quot;n/a\&quot;,F29/F19-1)&quot;],
+[&quot;Total compensation cost&quot;, &quot;=Calc_Agg!B45&quot;, &quot;=Calc_Agg!C45&quot;, &quot;=Calc_Agg!D45&quot;, &quot;=Calc_Agg!E45&quot;, &quot;=Calc_Agg!F45&quot;, &quot;=IF(B20=0,\&quot;n/a\&quot;,B30/B20-1)&quot;, &quot;=IF(C20=0,\&quot;n/a\&quot;,C30/C20-1)&quot;, &quot;=IF(D20=0,\&quot;n/a\&quot;,D30/D20-1)&quot;, &quot;=IF(E20=0,\&quot;n/a\&quot;,E30/E20-1)&quot;, &quot;=IF(F20=0,\&quot;n/a\&quot;,F30/F20-1)&quot;],
+[&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;KEY DRIVERS (linked from Inputs)&quot;, &quot;CY&quot;, &quot;Year +1&quot;, &quot;Year +2&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;MWS $/week&quot;, &quot;=Inputs!B13&quot;, &quot;=Inputs!C13&quot;, &quot;=Inputs!D13&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Principal pay % of MWS&quot;, &quot;=Inputs!B14&quot;, &quot;=Inputs!C14&quot;, &quot;=Inputs!D14&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Media Exploitation Fee $/week&quot;, &quot;=Inputs!B17&quot;, &quot;=Inputs!C17&quot;, &quot;=Inputs!D17&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Media Exploitation weeks&quot;, &quot;=Inputs!B9&quot;, &quot;=Inputs!C9&quot;, &quot;=Inputs!D9&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Seniority 5-9 yrs $/week&quot;, &quot;=Inputs!B18&quot;, &quot;=Inputs!C18&quot;, &quot;=Inputs!D18&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Headcount scaling factor&quot;, &quot;=Inputs!B10&quot;, &quot;=Inputs!C10&quot;, &quot;=Inputs!D10&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;FICA withholding limit $ (tier 2 ceiling)&quot;, &quot;=Inputs!B27&quot;, &quot;=Inputs!C27&quot;, &quot;=Inputs!D27&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;]
+]},
+{&quot;name&quot;: &quot;Inputs&quot;, &quot;rows&quot;: [
+[&quot;Driver&quot;, &quot;Base year (CY)&quot;, &quot;Year +1&quot;, &quot;Year +2&quot;, &quot;Notes / source&quot;, &quot;Seniority floor (yrs)&quot;, &quot;Seniority ceiling (yrs)&quot;],
+[&quot;Calendar year&quot;, 2025, &quot;=B2+1&quot;, &quot;=C2+1&quot;, &quot;Current calendar year (placeholder - update to roll the model)&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;TIMING &amp; VOLUME&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Weeks in Q1&quot;, 13, 13, 13, &quot;Pay weeks per quarter (52-week year)&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Weeks in Q2&quot;, 13, 13, 13, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Weeks in Q3&quot;, 13, 13, 13, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Weeks in Q4&quot;, 13, 13, 13, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Total weeks in year&quot;, &quot;=SUM(B4:B7)&quot;, &quot;=SUM(C4:C7)&quot;, &quot;=SUM(D4:D7)&quot;, &quot;Check: should equal 52&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Media Exploitation weeks (consecutive from 1 Jan)&quot;, 39, 39, 39, &quot;Per CBA: fee paid for 39 consecutive weeks from start of year&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Headcount scaling factor&quot;, 1, 1, 1, &quot;1.00 = roster as provided; scales all $ uniformly&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Years of service added vs. roster&quot;, 0, 1, 2, &quot;Cumulative years added to roster service (drives seniority step-ups)&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;CONTRACT RATES&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Minimum Weekly Scale (MWS) $/wk&quot;, 2395, &quot;=B13*(1+C30)&quot;, &quot;=C13*(1+D30)&quot;, &quot;Year +1/+2 = prior year x (1 + % change in row 30)&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Principal&quot;, 0.2, 0.2, 0.2, &quot;Titled pay as % of MWS (label must match Roster titles exactly)&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Associate Principal&quot;, 0.1, 0.1, 0.1, &quot;Titled pay as % of MWS&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Assistant Principal&quot;, 0.1, 0.1, 0.1, &quot;Titled pay as % of MWS&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Media Exploitation Fee $/wk&quot;, 30, &quot;=B17*(1+C31)&quot;, &quot;=C17*(1+D31)&quot;, &quot;Year +1/+2 = prior year x (1 + % change in row 31)&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Seniority 5-9 yrs $/wk&quot;, 50, &quot;=B18*(1+C32)&quot;, &quot;=C18*(1+D32)&quot;, &quot;Year +1/+2 = prior year x (1 + % change in row 32)&quot;, 5, &quot;=F19-1&quot;],
+[&quot;Seniority 10-14 yrs $/wk&quot;, 60, &quot;=B19*(1+C32)&quot;, &quot;=C19*(1+D32)&quot;, &quot;&quot;, 10, &quot;=F20-1&quot;],
+[&quot;Seniority 15-19 yrs $/wk&quot;, 70, &quot;=B20*(1+C32)&quot;, &quot;=C20*(1+D32)&quot;, &quot;&quot;, 15, &quot;=F21-1&quot;],
+[&quot;Seniority 20-24 yrs $/wk&quot;, 80, &quot;=B21*(1+C32)&quot;, &quot;=C21*(1+D32)&quot;, &quot;&quot;, 20, &quot;=F22-1&quot;],
+[&quot;Seniority 25+ yrs $/wk&quot;, 90, &quot;=B22*(1+C32)&quot;, &quot;=C22*(1+D32)&quot;, &quot;&quot;, 25, 999],
+[&quot;PAYROLL TAX (annual, per musician)&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Tier 1 rate&quot;, 0.1465, 0.1465, 0.1465, &quot;Applied to compensation up to the tier 1 ceiling&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Tier 1 ceiling $ (annual)&quot;, 7000, 7000, 7000, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Tier 2 rate&quot;, 0.0765, 0.0765, 0.0765, &quot;Applied between tier 1 ceiling and FICA limit&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Tier 2 ceiling $ (FICA withholding limit)&quot;, 119741, 119741, 119741, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Tier 3 rate (above ceiling)&quot;, 0.0145, 0.0145, 0.0145, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;YEAR-OVER-YEAR CHANGE INPUTS (enter %)&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;MWS % change&quot;, &quot;&quot;, 0, 0, &quot;Applied to MWS&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Media fee % change&quot;, &quot;&quot;, 0, 0, &quot;Applied to Media Exploitation Fee&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Seniority rates % change (all tranches)&quot;, &quot;&quot;, 0, 0, &quot;Applied to all seniority tranches&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Net overscale % change&quot;, &quot;&quot;, 0, 0, &quot;Applied to roster overscale net of titled pay&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Net overscale index vs CY (calc)&quot;, 1, &quot;=B34*(1+C33)&quot;, &quot;=C34*(1+D33)&quot;, &quot;Calculated&quot;, &quot;&quot;, &quot;&quot;]
+]},
+{&quot;name&quot;: &quot;Calc_Drivers&quot;, &quot;rows&quot;: [
+[&quot;Driver (roster level, per year)&quot;, &quot;CY (base)&quot;, &quot;Year +1&quot;, &quot;Year +2&quot;],
+[&quot;Headcount on roster&quot;, &quot;=COUNT(Roster!$A$2:$A$104)&quot;, &quot;=COUNT(Roster!$A$2:$A$104)&quot;, &quot;=COUNT(Roster!$A$2:$A$104)&quot;],
+[&quot;Effective headcount (x scaling factor)&quot;, &quot;=B2*Inputs!B10&quot;, &quot;=C2*Inputs!C10&quot;, &quot;=D2*Inputs!D10&quot;],
+[&quot;MWS $/week&quot;, &quot;=Inputs!B13&quot;, &quot;=Inputs!C13&quot;, &quot;=Inputs!D13&quot;],
+[&quot;Titled pay weighting (headcount x titled %)&quot;, &quot;=SUMPRODUCT(COUNTIF(Roster!$B$2:$B$104,Inputs!$A$14:$A$16),Inputs!B14:B16)&quot;, &quot;=SUMPRODUCT(COUNTIF(Roster!$B$2:$B$104,Inputs!$A$14:$A$16),Inputs!C14:C16)&quot;, &quot;=SUMPRODUCT(COUNTIF(Roster!$B$2:$B$104,Inputs!$A$14:$A$16),Inputs!D14:D16)&quot;],
+[&quot;Titled / principal pay $/week (roster)&quot;, &quot;=B4*B5&quot;, &quot;=C4*C5&quot;, &quot;=D4*D5&quot;],
+[&quot;Net overscale at CY rates $/week (roster, excl. titled pay)&quot;, &quot;=SUM(Roster!$C$2:$C$104)-Inputs!$B$13*SUMPRODUCT(COUNTIFS(Roster!$E$2:$E$104,\&quot;Y\&quot;,Roster!$B$2:$B$104,Inputs!$A$14:$A$16),Inputs!$B$14:$B$16)&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Overscale index vs CY&quot;, &quot;=Inputs!B34&quot;, &quot;=Inputs!C34&quot;, &quot;=Inputs!D34&quot;],
+[&quot;Net overscale $/week (roster)&quot;, &quot;=$B$7*B8&quot;, &quot;=$B$7*C8&quot;, &quot;=$B$7*D8&quot;],
+[&quot;Seniority pay $/week (roster)&quot;, &quot;=SUMPRODUCT(Inputs!B18:B22,COUNTIFS(Roster!$D$2:$D$104,\&quot;&gt;=\&quot;&amp;(Inputs!$F$18:$F$22-Inputs!B11),Roster!$D$2:$D$104,\&quot;&lt;=\&quot;&amp;(Inputs!$G$18:$G$22-Inputs!B11)))&quot;, &quot;=SUMPRODUCT(Inputs!C18:C22,COUNTIFS(Roster!$D$2:$D$104,\&quot;&gt;=\&quot;&amp;(Inputs!$F$18:$F$22-Inputs!C11),Roster!$D$2:$D$104,\&quot;&lt;=\&quot;&amp;(Inputs!$G$18:$G$22-Inputs!C11)))&quot;, &quot;=SUMPRODUCT(Inputs!D18:D22,COUNTIFS(Roster!$D$2:$D$104,\&quot;&gt;=\&quot;&amp;(Inputs!$F$18:$F$22-Inputs!D11),Roster!$D$2:$D$104,\&quot;&lt;=\&quot;&amp;(Inputs!$G$18:$G$22-Inputs!D11)))&quot;],
+[&quot;Weekly base comp, roster (MWS + titled + overscale + seniority)&quot;, &quot;=B2*B4+B6+B9+B10&quot;, &quot;=C2*C4+C6+C9+C10&quot;, &quot;=D2*D4+D6+D9+D10&quot;],
+[&quot;Media Exploitation Fee $/week&quot;, &quot;=Inputs!B17&quot;, &quot;=Inputs!C17&quot;, &quot;=Inputs!D17&quot;]
+]},
+{&quot;name&quot;: &quot;Calc_Timing&quot;, &quot;rows&quot;: [
+[&quot;Item&quot;, &quot;CY Q1&quot;, &quot;CY Q2&quot;, &quot;CY Q3&quot;, &quot;CY Q4&quot;, &quot;Y+1 Q1&quot;, &quot;Y+1 Q2&quot;, &quot;Y+1 Q3&quot;, &quot;Y+1 Q4&quot;, &quot;Y+2 Q1&quot;, &quot;Y+2 Q2&quot;, &quot;Y+2 Q3&quot;, &quot;Y+2 Q4&quot;],
+[&quot;Weeks in quarter&quot;, &quot;=Inputs!B4&quot;, &quot;=Inputs!B5&quot;, &quot;=Inputs!B6&quot;, &quot;=Inputs!B7&quot;, &quot;=Inputs!C4&quot;, &quot;=Inputs!C5&quot;, &quot;=Inputs!C6&quot;, &quot;=Inputs!C7&quot;, &quot;=Inputs!D4&quot;, &quot;=Inputs!D5&quot;, &quot;=Inputs!D6&quot;, &quot;=Inputs!D7&quot;],
+[&quot;Cumulative weeks&quot;, &quot;=B2&quot;, &quot;=B3+C2&quot;, &quot;=C3+D2&quot;, &quot;=D3+E2&quot;, &quot;=F2&quot;, &quot;=F3+G2&quot;, &quot;=G3+H2&quot;, &quot;=H3+I2&quot;, &quot;=J2&quot;, &quot;=J3+K2&quot;, &quot;=K3+L2&quot;, &quot;=L3+M2&quot;],
+[&quot;Media Exploitation weeks in quarter&quot;, &quot;=B5&quot;, &quot;=C5-B5&quot;, &quot;=D5-C5&quot;, &quot;=E5-D5&quot;, &quot;=F5&quot;, &quot;=G5-F5&quot;, &quot;=H5-G5&quot;, &quot;=I5-H5&quot;, &quot;=J5&quot;, &quot;=K5-J5&quot;, &quot;=L5-K5&quot;, &quot;=M5-L5&quot;],
+[&quot;Cumulative media weeks&quot;, &quot;=MIN(B3,Inputs!$B$9)&quot;, &quot;=MIN(C3,Inputs!$B$9)&quot;, &quot;=MIN(D3,Inputs!$B$9)&quot;, &quot;=MIN(E3,Inputs!$B$9)&quot;, &quot;=MIN(F3,Inputs!$C$9)&quot;, &quot;=MIN(G3,Inputs!$C$9)&quot;, &quot;=MIN(H3,Inputs!$C$9)&quot;, &quot;=MIN(I3,Inputs!$C$9)&quot;, &quot;=MIN(J3,Inputs!$D$9)&quot;, &quot;=MIN(K3,Inputs!$D$9)&quot;, &quot;=MIN(L3,Inputs!$D$9)&quot;, &quot;=MIN(M3,Inputs!$D$9)&quot;]
+]},
+{&quot;name&quot;: &quot;Calc_Agg&quot;, &quot;rows&quot;: [
+[&quot;Line item&quot;, &quot;Q1&quot;, &quot;Q2&quot;, &quot;Q3&quot;, &quot;Q4&quot;, &quot;Full year&quot;],
+[&quot;CURRENT YEAR (CY) - base contract&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Weeks in quarter&quot;, &quot;=Calc_Timing!B2&quot;, &quot;=Calc_Timing!C2&quot;, &quot;=Calc_Timing!D2&quot;, &quot;=Calc_Timing!E2&quot;, &quot;=SUM(B3:E3)&quot;],
+[&quot;Effective headcount (roster x scaling factor)&quot;, &quot;=Calc_Drivers!$B$3&quot;, &quot;=Calc_Drivers!$B$3&quot;, &quot;=Calc_Drivers!$B$3&quot;, &quot;=Calc_Drivers!$B$3&quot;, &quot;=E4&quot;],
+[&quot;Minimum weekly scale (MWS)&quot;, &quot;=Calc_Drivers!$B$4*Calc_Drivers!$B$2*B3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$4*Calc_Drivers!$B$2*C3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$4*Calc_Drivers!$B$2*D3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$4*Calc_Drivers!$B$2*E3*Inputs!$B$10&quot;, &quot;=SUM(B5:E5)&quot;],
+[&quot;Titled / principal pay&quot;, &quot;=Calc_Drivers!$B$6*B3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$6*C3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$6*D3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$6*E3*Inputs!$B$10&quot;, &quot;=SUM(B6:E6)&quot;],
+[&quot;Overscale (net of titled pay)&quot;, &quot;=Calc_Drivers!$B$9*B3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$9*C3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$9*D3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$9*E3*Inputs!$B$10&quot;, &quot;=SUM(B7:E7)&quot;],
+[&quot;Seniority pay&quot;, &quot;=Calc_Drivers!$B$10*B3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$10*C3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$10*D3*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$10*E3*Inputs!$B$10&quot;, &quot;=SUM(B8:E8)&quot;],
+[&quot;Media Exploitation Fee&quot;, &quot;=Calc_Drivers!$B$2*Calc_Drivers!$B$12*Calc_Timing!B4*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$2*Calc_Drivers!$B$12*Calc_Timing!C4*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$2*Calc_Drivers!$B$12*Calc_Timing!D4*Inputs!$B$10&quot;, &quot;=Calc_Drivers!$B$2*Calc_Drivers!$B$12*Calc_Timing!E4*Inputs!$B$10&quot;, &quot;=SUM(B9:E9)&quot;],
+[&quot;Gross compensation&quot;, &quot;=SUM(B5:B9)&quot;, &quot;=SUM(C5:C9)&quot;, &quot;=SUM(D5:D9)&quot;, &quot;=SUM(E5:E9)&quot;, &quot;=SUM(B10:E10)&quot;],
+[&quot;Cumulative gross YTD&quot;, &quot;=SUM($B10:B10)&quot;, &quot;=SUM($B10:C10)&quot;, &quot;=SUM($B10:D10)&quot;, &quot;=SUM($B10:E10)&quot;, &quot;=E11&quot;],
+[&quot;Cumulative gross per effective musician&quot;, &quot;=B11/B4&quot;, &quot;=C11/C4&quot;, &quot;=D11/D4&quot;, &quot;=E11/E4&quot;, &quot;=E12&quot;],
+[&quot;Cumulative payroll tax YTD (tiered)&quot;, &quot;=B4*(Inputs!$B$24*MIN(B12,Inputs!$B$25)+Inputs!$B$26*MAX(0,MIN(B12,Inputs!$B$27)-Inputs!$B$25)+Inputs!$B$28*MAX(0,B12-Inputs!$B$27))&quot;, &quot;=C4*(Inputs!$B$24*MIN(C12,Inputs!$B$25)+Inputs!$B$26*MAX(0,MIN(C12,Inputs!$B$27)-Inputs!$B$25)+Inputs!$B$28*MAX(0,C12-Inputs!$B$27))&quot;, &quot;=D4*(Inputs!$B$24*MIN(D12,Inputs!$B$25)+Inputs!$B$26*MAX(0,MIN(D12,Inputs!$B$27)-Inputs!$B$25)+Inputs!$B$28*MAX(0,D12-Inputs!$B$27))&quot;, &quot;=E4*(Inputs!$B$24*MIN(E12,Inputs!$B$25)+Inputs!$B$26*MAX(0,MIN(E12,Inputs!$B$27)-Inputs!$B$25)+Inputs!$B$28*MAX(0,E12-Inputs!$B$27))&quot;, &quot;=E13&quot;],
+[&quot;Payroll tax (quarter)&quot;, &quot;=B13&quot;, &quot;=C13-B13&quot;, &quot;=D13-C13&quot;, &quot;=E13-D13&quot;, &quot;=SUM(B14:E14)&quot;],
+[&quot;Total compensation cost&quot;, &quot;=B10+B14&quot;, &quot;=C10+C14&quot;, &quot;=D10+D14&quot;, &quot;=E10+E14&quot;, &quot;=SUM(B15:E15)&quot;],
+[&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;YEAR +1 - projected&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Weeks in quarter&quot;, &quot;=Calc_Timing!F2&quot;, &quot;=Calc_Timing!G2&quot;, &quot;=Calc_Timing!H2&quot;, &quot;=Calc_Timing!I2&quot;, &quot;=SUM(B18:E18)&quot;],
+[&quot;Effective headcount (roster x scaling factor)&quot;, &quot;=Calc_Drivers!$C$3&quot;, &quot;=Calc_Drivers!$C$3&quot;, &quot;=Calc_Drivers!$C$3&quot;, &quot;=Calc_Drivers!$C$3&quot;, &quot;=E19&quot;],
+[&quot;Minimum weekly scale (MWS)&quot;, &quot;=Calc_Drivers!$C$4*Calc_Drivers!$C$2*B18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$4*Calc_Drivers!$C$2*C18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$4*Calc_Drivers!$C$2*D18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$4*Calc_Drivers!$C$2*E18*Inputs!$C$10&quot;, &quot;=SUM(B20:E20)&quot;],
+[&quot;Titled / principal pay&quot;, &quot;=Calc_Drivers!$C$6*B18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$6*C18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$6*D18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$6*E18*Inputs!$C$10&quot;, &quot;=SUM(B21:E21)&quot;],
+[&quot;Overscale (net of titled pay)&quot;, &quot;=Calc_Drivers!$C$9*B18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$9*C18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$9*D18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$9*E18*Inputs!$C$10&quot;, &quot;=SUM(B22:E22)&quot;],
+[&quot;Seniority pay&quot;, &quot;=Calc_Drivers!$C$10*B18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$10*C18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$10*D18*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$10*E18*Inputs!$C$10&quot;, &quot;=SUM(B23:E23)&quot;],
+[&quot;Media Exploitation Fee&quot;, &quot;=Calc_Drivers!$C$2*Calc_Drivers!$C$12*Calc_Timing!F4*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$2*Calc_Drivers!$C$12*Calc_Timing!G4*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$2*Calc_Drivers!$C$12*Calc_Timing!H4*Inputs!$C$10&quot;, &quot;=Calc_Drivers!$C$2*Calc_Drivers!$C$12*Calc_Timing!I4*Inputs!$C$10&quot;, &quot;=SUM(B24:E24)&quot;],
+[&quot;Gross compensation&quot;, &quot;=SUM(B20:B24)&quot;, &quot;=SUM(C20:C24)&quot;, &quot;=SUM(D20:D24)&quot;, &quot;=SUM(E20:E24)&quot;, &quot;=SUM(B25:E25)&quot;],
+[&quot;Cumulative gross YTD&quot;, &quot;=SUM($B25:B25)&quot;, &quot;=SUM($B25:C25)&quot;, &quot;=SUM($B25:D25)&quot;, &quot;=SUM($B25:E25)&quot;, &quot;=E26&quot;],
+[&quot;Cumulative gross per effective musician&quot;, &quot;=B26/B19&quot;, &quot;=C26/C19&quot;, &quot;=D26/D19&quot;, &quot;=E26/E19&quot;, &quot;=E27&quot;],
+[&quot;Cumulative payroll tax YTD (tiered)&quot;, &quot;=B19*(Inputs!$C$24*MIN(B27,Inputs!$C$25)+Inputs!$C$26*MAX(0,MIN(B27,Inputs!$C$27)-Inputs!$C$25)+Inputs!$C$28*MAX(0,B27-Inputs!$C$27))&quot;, &quot;=C19*(Inputs!$C$24*MIN(C27,Inputs!$C$25)+Inputs!$C$26*MAX(0,MIN(C27,Inputs!$C$27)-Inputs!$C$25)+Inputs!$C$28*MAX(0,C27-Inputs!$C$27))&quot;, &quot;=D19*(Inputs!$C$24*MIN(D27,Inputs!$C$25)+Inputs!$C$26*MAX(0,MIN(D27,Inputs!$C$27)-Inputs!$C$25)+Inputs!$C$28*MAX(0,D27-Inputs!$C$27))&quot;, &quot;=E19*(Inputs!$C$24*MIN(E27,Inputs!$C$25)+Inputs!$C$26*MAX(0,MIN(E27,Inputs!$C$27)-Inputs!$C$25)+Inputs!$C$28*MAX(0,E27-Inputs!$C$27))&quot;, &quot;=E28&quot;],
+[&quot;Payroll tax (quarter)&quot;, &quot;=B28&quot;, &quot;=C28-B28&quot;, &quot;=D28-C28&quot;, &quot;=E28-D28&quot;, &quot;=SUM(B29:E29)&quot;],
+[&quot;Total compensation cost&quot;, &quot;=B25+B29&quot;, &quot;=C25+C29&quot;, &quot;=D25+D29&quot;, &quot;=E25+E29&quot;, &quot;=SUM(B30:E30)&quot;],
+[&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;YEAR +2 - projected&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Weeks in quarter&quot;, &quot;=Calc_Timing!J2&quot;, &quot;=Calc_Timing!K2&quot;, &quot;=Calc_Timing!L2&quot;, &quot;=Calc_Timing!M2&quot;, &quot;=SUM(B33:E33)&quot;],
+[&quot;Effective headcount (roster x scaling factor)&quot;, &quot;=Calc_Drivers!$D$3&quot;, &quot;=Calc_Drivers!$D$3&quot;, &quot;=Calc_Drivers!$D$3&quot;, &quot;=Calc_Drivers!$D$3&quot;, &quot;=E34&quot;],
+[&quot;Minimum weekly scale (MWS)&quot;, &quot;=Calc_Drivers!$D$4*Calc_Drivers!$D$2*B33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$4*Calc_Drivers!$D$2*C33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$4*Calc_Drivers!$D$2*D33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$4*Calc_Drivers!$D$2*E33*Inputs!$D$10&quot;, &quot;=SUM(B35:E35)&quot;],
+[&quot;Titled / principal pay&quot;, &quot;=Calc_Drivers!$D$6*B33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$6*C33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$6*D33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$6*E33*Inputs!$D$10&quot;, &quot;=SUM(B36:E36)&quot;],
+[&quot;Overscale (net of titled pay)&quot;, &quot;=Calc_Drivers!$D$9*B33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$9*C33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$9*D33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$9*E33*Inputs!$D$10&quot;, &quot;=SUM(B37:E37)&quot;],
+[&quot;Seniority pay&quot;, &quot;=Calc_Drivers!$D$10*B33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$10*C33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$10*D33*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$10*E33*Inputs!$D$10&quot;, &quot;=SUM(B38:E38)&quot;],
+[&quot;Media Exploitation Fee&quot;, &quot;=Calc_Drivers!$D$2*Calc_Drivers!$D$12*Calc_Timing!J4*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$2*Calc_Drivers!$D$12*Calc_Timing!K4*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$2*Calc_Drivers!$D$12*Calc_Timing!L4*Inputs!$D$10&quot;, &quot;=Calc_Drivers!$D$2*Calc_Drivers!$D$12*Calc_Timing!M4*Inputs!$D$10&quot;, &quot;=SUM(B39:E39)&quot;],
+[&quot;Gross compensation&quot;, &quot;=SUM(B35:B39)&quot;, &quot;=SUM(C35:C39)&quot;, &quot;=SUM(D35:D39)&quot;, &quot;=SUM(E35:E39)&quot;, &quot;=SUM(B40:E40)&quot;],
+[&quot;Cumulative gross YTD&quot;, &quot;=SUM($B40:B40)&quot;, &quot;=SUM($B40:C40)&quot;, &quot;=SUM($B40:D40)&quot;, &quot;=SUM($B40:E40)&quot;, &quot;=E41&quot;],
+[&quot;Cumulative gross per effective musician&quot;, &quot;=B41/B34&quot;, &quot;=C41/C34&quot;, &quot;=D41/D34&quot;, &quot;=E41/E34&quot;, &quot;=E42&quot;],
+[&quot;Cumulative payroll tax YTD (tiered)&quot;, &quot;=B34*(Inputs!$D$24*MIN(B42,Inputs!$D$25)+Inputs!$D$26*MAX(0,MIN(B42,Inputs!$D$27)-Inputs!$D$25)+Inputs!$D$28*MAX(0,B42-Inputs!$D$27))&quot;, &quot;=C34*(Inputs!$D$24*MIN(C42,Inputs!$D$25)+Inputs!$D$26*MAX(0,MIN(C42,Inputs!$D$27)-Inputs!$D$25)+Inputs!$D$28*MAX(0,C42-Inputs!$D$27))&quot;, &quot;=D34*(Inputs!$D$24*MIN(D42,Inputs!$D$25)+Inputs!$D$26*MAX(0,MIN(D42,Inputs!$D$27)-Inputs!$D$25)+Inputs!$D$28*MAX(0,D42-Inputs!$D$27))&quot;, &quot;=E34*(Inputs!$D$24*MIN(E42,Inputs!$D$25)+Inputs!$D$26*MAX(0,MIN(E42,Inputs!$D$27)-Inputs!$D$25)+Inputs!$D$28*MAX(0,E42-Inputs!$D$27))&quot;, &quot;=E43&quot;],
+[&quot;Payroll tax (quarter)&quot;, &quot;=B43&quot;, &quot;=C43-B43&quot;, &quot;=D43-C43&quot;, &quot;=E43-D43&quot;, &quot;=SUM(B44:E44)&quot;],
+[&quot;Total compensation cost&quot;, &quot;=B40+B44&quot;, &quot;=C40+C44&quot;, &quot;=D40+D44&quot;, &quot;=E40+E44&quot;, &quot;=SUM(B45:E45)&quot;],
+[&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+[&quot;Check CY: total less components (should be 0)&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;=ROUND(F15-SUM(F5:F9)-F14,2)&quot;],
+[&quot;Check Year +1: total less components (should be 0)&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;=ROUND(F30-SUM(F20:F24)-F29,2)&quot;],
+[&quot;Check Year +2: total less components (should be 0)&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;=ROUND(F45-SUM(F35:F39)-F44,2)&quot;]
+]},
+{&quot;name&quot;: &quot;Roster&quot;, &quot;rows&quot;: [
+[&quot;Employee #&quot;, &quot;Titled position&quot;, &quot;Overscale stated ($/wk)&quot;, &quot;Years of service&quot;, &quot;Reflects total incl. principal pay (Y/N)&quot;],
+[1, &quot;Principal&quot;, 300, 0, &quot;N&quot;],
+[2, &quot;&quot;, 0, 8, &quot;N&quot;],
+[3, &quot;Principal&quot;, 500, 12, &quot;N&quot;],
+[4, &quot;&quot;, 50, 36, &quot;N&quot;],
+[5, &quot;Associate Principal&quot;, 350, 24, &quot;Y&quot;],
+[6, &quot;Principal&quot;, 1500, 13, &quot;N&quot;],
+[7, &quot;Principal&quot;, 1400, 7, &quot;N&quot;],
+[8, &quot;Principal&quot;, 700, 9, &quot;N&quot;],
+[9, &quot;&quot;, 40, 22, &quot;N&quot;],
+[10, &quot;Associate Principal&quot;, 0, 34, &quot;N&quot;],
+[11, &quot;&quot;, 150, 25, &quot;N&quot;],
+[12, &quot;&quot;, 50, 34, &quot;N&quot;],
+[13, &quot;Associate Principal&quot;, 350, 8, &quot;N&quot;],
+[14, &quot;Associate Principal&quot;, 650, 5, &quot;N&quot;],
+[15, &quot;&quot;, 30, 23, &quot;N&quot;],
+[16, &quot;&quot;, 0, 5, &quot;N&quot;],
+[17, &quot;&quot;, 20, 12, &quot;N&quot;],
+[18, &quot;&quot;, 0, 12, &quot;N&quot;],
+[19, &quot;&quot;, 60, 0, &quot;N&quot;],
+[20, &quot;Associate Principal&quot;, 300, 30, &quot;Y&quot;],
+[21, &quot;&quot;, 40, 32, &quot;N&quot;],
+[22, &quot;Principal&quot;, 800, 6, &quot;N&quot;],
+[23, &quot;&quot;, 400, 7, &quot;N&quot;],
+[24, &quot;Assistant Principal&quot;, 0, 32, &quot;N&quot;],
+[25, &quot;&quot;, 20, 13, &quot;N&quot;],
+[26, &quot;&quot;, 60, 39, &quot;N&quot;],
+[27, &quot;Assistant Principal&quot;, 0, 0, &quot;N&quot;],
+[28, &quot;&quot;, 240, 33, &quot;N&quot;],
+[29, &quot;Assistant Principal&quot;, 0, 39, &quot;N&quot;],
+[30, &quot;&quot;, 60, 22, &quot;N&quot;],
+[31, &quot;Associate Principal&quot;, 775, 2, &quot;Y&quot;],
+[32, &quot;&quot;, 90, 23, &quot;N&quot;],
+[33, &quot;&quot;, 60, 32, &quot;N&quot;],
+[34, &quot;&quot;, 40, 36, &quot;N&quot;],
+[35, &quot;&quot;, 30, 0, &quot;N&quot;],
+[36, &quot;&quot;, 50, 36, &quot;N&quot;],
+[37, &quot;&quot;, 300, 32, &quot;N&quot;],
+[38, &quot;Principal&quot;, 700, 37, &quot;N&quot;],
+[39, &quot;&quot;, 70, 41, &quot;N&quot;],
+[40, &quot;&quot;, 94, 40, &quot;N&quot;],
+[41, &quot;Principal&quot;, 600, 1, &quot;Y&quot;],
+[42, &quot;Principal&quot;, 1500, 6, &quot;Y&quot;],
+[43, &quot;&quot;, 20, 9, &quot;N&quot;],
+[44, &quot;&quot;, 35, 16, &quot;N&quot;],
+[45, &quot;Principal&quot;, 1500, 15, &quot;N&quot;],
+[46, &quot;&quot;, 20, 3, &quot;N&quot;],
+[47, &quot;Assistant Principal&quot;, 0, 6, &quot;N&quot;],
+[48, &quot;Principal&quot;, 0, 44, &quot;N&quot;],
+[49, &quot;&quot;, 30, 5, &quot;N&quot;],
+[50, &quot;&quot;, 20, 38, &quot;N&quot;],
+[51, &quot;&quot;, 40, 18, &quot;N&quot;],
+[52, &quot;&quot;, 90, 16, &quot;N&quot;],
+[53, &quot;&quot;, 60, 21, &quot;N&quot;],
+[54, &quot;&quot;, 35, 24, &quot;N&quot;],
+[55, &quot;&quot;, 40, 25, &quot;N&quot;],
+[56, &quot;Associate Principal&quot;, 400, 21, &quot;N&quot;],
+[57, &quot;&quot;, 75, 24, &quot;N&quot;],
+[58, &quot;&quot;, 20, 11, &quot;N&quot;],
+[59, &quot;&quot;, 40, 33, &quot;N&quot;],
+[60, &quot;&quot;, 50, 33, &quot;N&quot;],
+[61, &quot;Associate Principal&quot;, 450, 30, &quot;N&quot;],
+[62, &quot;&quot;, 50, 25, &quot;N&quot;],
+[63, &quot;&quot;, 80, 27, &quot;N&quot;],
+[64, &quot;&quot;, 50, 30, &quot;N&quot;],
+[65, &quot;&quot;, 0, 0, &quot;N&quot;],
+[66, &quot;&quot;, 65, 17, &quot;N&quot;],
+[67, &quot;&quot;, 20, 16, &quot;N&quot;],
+[68, &quot;Principal&quot;, 1400, 37, &quot;Y&quot;],
+[69, &quot;&quot;, 550, 19, &quot;N&quot;],
+[70, &quot;Principal&quot;, 1300, 10, &quot;Y&quot;],
+[71, &quot;&quot;, 50, 32, &quot;N&quot;],
+[72, &quot;&quot;, 150, 23, &quot;N&quot;],
+[73, &quot;Principal&quot;, 600, 33, &quot;Y&quot;],
+[74, &quot;&quot;, 75, 30, &quot;N&quot;],
+[75, &quot;Associate Principal&quot;, 350, 26, &quot;Y&quot;],
+[76, &quot;&quot;, 60, 40, &quot;N&quot;],
+[77, &quot;&quot;, 50, 25, &quot;N&quot;],
+[78, &quot;&quot;, 75, 40, &quot;N&quot;],
+[79, &quot;&quot;, 20, 5, &quot;N&quot;],
+[80, &quot;&quot;, 60, 32, &quot;N&quot;],
+[81, &quot;&quot;, 400, 27, &quot;N&quot;],
+[82, &quot;&quot;, 100, 32, &quot;N&quot;],
+[83, &quot;&quot;, 125, 28, &quot;N&quot;],
+[84, &quot;&quot;, 60, 14, &quot;N&quot;],
+[85, &quot;&quot;, 204, 36, &quot;N&quot;],
+[86, &quot;&quot;, 75, 41, &quot;N&quot;],
+[87, &quot;Principal&quot;, 1500, 34, &quot;Y&quot;],
+[88, &quot;Assistant Principal&quot;, 0, 34, &quot;N&quot;],
+[89, &quot;&quot;, 160, 5, &quot;N&quot;],
+[90, &quot;&quot;, 60, 34, &quot;N&quot;],
+[91, &quot;Principal&quot;, 1700, 5, &quot;Y&quot;],
+[92, &quot;Associate Principal&quot;, 400, 42, &quot;Y&quot;],
+[93, &quot;Principal&quot;, 1400, 34, &quot;Y&quot;],
+[94, &quot;&quot;, 110, 22, &quot;N&quot;],
+[95, &quot;&quot;, 200, 21, &quot;N&quot;],
+[96, &quot;&quot;, 120, 15, &quot;N&quot;],
+[97, &quot;&quot;, 75, 28, &quot;N&quot;],
+[98, &quot;Principal&quot;, 800, 12, &quot;Y&quot;],
+[99, &quot;Associate Principal&quot;, 753.46, 14, &quot;Y&quot;],
+[100, &quot;Associate Principal&quot;, 600, 7, &quot;Y&quot;],
+[101, &quot;&quot;, 30, 2, &quot;N&quot;],
+[102, &quot;&quot;, 20, 13, &quot;N&quot;],
+[103, &quot;&quot;, 0, 2, &quot;N&quot;]
+]}
+]}
+&lt;/deliverable&gt;
+
+&lt;notes&gt;
+Model is fully formula-driven: change Inputs only. Placeholder calendar year is 2025 (Inputs!B2). Payroll tax is exact on annual totals; quarterly tax timing is approximate for the few highest-paid musicians who cross the $119,741 limit in Q3 (see README). Data flags (employees #35, #65, six titled roles with no overscale, #99 non-round overscale) are listed on the README tab for confirmation.
+&lt;/notes&gt;</pre></body></html>

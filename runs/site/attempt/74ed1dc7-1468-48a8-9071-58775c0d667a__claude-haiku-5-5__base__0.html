@@ -1,0 +1,539 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Managers attempt</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#1b7f3b;--bad:#b3261e;--card:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eaeaea;--mut:#9a9a9a;--line:#2a2a2a;--ok:#5fc47f;--bad:#ff6b63;--card:#1e1e1e}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:1100px;margin:auto}
+a{color:inherit}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:6px;font-size:13px;max-height:600px;overflow:auto}
+.card{background:var(--card);padding:12px 14px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--card);font-size:12px}
+details.help{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+details.help summary{cursor:pointer;font-weight:600}details.help table{margin-top:8px}details.help td:first-child{white-space:nowrap;font-weight:600;width:130px}
+details.help p{margin:8px 0}
+</style></head><body>
+<p class="mut"><a href="../index.html">Reliability tax runs</a></p><h1>Sales Managers · claude-haiku-5-5 · attempt 0</h1>
+<p class=mut>outcome <b>ok</b> · cost $0.005 · in 491 + cached 0 · out 9825 · 46s</p>
+<details class=help><summary>What am I looking at?</summary><p class=mut>Everything recorded for a single attempt: the header, the grades, the deliverable as the grader saw it, and the raw model output.</p><table><tr><td>outcome</td><td class=mut>Same meaning as on the task page. Only ok attempts are graded by the model grader.</td></tr><tr><td>in / cached / out</td><td class=mut>Input tokens billed at full price, input tokens served from the prompt cache at a discount, and output tokens including hidden reasoning.</td></tr><tr><td>Grades</td><td class=mut>One column per grader rep. Each rep is an independent grading call. Share per rep is the rubric share that rep assigned. Acceptance uses a majority vote across reps.</td></tr><tr><td>Evidence</td><td class=mut>The grader's quoted justification for its pass or fail on that item, from rep 0. This is where to check whether the grader is right.</td></tr><tr><td>Deliverable</td><td class=mut>The file the model's output was rendered into, with its mechanical facts (type, pages, sheets, word count) and the extracted text. The grader sees exactly this.</td></tr><tr><td>Raw model output</td><td class=mut>The unprocessed text the model returned, including the deliverable tags.</td></tr></table></details>
+<h2>Grades</h2><p class=mut>share per rep: 0.94 · penalties hit: 0</p>
+<table><tr><th class=num>Pts</th><th>Criterion</th><th>Rep 0</th><th>Evidence (rep 0)</th></tr>
+<tr><td class=num>+2</td><td>The submission is delivered as a Microsoft Word document with a .docx extension.</td><td class=ok>pass</td><td class=mut>file ext: .docx</td></tr>
+<tr><td class=num>+2</td><td>The proposal states the goal is to make reporting clear and understandable by all functions without interpretation (paraphrase acceptable).</td><td class=ok>pass</td><td class=mut>Leadership: One source of truth for the Key Accounts order book, with no manual interpretation required.</td></tr>
+<tr><td class=num>+2</td><td>The proposal clearly indicates that new order types are additions to the existing Pre-Order, Re-Order, and Bulk types.</td><td class=ok>pass</td><td class=mut>Keeping and tightening three existing types: Pre-Order, Re-Order, and Bulk... Adding four new types</td></tr>
+<tr><td class=num>+2</td><td>The proposal introduces at least one new order type beyond Pre-Order, Re-Order, and Bulk.</td><td class=ok>pass</td><td class=mut>Adding four new types: Allocation Parent Pre-Order... Stock Clearance</td></tr>
+<tr><td class=num>+2</td><td>Each proposed order type has a unique name that does not duplicate any other proposed or existing type name.</td><td class=ok>pass</td><td class=mut>Allocation Parent Pre-Order; Allocation Release Order; Direct Shipment; Stock Clearance</td></tr>
+<tr><td class=num>+2</td><td>Each proposed order type includes at least one explicit business rationale for why it is needed.</td><td class=ok>pass</td><td class=mut>Rationale: Removes the need to cancel parent POs manually</td></tr>
+<tr><td class=num>+2</td><td>For each proposed order type, the proposal states at least one specific way it improves reporting clarity or accuracy.</td><td class=ok>pass</td><td class=mut>Keeps US stock and ATS reporting clean, so Demand Planning is not forced to explain shortfalls</td></tr>
+<tr><td class=num>+2</td><td>The proposal recognizes the existing base order types (Pre-Order, Re-Order, Bulk), allowing minor variations in hyphenation or capitalization.</td><td class=ok>pass</td><td class=mut>We currently run three order types (Pre-Order, Re-Order, Bulk)</td></tr>
+<tr><td class=num>+2</td><td>The proposal references at least one specific challenge or use case from the reference file by name or description.</td><td class=ok>pass</td><td class=mut>Harbor &amp; March parent POs are placeholders that are not ship-ready and are later broken into 7 DCs and ~200 store SOs</td></tr>
+<tr><td class=num>+1</td><td>At least one referenced challenge or use case from the reference file is explicitly mapped to a proposed order type</td><td class=ok>pass</td><td class=mut>Removes the need to cancel parent POs manually, which is the main source of inflated order books</td></tr>
+<tr><td class=num>+1</td><td>Argues how a proposed order type addresses a challenge referenced from the reference file</td><td class=ok>pass</td><td class=mut>The reference documents already cite Direct Shipments as a special opportunity that KAMs need to see. Today it is not reported separately.</td></tr>
+<tr><td class=num>+2</td><td>For each proposed order type, the proposal states at least one difference between the proposed order type versus the existing base types (Pre-Order, Re-Order, Bulk).</td><td class=ok>pass</td><td class=mut>Does not add to committed bookings, to avoid double counting. It counts toward Released / Shippable volume</td></tr>
+<tr><td class=num>+1</td><td>If changes to Pre-Order, Re-Order, or Bulk are suggested, the revised definition is stated</td><td class=ok>pass</td><td class=mut>Forecast Bulk (renamed from &quot;Bulk&quot;) | Reservation of production or stock placed by the KAM for expected chase demand. Not customer demand and not revenue.</td></tr>
+<tr><td class=num>+1</td><td>If changes to Pre-order, Re-Order, or Bulk are suggested, the reason for the change are stated.</td><td class=ok>pass</td><td class=mut>Rationale for rename: &quot;Bulk&quot; is currently used for both the parent-level reservation for chase demand and the parent-level placeholder</td></tr>
+<tr><td class=num>+1</td><td>The proposal states the intended assignment level for order types (PO header, line level, or both).</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>If line-level assignment is allowed, the proposal describes how mixed-type POs are handled</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>The proposal specifies at least one measurable entry criterion for a proposed order type.</td><td class=ok>pass</td><td class=mut>Date of receipt against the season sell-in deadline (within the window: Pre-Order; after the window: Re-Order)</td></tr>
+<tr><td class=num>+1</td><td>The proposal identifies at least one ERP field or code to tag an order type.</td><td class=ok>pass</td><td class=mut>Classification Status: Auto-classified, Manually Reclassified (with reason code), or Pending Classification.</td></tr>
+<tr><td class=num>+1</td><td>The proposal explains how at least one new order type reduces misreporting or manual interpretation with a concrete example or mechanism.</td><td class=ok>pass</td><td class=mut>Committed Bookings do not change.</td></tr>
+<tr><td class=num>+1</td><td>The proposal cites at least one challenge from the reference file related to unclear POs, or reporting delays, or manual errors.</td><td class=ok>pass</td><td class=mut>Accounts send wrong order types via EDI, or mapping is incorrect</td></tr>
+<tr><td class=num>+1</td><td>The proposal mentions at least one specific inefficiency or data accuracy issue that the new order type(s) will solve.</td><td class=ok>pass</td><td class=mut>Pre-order cancellation rate is overstated</td></tr>
+<tr><td class=num>+1</td><td>The proposal mentions considerations for growth/scale in relation to the new order type(s).</td><td class=bad>fail</td><td class=mut>none</td></tr>
+<tr><td class=num>+1</td><td>The proposal includes at least one validation or automation rule to help enforce correct order-type selection.</td><td class=ok>pass</td><td class=mut>Every Allocation Release must reference a valid parent. Releases that exceed the parent&#x27;s open balance are held for review.</td></tr>
+<tr><td class=num>+1</td><td>The proposal recommends governance on who can assign or change an order type (role-based).</td><td class=ok>pass</td><td class=mut>Nominate a single business owner for order type governance (recommended: Sales Operations), with Demand Planning and Finance as required approvers for changes.</td></tr>
+<tr><td class=num>+1</td><td>The proposal suggests training, guides, or enablement materials to help teams adopt the new order type(s).</td><td class=ok>pass</td><td class=mut>Publish order type guide and reporting definitions</td></tr>
+<tr><td class=num>+1</td><td>The proposal outlines a high-level rollout or pilot plan for implementing the new order type(s).</td><td class=ok>pass</td><td class=mut>Phase 3: Pilot (Weeks 9–12) Pilot with Harbor &amp; March</td></tr>
+<tr><td class=num>+1</td><td>The proposal lists at least one risk of adding the new order type(s) and a corresponding mitigation action.</td><td class=ok>pass</td><td class=mut>Allocation releases exceed parent balance | Hard validation with hold for review</td></tr>
+<tr><td class=num>+1</td><td>The proposal avoids redefining operational statuses (e.g., Allocated, Shipped) as order types or keeps order types focused on business intent.</td><td class=ok>pass</td><td class=mut>The order type field is doing too many jobs... shipping status at the same time. The fix is to give each job its own clear definition</td></tr>
+<tr><td class=num>+1</td><td>The proposal includes a brief executive summary or closing section that summarizes recommendations or next steps.</td><td class=ok>pass</td><td class=mut>1. Executive Summary</td></tr>
+<tr><td class=num>+1</td><td>The proposal mentions at least one way leadership benefits from the change (e.g., cleaner reporting or faster insight).</td><td class=ok>pass</td><td class=mut>Allows leadership to measure the true effect of markdown activity on the Key Accounts book.</td></tr>
+<tr><td class=num>+1</td><td>The proposal references positive impact on key accounts and/or account managers (e.g., improved visibility, fewer clarification requests).</td><td class=ok>pass</td><td class=mut>KAMs | Clear split of what the account committed to versus what it chased.</td></tr>
+<tr><td class=num>+1</td><td>The proposal includes at least one measurable KPI to track adoption or data quality of order-type tagging (e.g., % of orders with a non-null type code).</td><td class=ok>pass</td><td class=mut>Orders auto-classified correctly on receipt | 95% or higher within one season</td></tr>
+<tr><td class=num>+1</td><td>The proposal suggests maintaining an audit trail or change log for order type changes.</td><td class=ok>pass</td><td class=mut>The audit trail records who changed it, when, and from what to what.</td></tr>
+<tr><td class=num>+1</td><td>The proposal provides an exception-handling step for correcting misclassified orders and updating reports.</td><td class=ok>pass</td><td class=mut>Controlled reclassification: Order type can be changed after confirmation only through a logged change with a reason code.</td></tr>
+<tr><td class=num>+5</td><td>Overall formatting and style of the deliverable</td><td class=ok>pass</td><td class=mut>Numbered sections, summary tables, roadmap, risks table, decisions requested, appendix example</td></tr>
+</table>
+<h2>Deliverable</h2>
+<div class=card><b>74ed1dc7-1468-48a8-9071-58775c0d667a__claude-haiku-5-5__base__0__0__KA_Order_Type_Proposal.docx</b> <span class=mut>{&quot;ext&quot;: &quot;.docx&quot;, &quot;bytes&quot;: 44607, &quot;words&quot;: 1920, &quot;pages_est&quot;: 4.3, &quot;chars&quot;: 18039}</span></div><pre>Key Accounts Order Type Framework: Proposal for New ERP Order Types
+Prepared for: Project Management Team and Leadership Team Prepared by: Sales Management, Key Accounts Status: Proposal for decision
+---
+1. Executive Summary
+Our new ERP gives us the ability to define order types with system rules, which the legacy process did not. We currently run three order types (Pre-Order, Re-Order, Bulk) and use them to describe four different realities: committed buys, chase business, forecast reservations, and multi-DC allocations. Because of this, Key Accounts order books cannot be read without someone explaining them.
+This proposal recommends:
+Keeping and tightening three existing types: Pre-Order, Re-Order, and Bulk (renamed Forecast Bulk).
+Adding four new types:
+Allocation Parent Pre-Order (committed parent PO held as a balance)
+Allocation Release Order (ship-ready child order drawn from the parent)
+Direct Shipment (fulfilled outside US stock)
+Stock Clearance (end-of-life inventory sales)
+Adding an EDI classification control so that orders arriving with the wrong type are held for review or auto-corrected, rather than flowing into the order book mislabeled.
+Together these changes separate committed, chase, forecast, allocation, and special-opportunity business. They also remove the need for manual parent PO cancellations, which currently inflate the order book and distort cancellation reporting.
+---
+2. Problem Statement
+Root cause: The order type field is doing too many jobs. It describes the commercial intent, the supply source, the fulfillment path, and the shipping status at the same time. The fix is to give each job its own clear definition, with each order type covering one commercial meaning.
+---
+3. Design Principles
+One order type = one commercial meaning. A reader should know what an order is from its type alone, without opening the PO.
+Committed, chase, and forecast business must never be mixed in the same type.
+Booked and shippable views are separate. A parent placeholder is a booking, not a shipment. A child release is a shipment, not a new booking.
+No double counting. Each unit of demand is counted once in each reporting view.
+Minimal types. We only add a type when it changes a reporting, planning, or prioritization decision. Attributes handle everything else.
+Manual intervention is the exception. Rules should classify orders automatically, with human review only for exceptions.
+---
+4. Proposed Order Type Framework
+4.1 Existing Order Types (Refined)
+Rationale for rename: &quot;Bulk&quot; is currently used for both the parent-level reservation for chase demand and the parent-level placeholder for allocated committed buys. &quot;Forecast Bulk&quot; makes it clear that this is planning supply, not customer orders. It also removes any risk that a committed buy is mistaken for a forecast.
+4.2 Proposed New Order Types
+A. Allocation Parent Pre-Order
+Definition: A committed PO from a KA parent account that is not ship-ready. It is held as a balance and drawn down by Allocation Release Orders as the account releases stores and DCs.
+Example: Harbor &amp; March PO for a full season, to be allocated to 7 DCs and ~200 stores.
+Booking treatment: Counts once as committed booked value at the parent level. Its open balance is shown as &quot;Unreleased Committed&quot; and does not appear in shipping plans.
+Lifecycle: Created at sell-in → balance drawn down by releases → closed automatically when balance reaches zero or is closed at season end with a reason code.
+Rationale:
+Removes the need to cancel parent POs manually, which is the main source of inflated order books and misstated cancellation rates.
+Keeps the committed buy visible as a pre-order, so Pre-Order revenue reporting is accurate.
+Gives Demand Planning and Sales Ops a clear view of how much of a committed buy has not yet been released.
+B. Allocation Release Order
+Definition: A ship-ready order (typically one per DC or store, received via EDI) that is linked to an Allocation Parent Pre-Order. Each release reduces the parent balance by the released quantity.
+Booking treatment: Does not add to committed bookings, to avoid double counting. It counts toward Released / Shippable volume and appears in logistics shipping plans.
+Lifecycle: Created via EDI or manually → linked to parent → shipped → closed.
+Rationale:
+Gives Logistics an accurate, ship-ready view of volume by month and by DC, without inflated quantities.
+Replaces the current manual step of reconciling 200+ store SOs against a parent PO.
+Allows release timing to be tracked against the 30–45 day ship-date window.
+Control: Every Allocation Release must reference a valid parent. Releases that exceed the parent&#x27;s open balance are held for review.
+C. Direct Shipment
+Definition: An order fulfilled from outside US stock. This includes factory-direct shipments, ocean-direct shipments to the account, and any order the account requires that US stock cannot support.
+Booking treatment: Reported as a separate revenue stream. It is not counted in US stock fulfillment reporting or ATS consumption.
+Attributes required: Fulfillment origin, expected ship window, and reason code (for example, &quot;Stock not available in US&quot;).
+Rationale:
+The reference documents already cite Direct Shipments as a special opportunity that KAMs need to see. Today it is not reported separately.
+Keeps US stock and ATS reporting clean, so Demand Planning is not forced to explain shortfalls that were fulfilled elsewhere.
+Gives Finance clear visibility of the margin and landed-cost profile of these orders.
+D. Stock Clearance
+Definition: Sale of end-of-life, excess, or discontinued inventory at reduced pricing, typically with a closing window or a set quantity.
+Booking treatment: Reported separately from full-price Pre-Order and Re-Order business, with its own margin and sell-through metrics.
+Attributes required: Clearance program name, price tier, and the inventory source.
+Rationale:
+Stops clearance business from inflating Re-Order or Pre-Order performance and misleading KAMs about the health of full-price business.
+Gives KAMs a clear view of how clearance affects the account&#x27;s sell-through history when planning the next season.
+Allows leadership to measure the true effect of markdown activity on the Key Accounts book.
+---
+5. Order Type Summary
+---
+6. Supporting Attributes (Not New Order Types)
+To keep the framework simple, the following are captured as attributes on all orders, not as separate types:
+Launch Priority flag: Used by Sales Ops and Customer Service to prioritize launch and committed orders. Applies to Pre-Order and Allocation Release.
+Supply Source: Forecast Bulk, ATS, Direct, or Committed Production. Enables Demand Planning to measure how much chase demand was met by Bulk versus ATS.
+Classification Status: Auto-classified, Manually Reclassified (with reason code), or Pending Classification.
+Origin: EDI, Manual Entry, or Portal.
+Season and Season Deadline Date.
+Considered and not recommended as order types:
+Chase – Bulk Fulfilled vs. Chase – ATS Fulfilled: Captured through the Supply Source attribute. Splitting into two types would add complexity without changing a commercial decision.
+Launch Pre-Order: Captured through the Launch Priority flag.
+Replenishment: Overlaps with Re-Order. Captured by the chase definition.
+Draft status for all EDI orders: Would delay ship-ready flows and add manual review load on every order. See Section 7 for the recommended alternative.
+---
+7. EDI Classification and Manual Override Controls
+Question raised: Should orders come in as drafts and only be confirmed after review?
+Recommendation: No, not for all orders. Instead, use a Pending Classification hold for exceptions only.
+Proposed logic:
+Auto-classify on receipt using rules based on:
+Date of receipt against the season sell-in deadline (within the window: Pre-Order; after the window: Re-Order)
+Account and PO structure (for example, a parent PO with a multi-DC or store breakdown: Allocation Parent Pre-Order)
+Ship-ready child PO referencing an existing parent: Allocation Release
+Trading-partner mapping (the EDI mapping is the single source for order type, with a mapping table reviewed each season)
+Hold for review if the rules return a conflicting or unclear result, for example:
+An order arrives as Re-Order but references a Pre-Order PO number
+An order exceeds the open balance of its parent
+A Direct Shipment or Clearance flag is received without a required attribute
+Controlled reclassification: Order type can be changed after confirmation only through a logged change with a reason code. The audit trail records who changed it, when, and from what to what.
+Monthly exception report to Sales Ops and Demand Planning, showing the percentage of orders auto-classified, the number of manual reclassifications, and the top account-level causes.
+Why this is better than drafts: Most orders are classified correctly by rule. Holds only apply to exceptions, so the manual load stays small while the order book stays accurate.
+---
+8. Reporting Definitions
+Key reporting rules:
+Committed Bookings and Released Volume are never summed together. Bookings are the commercial view; releases are the fulfillment view.
+Forecast Bulk is never included in bookings or revenue.
+Allocation closures at season end are reported separately from customer cancellations.
+---
+9. Stakeholder Benefits
+---
+10. Implementation Roadmap
+Phase 1: Design and Alignment (Weeks 1–3)
+Confirm order type definitions and reporting rules with KAMs, Demand Planning, Logistics, Sales Ops, and Finance
+Map EDI order types and purpose codes for the top 10 KA accounts, starting with Harbor &amp; March
+Agree on attribute list and reason codes
+Phase 2: Configuration and Build (Weeks 4–8)
+Configure the four new order types and the renamed Forecast Bulk in the ERP
+Build auto-classification rules and Pending Classification hold logic
+Build parent-child linkage and balance drawdown for Allocation orders
+Build reporting views for each metric in Section 8
+Phase 3: Pilot (Weeks 9–12)
+Pilot with Harbor &amp; March for one full season sell-in and allocation cycle
+Run parallel reporting against the legacy view for one cycle to validate totals
+Track exception volumes and tune rules
+Phase 4: Rollout and Governance (Weeks 13–16)
+Roll out to all Key Accounts
+Publish order type guide and reporting definitions
+Establish monthly exception review with Sales Ops and Demand Planning
+Retire manual parent PO cancellation as a standard practice
+---
+11. Success Measures
+---
+12. Risks and Mitigations
+---
+13. Decisions Requested from Leadership
+Approve the three refined order types (Pre-Order, Re-Order, Forecast Bulk) and the four new types (Allocation Parent Pre-Order, Allocation Release, Direct Shipment, Stock Clearance).
+Approve the Pending Classification hold approach in place of draft status for all EDI orders.
+Approve Harbor &amp; March as the pilot account for one full season cycle.
+Nominate a single business owner for order type governance (recommended: Sales Operations), with Demand Planning and Finance as required approvers for changes.
+Confirm that manual parent PO cancellations are retired as a standard practice once the Allocation Parent Pre-Order is live.
+---
+Appendix A: Example Scenario (Harbor &amp; March)
+Harbor &amp; March sends a season PO for 100,000 units before the sell-in deadline. It is entered as an Allocation Parent Pre-Order. Committed Bookings increase by 100,000 units.
+Over the following 30–45 days, the account sends EDI releases to seven DCs and about 200 stores. Each is entered as an Allocation Release Order linked to the parent. Released Volume increases and the parent&#x27;s Unreleased Committed balance decreases. Committed Bookings do not change.
+Two months later, the account requests 3,000 additional units through a Re-Order. The Re-Order draws first from Forecast Bulk and then from ATS. Chase Bookings increase by 3,000 units, and Forecast Bulk reduces by the amount consumed.
+Late in the season, 5,000 units of leftover inventory are sold to the account as a Stock Clearance order. These are reported separately with their own margin.
+The account also needs 1,200 units from a factory-direct shipment that US stock cannot support. This is a Direct Shipment and is reported as its own revenue stream.
+At season end, the KAM can show exactly what the account committed to, what it chased, what was forecast, and which special opportunities were used, all from the order book without investigating individual POs.
+
+Issue | Current Impact | Functions Affected
+Harbor &amp; March parent POs are placeholders that are not ship-ready and are later broken into 7 DCs and ~200 store SOs | Order book is overstated until the parent is manually cancelled, which is often missed | Logistics, Demand Planning, Finance
+Parent PO cancellations are used to clear placeholders | Pre-order cancellation rate is overstated | Sales Ops, Finance, KAMs
+Bulks are used for chase reservations, and committed buys can also be placed against Bulks | Committed business is not visible as pre-order; forecast consumption is unclear | Demand Planning, KAMs
+Accounts send wrong order types via EDI, or mapping is incorrect | Re-order vs. pre-order mix is misreported; allocation priority and bulk drawdown are wrong | Sales Ops, Customer Service, Demand Planning
+Order type cannot be changed manually in the new ERP | Errors cannot be fixed quickly; workarounds return | All
+Direct shipments and clearance business are not separately identified | KAMs cannot see special opportunities or their margin impact; leadership cannot assess them | KAMs, Finance, Leadership
+
+Order Type | Revised Definition | Counts Toward | Supply Source
+Pre-Order | Committed buy placed at or before season sell-in deadline. Not dependent on Bulk or ATS. Covers standard single-ship POs and receives a PO number. | Committed Bookings (reported as committed revenue) | Season production / reserved committed inventory
+Re-Order (Chase) | Demand placed beyond the committed pre-season plan, reflecting in-season sell-through. Draws from Forecast Bulk first, then ATS. | Chase Bookings | Forecast Bulk, then ATS
+Forecast Bulk *(renamed from &quot;Bulk&quot;)* | Reservation of production or stock placed by the KAM for expected chase demand. Not customer demand and not revenue. Re-Orders consume it automatically. | Forecast / Supply Plan (not revenue) | Production reservation
+
+Order Type | Status | Commercial Meaning | Reporting Bucket | Revenue? | Logistics View?
+Pre-Order | Existing (refined) | Committed buy | Committed | Yes | Yes (single-ship)
+Re-Order | Existing (refined) | Chase | Chase | Yes | Yes
+Forecast Bulk | Existing (renamed) | Supply reservation | Forecast | No | No
+Allocation Parent Pre-Order | New | Committed buy, allocation pending | Committed (parent balance) | Yes (booked) | No (balance only)
+Allocation Release | New | Ship-ready child of committed buy | Released (no new booking) | No (already booked) | Yes
+Direct Shipment | New | Fulfilled outside US stock | Special: Direct | Yes | Yes (separate lane)
+Stock Clearance | New | Liquidation sale | Special: Clearance | Yes | Yes
+
+Metric | Definition | Primary Owner
+Committed Bookings | Pre-Order value + Allocation Parent Pre-Order value (booked at parent level) | Sales Ops / Finance
+Unreleased Committed | Open balance on Allocation Parent Pre-Orders | Logistics / Demand Planning
+Released Volume | Allocation Release quantities by ship month and DC | Logistics
+Chase Bookings | Re-Order value | KAMs / Demand Planning
+Forecast Reserved | Open Forecast Bulk quantity | Demand Planning
+Bulk Conversion Rate | Re-Order quantity consuming Forecast Bulk ÷ total Forecast Bulk | Demand Planning
+Direct Shipment Revenue | Direct Shipment value | KAMs / Finance
+Clearance Revenue and Margin | Stock Clearance value and margin | Finance / Leadership
+Pre-Order Cancellation Rate | Cancelled Pre-Order and Parent value ÷ Pre-Order booked (excluding allocation closures) | Sales Ops / Finance
+
+Stakeholder | What They Gain
+KAMs | Clear split of what the account committed to versus what it chased. Visibility of Direct Shipment and Clearance opportunities for next-season planning.
+Demand Planning | Clear separation of committed, chase, and forecast demand. Bulk conversion rate to measure forecast accuracy.
+Logistics | Ship-ready volume by month and DC without inflated parent placeholders.
+Sales Ops | Launch priority and committed buys identified without investigating individual POs.
+Customer Service | Clear order type on every order, reducing questions about pre-order versus re-order status.
+Finance | Accurate committed revenue, separate special-opportunity revenue, and cleaner cancellation reporting.
+Leadership | One source of truth for the Key Accounts order book, with no manual interpretation required.
+
+Measure | Target
+Orders auto-classified correctly on receipt | 95% or higher within one season
+Manual parent PO cancellations | Zero for allocated committed buys
+Variance between parent balance and released volume at month end | Zero unexplained variance
+Time to explain the order book to other functions | Eliminated for standard reporting; reports are self-explanatory
+Pre-Order cancellation rate accuracy | Restated on a like-for-like basis for the pilot season
+
+Risk | Mitigation
+Account EDI mappings are inconsistent across trading partners | Mapping review before go-live; trading-partner mapping table owned by Sales Ops
+Allocation releases exceed parent balance | Hard validation with hold for review
+Teams continue to use Bulk for committed buys during transition | Clear order type guide; training; Forecast Bulk renamed to prevent confusion
+Historical data does not map cleanly to new types | Map legacy orders using a documented mapping; flag prior-season comparisons as restated
+Over-classification creates too many holds | Tune rules during pilot; target exception rate below an agreed threshold
+Users request additional order types over time | Governance board approves any new type against the principle of one commercial meaning per type</pre>
+<h2>Raw model output</h2><pre>&lt;deliverable name=&quot;KA_Order_Type_Proposal.docx&quot; type=&quot;docx&quot;&gt;
+
+# Key Accounts Order Type Framework: Proposal for New ERP Order Types
+
+**Prepared for:** Project Management Team and Leadership Team
+**Prepared by:** Sales Management, Key Accounts
+**Status:** Proposal for decision
+
+---
+
+## 1. Executive Summary
+
+Our new ERP gives us the ability to define order types with system rules, which the legacy process did not. We currently run three order types (Pre-Order, Re-Order, Bulk) and use them to describe four different realities: committed buys, chase business, forecast reservations, and multi-DC allocations. Because of this, Key Accounts order books cannot be read without someone explaining them.
+
+This proposal recommends:
+
+- **Keeping and tightening three existing types:** Pre-Order, Re-Order, and Bulk (renamed **Forecast Bulk**).
+- **Adding four new types:**
+  1. **Allocation Parent Pre-Order** (committed parent PO held as a balance)
+  2. **Allocation Release Order** (ship-ready child order drawn from the parent)
+  3. **Direct Shipment** (fulfilled outside US stock)
+  4. **Stock Clearance** (end-of-life inventory sales)
+- **Adding an EDI classification control** so that orders arriving with the wrong type are held for review or auto-corrected, rather than flowing into the order book mislabeled.
+
+Together these changes separate committed, chase, forecast, allocation, and special-opportunity business. They also remove the need for manual parent PO cancellations, which currently inflate the order book and distort cancellation reporting.
+
+---
+
+## 2. Problem Statement
+
+| Issue | Current Impact | Functions Affected |
+|---|---|---|
+| Harbor &amp; March parent POs are placeholders that are not ship-ready and are later broken into 7 DCs and ~200 store SOs | Order book is overstated until the parent is manually cancelled, which is often missed | Logistics, Demand Planning, Finance |
+| Parent PO cancellations are used to clear placeholders | Pre-order cancellation rate is overstated | Sales Ops, Finance, KAMs |
+| Bulks are used for chase reservations, and committed buys can also be placed against Bulks | Committed business is not visible as pre-order; forecast consumption is unclear | Demand Planning, KAMs |
+| Accounts send wrong order types via EDI, or mapping is incorrect | Re-order vs. pre-order mix is misreported; allocation priority and bulk drawdown are wrong | Sales Ops, Customer Service, Demand Planning |
+| Order type cannot be changed manually in the new ERP | Errors cannot be fixed quickly; workarounds return | All |
+| Direct shipments and clearance business are not separately identified | KAMs cannot see special opportunities or their margin impact; leadership cannot assess them | KAMs, Finance, Leadership |
+
+**Root cause:** The order type field is doing too many jobs. It describes the commercial intent, the supply source, the fulfillment path, and the shipping status at the same time. The fix is to give each job its own clear definition, with each order type covering one commercial meaning.
+
+---
+
+## 3. Design Principles
+
+1. **One order type = one commercial meaning.** A reader should know what an order is from its type alone, without opening the PO.
+2. **Committed, chase, and forecast business must never be mixed in the same type.**
+3. **Booked and shippable views are separate.** A parent placeholder is a booking, not a shipment. A child release is a shipment, not a new booking.
+4. **No double counting.** Each unit of demand is counted once in each reporting view.
+5. **Minimal types.** We only add a type when it changes a reporting, planning, or prioritization decision. Attributes handle everything else.
+6. **Manual intervention is the exception.** Rules should classify orders automatically, with human review only for exceptions.
+
+---
+
+## 4. Proposed Order Type Framework
+
+### 4.1 Existing Order Types (Refined)
+
+| Order Type | Revised Definition | Counts Toward | Supply Source |
+|---|---|---|---|
+| **Pre-Order** | Committed buy placed at or before season sell-in deadline. Not dependent on Bulk or ATS. Covers standard single-ship POs and receives a PO number. | Committed Bookings (reported as committed revenue) | Season production / reserved committed inventory |
+| **Re-Order (Chase)** | Demand placed beyond the committed pre-season plan, reflecting in-season sell-through. Draws from Forecast Bulk first, then ATS. | Chase Bookings | Forecast Bulk, then ATS |
+| **Forecast Bulk** *(renamed from &quot;Bulk&quot;)* | Reservation of production or stock placed by the KAM for expected chase demand. Not customer demand and not revenue. Re-Orders consume it automatically. | Forecast / Supply Plan (not revenue) | Production reservation |
+
+**Rationale for rename:** &quot;Bulk&quot; is currently used for both the parent-level reservation for chase demand and the parent-level placeholder for allocated committed buys. &quot;Forecast Bulk&quot; makes it clear that this is planning supply, not customer orders. It also removes any risk that a committed buy is mistaken for a forecast.
+
+### 4.2 Proposed New Order Types
+
+#### A. Allocation Parent Pre-Order
+
+- **Definition:** A committed PO from a KA parent account that is not ship-ready. It is held as a balance and drawn down by Allocation Release Orders as the account releases stores and DCs.
+- **Example:** Harbor &amp; March PO for a full season, to be allocated to 7 DCs and ~200 stores.
+- **Booking treatment:** Counts once as committed booked value at the parent level. Its open balance is shown as &quot;Unreleased Committed&quot; and does not appear in shipping plans.
+- **Lifecycle:** Created at sell-in → balance drawn down by releases → closed automatically when balance reaches zero or is closed at season end with a reason code.
+
+**Rationale:**
+- Removes the need to cancel parent POs manually, which is the main source of inflated order books and misstated cancellation rates.
+- Keeps the committed buy visible as a pre-order, so Pre-Order revenue reporting is accurate.
+- Gives Demand Planning and Sales Ops a clear view of how much of a committed buy has not yet been released.
+
+#### B. Allocation Release Order
+
+- **Definition:** A ship-ready order (typically one per DC or store, received via EDI) that is linked to an Allocation Parent Pre-Order. Each release reduces the parent balance by the released quantity.
+- **Booking treatment:** Does **not** add to committed bookings, to avoid double counting. It counts toward Released / Shippable volume and appears in logistics shipping plans.
+- **Lifecycle:** Created via EDI or manually → linked to parent → shipped → closed.
+
+**Rationale:**
+- Gives Logistics an accurate, ship-ready view of volume by month and by DC, without inflated quantities.
+- Replaces the current manual step of reconciling 200+ store SOs against a parent PO.
+- Allows release timing to be tracked against the 30–45 day ship-date window.
+
+**Control:** Every Allocation Release must reference a valid parent. Releases that exceed the parent&#x27;s open balance are held for review.
+
+#### C. Direct Shipment
+
+- **Definition:** An order fulfilled from outside US stock. This includes factory-direct shipments, ocean-direct shipments to the account, and any order the account requires that US stock cannot support.
+- **Booking treatment:** Reported as a separate revenue stream. It is not counted in US stock fulfillment reporting or ATS consumption.
+- **Attributes required:** Fulfillment origin, expected ship window, and reason code (for example, &quot;Stock not available in US&quot;).
+
+**Rationale:**
+- The reference documents already cite Direct Shipments as a special opportunity that KAMs need to see. Today it is not reported separately.
+- Keeps US stock and ATS reporting clean, so Demand Planning is not forced to explain shortfalls that were fulfilled elsewhere.
+- Gives Finance clear visibility of the margin and landed-cost profile of these orders.
+
+#### D. Stock Clearance
+
+- **Definition:** Sale of end-of-life, excess, or discontinued inventory at reduced pricing, typically with a closing window or a set quantity.
+- **Booking treatment:** Reported separately from full-price Pre-Order and Re-Order business, with its own margin and sell-through metrics.
+- **Attributes required:** Clearance program name, price tier, and the inventory source.
+
+**Rationale:**
+- Stops clearance business from inflating Re-Order or Pre-Order performance and misleading KAMs about the health of full-price business.
+- Gives KAMs a clear view of how clearance affects the account&#x27;s sell-through history when planning the next season.
+- Allows leadership to measure the true effect of markdown activity on the Key Accounts book.
+
+---
+
+## 5. Order Type Summary
+
+| Order Type | Status | Commercial Meaning | Reporting Bucket | Revenue? | Logistics View? |
+|---|---|---|---|---|---|
+| Pre-Order | Existing (refined) | Committed buy | Committed | Yes | Yes (single-ship) |
+| Re-Order | Existing (refined) | Chase | Chase | Yes | Yes |
+| Forecast Bulk | Existing (renamed) | Supply reservation | Forecast | No | No |
+| Allocation Parent Pre-Order | New | Committed buy, allocation pending | Committed (parent balance) | Yes (booked) | No (balance only) |
+| Allocation Release | New | Ship-ready child of committed buy | Released (no new booking) | No (already booked) | Yes |
+| Direct Shipment | New | Fulfilled outside US stock | Special: Direct | Yes | Yes (separate lane) |
+| Stock Clearance | New | Liquidation sale | Special: Clearance | Yes | Yes |
+
+---
+
+## 6. Supporting Attributes (Not New Order Types)
+
+To keep the framework simple, the following are captured as attributes on all orders, not as separate types:
+
+- **Launch Priority flag:** Used by Sales Ops and Customer Service to prioritize launch and committed orders. Applies to Pre-Order and Allocation Release.
+- **Supply Source:** Forecast Bulk, ATS, Direct, or Committed Production. Enables Demand Planning to measure how much chase demand was met by Bulk versus ATS.
+- **Classification Status:** Auto-classified, Manually Reclassified (with reason code), or Pending Classification.
+- **Origin:** EDI, Manual Entry, or Portal.
+- **Season and Season Deadline Date.**
+
+**Considered and not recommended as order types:**
+- **Chase – Bulk Fulfilled vs. Chase – ATS Fulfilled:** Captured through the Supply Source attribute. Splitting into two types would add complexity without changing a commercial decision.
+- **Launch Pre-Order:** Captured through the Launch Priority flag.
+- **Replenishment:** Overlaps with Re-Order. Captured by the chase definition.
+- **Draft status for all EDI orders:** Would delay ship-ready flows and add manual review load on every order. See Section 7 for the recommended alternative.
+
+---
+
+## 7. EDI Classification and Manual Override Controls
+
+**Question raised:** Should orders come in as drafts and only be confirmed after review?
+
+**Recommendation:** No, not for all orders. Instead, use a **Pending Classification hold** for exceptions only.
+
+**Proposed logic:**
+
+1. **Auto-classify on receipt** using rules based on:
+   - Date of receipt against the season sell-in deadline (within the window: Pre-Order; after the window: Re-Order)
+   - Account and PO structure (for example, a parent PO with a multi-DC or store breakdown: Allocation Parent Pre-Order)
+   - Ship-ready child PO referencing an existing parent: Allocation Release
+   - Trading-partner mapping (the EDI mapping is the single source for order type, with a mapping table reviewed each season)
+2. **Hold for review** if the rules return a conflicting or unclear result, for example:
+   - An order arrives as Re-Order but references a Pre-Order PO number
+   - An order exceeds the open balance of its parent
+   - A Direct Shipment or Clearance flag is received without a required attribute
+3. **Controlled reclassification:** Order type can be changed after confirmation only through a logged change with a reason code. The audit trail records who changed it, when, and from what to what.
+4. **Monthly exception report** to Sales Ops and Demand Planning, showing the percentage of orders auto-classified, the number of manual reclassifications, and the top account-level causes.
+
+**Why this is better than drafts:** Most orders are classified correctly by rule. Holds only apply to exceptions, so the manual load stays small while the order book stays accurate.
+
+---
+
+## 8. Reporting Definitions
+
+| Metric | Definition | Primary Owner |
+|---|---|---|
+| Committed Bookings | Pre-Order value + Allocation Parent Pre-Order value (booked at parent level) | Sales Ops / Finance |
+| Unreleased Committed | Open balance on Allocation Parent Pre-Orders | Logistics / Demand Planning |
+| Released Volume | Allocation Release quantities by ship month and DC | Logistics |
+| Chase Bookings | Re-Order value | KAMs / Demand Planning |
+| Forecast Reserved | Open Forecast Bulk quantity | Demand Planning |
+| Bulk Conversion Rate | Re-Order quantity consuming Forecast Bulk ÷ total Forecast Bulk | Demand Planning |
+| Direct Shipment Revenue | Direct Shipment value | KAMs / Finance |
+| Clearance Revenue and Margin | Stock Clearance value and margin | Finance / Leadership |
+| Pre-Order Cancellation Rate | Cancelled Pre-Order and Parent value ÷ Pre-Order booked (excluding allocation closures) | Sales Ops / Finance |
+
+**Key reporting rules:**
+- Committed Bookings and Released Volume are never summed together. Bookings are the commercial view; releases are the fulfillment view.
+- Forecast Bulk is never included in bookings or revenue.
+- Allocation closures at season end are reported separately from customer cancellations.
+
+---
+
+## 9. Stakeholder Benefits
+
+| Stakeholder | What They Gain |
+|---|---|
+| **KAMs** | Clear split of what the account committed to versus what it chased. Visibility of Direct Shipment and Clearance opportunities for next-season planning. |
+| **Demand Planning** | Clear separation of committed, chase, and forecast demand. Bulk conversion rate to measure forecast accuracy. |
+| **Logistics** | Ship-ready volume by month and DC without inflated parent placeholders. |
+| **Sales Ops** | Launch priority and committed buys identified without investigating individual POs. |
+| **Customer Service** | Clear order type on every order, reducing questions about pre-order versus re-order status. |
+| **Finance** | Accurate committed revenue, separate special-opportunity revenue, and cleaner cancellation reporting. |
+| **Leadership** | One source of truth for the Key Accounts order book, with no manual interpretation required. |
+
+---
+
+## 10. Implementation Roadmap
+
+**Phase 1: Design and Alignment (Weeks 1–3)**
+- Confirm order type definitions and reporting rules with KAMs, Demand Planning, Logistics, Sales Ops, and Finance
+- Map EDI order types and purpose codes for the top 10 KA accounts, starting with Harbor &amp; March
+- Agree on attribute list and reason codes
+
+**Phase 2: Configuration and Build (Weeks 4–8)**
+- Configure the four new order types and the renamed Forecast Bulk in the ERP
+- Build auto-classification rules and Pending Classification hold logic
+- Build parent-child linkage and balance drawdown for Allocation orders
+- Build reporting views for each metric in Section 8
+
+**Phase 3: Pilot (Weeks 9–12)**
+- Pilot with Harbor &amp; March for one full season sell-in and allocation cycle
+- Run parallel reporting against the legacy view for one cycle to validate totals
+- Track exception volumes and tune rules
+
+**Phase 4: Rollout and Governance (Weeks 13–16)**
+- Roll out to all Key Accounts
+- Publish order type guide and reporting definitions
+- Establish monthly exception review with Sales Ops and Demand Planning
+- Retire manual parent PO cancellation as a standard practice
+
+---
+
+## 11. Success Measures
+
+| Measure | Target |
+|---|---|
+| Orders auto-classified correctly on receipt | 95% or higher within one season |
+| Manual parent PO cancellations | Zero for allocated committed buys |
+| Variance between parent balance and released volume at month end | Zero unexplained variance |
+| Time to explain the order book to other functions | Eliminated for standard reporting; reports are self-explanatory |
+| Pre-Order cancellation rate accuracy | Restated on a like-for-like basis for the pilot season |
+
+---
+
+## 12. Risks and Mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Account EDI mappings are inconsistent across trading partners | Mapping review before go-live; trading-partner mapping table owned by Sales Ops |
+| Allocation releases exceed parent balance | Hard validation with hold for review |
+| Teams continue to use Bulk for committed buys during transition | Clear order type guide; training; Forecast Bulk renamed to prevent confusion |
+| Historical data does not map cleanly to new types | Map legacy orders using a documented mapping; flag prior-season comparisons as restated |
+| Over-classification creates too many holds | Tune rules during pilot; target exception rate below an agreed threshold |
+| Users request additional order types over time | Governance board approves any new type against the principle of one commercial meaning per type |
+
+---
+
+## 13. Decisions Requested from Leadership
+
+1. **Approve** the three refined order types (Pre-Order, Re-Order, Forecast Bulk) and the four new types (Allocation Parent Pre-Order, Allocation Release, Direct Shipment, Stock Clearance).
+2. **Approve** the Pending Classification hold approach in place of draft status for all EDI orders.
+3. **Approve** Harbor &amp; March as the pilot account for one full season cycle.
+4. **Nominate** a single business owner for order type governance (recommended: Sales Operations), with Demand Planning and Finance as required approvers for changes.
+5. **Confirm** that manual parent PO cancellations are retired as a standard practice once the Allocation Parent Pre-Order is live.
+
+---
+
+## Appendix A: Example Scenario (Harbor &amp; March)
+
+1. Harbor &amp; March sends a season PO for 100,000 units before the sell-in deadline. It is entered as an **Allocation Parent Pre-Order**. Committed Bookings increase by 100,000 units.
+2. Over the following 30–45 days, the account sends EDI releases to seven DCs and about 200 stores. Each is entered as an **Allocation Release Order** linked to the parent. Released Volume increases and the parent&#x27;s Unreleased Committed balance decreases. Committed Bookings do not change.
+3. Two months later, the account requests 3,000 additional units through a Re-Order. The Re-Order draws first from Forecast Bulk and then from ATS. Chase Bookings increase by 3,000 units, and Forecast Bulk reduces by the amount consumed.
+4. Late in the season, 5,000 units of leftover inventory are sold to the account as a **Stock Clearance** order. These are reported separately with their own margin.
+5. The account also needs 1,200 units from a factory-direct shipment that US stock cannot support. This is a **Direct Shipment** and is reported as its own revenue stream.
+
+At season end, the KAM can show exactly what the account committed to, what it chased, what was forecast, and which special opportunities were used, all from the order book without investigating individual POs.
+
+&lt;/deliverable&gt;</pre></body></html>
